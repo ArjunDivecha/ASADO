@@ -2404,3 +2404,54 @@ Open questions: confirm the cleanup actually ran and how much space it freed, an
 ---
 SESSION END: 2026-10-15 08:53 PDT | Agent: Claude Code (auto, sessionend, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-16 08:47 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+### Session Summary
+Three planning/information messages arrived from the Global Data Mart (GDM) session (`global-data-mart-7a`). This session changed nothing. It read-only checked the rank model's default factor set against the GDM findings and replied to GDM that the rank model depends on Shiller PE.
+
+### Decisions Made
+- Arjun approved on 2026-10-16 that GDM takes over the T2 Bloomberg pull and ASADO repoints to it. The cutover has not started, and GDM asked that nothing change until it is scheduled.
+- Whether Shiller PE switches to local-currency terms is NOT decided. It is Arjun's call and now covers four models: Fuzzy, Value, the ASADO rank model and the live T2 NN.
+
+### Architecture / Design
+- GDM's `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/t2/data/render/` holds "T2 Bloomberg Master.xlsx" (monthly) and "T2 Bloomberg Master Daily.xlsx". They match ASADO's `collect_t2_bloomberg.py` output in 363,541 of 363,541 monthly cells. The daily workbook matches the 07:34 pull in 11,654,264 cells; 167 differ, nearly all today's live intraday row. Manifests are byte-identical.
+- Shadow period: launchd `com.arjundivecha.gdm-t2` runs weekdays 07:50 and writes a daily cell check to `.../Global Data Mart/sources/t2/runs/shadow/`.
+- Proposed cutover:
+  - GDM's job moves ahead of 07:30.
+  - `daily_update.py`'s "T2: daily Bloomberg pull" step becomes a copy or read from the GDM render.
+  - `monthly_stage.py`'s `t2_workbook` reads the GDM monthly render.
+  - `monthly_worker.json` is re-pinned right after a monthly acceptance. October is still ACCEPTANCE_INVALID.
+
+### Constraints & Gotchas
+- Shiller PE (`LONG_TERM_PRICE_EARNINGS_RATIO`) is corrupted by the recipe's FX=USD override:
+  - Denmark, South Africa and Turkey come back at 0.2–0.3× local.
+  - Germany, Italy and the Netherlands come back at ~1.18×.
+  - Hong Kong is empty in USD.
+  - Mexico (2.5→19.1) and Saudi (5.2→19.6) were restated by Bloomberg between Oct 3 and Oct 16.
+  - All other valuation ratios are identical in USD and local terms.
+  - Audit: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/runs/t2_onboard_20261016/fx_audit/by_field_ticker.csv`. GDM now stores every field in local terms too.
+- Rank model: the default `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_rank_model/factor_set_v3_clean.json` carries Shiller PE raw, cross-sectional and time-series. The backtest the project closed on rests partly on the bad input, probably by a small margin (1 of 238 factors). It is the main thing to settle before the forward paper-trade.
+- Live T2 NN: `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/production/models/fold_2026-02/meta.json` (trained 2026-10-14) includes "Shiller PE_CS" and "Shiller PE_TS" among its 245 inputs. Switching to local terms means retraining, not just a data swap.
+- Stale (forward-filled) series, from `.../Global Data Mart/sources/t2/data/stale_series_monthly.csv` (130 entries):
+  - Debt to GDP sheet ends 2015-12-31 (not in the rank default).
+  - Bloom Country Risk sheet ends 2025-09-30 (in the rank default; frozen for a year).
+  - Philippines Budget Def ends 2021 (in the rank default).
+  - Poland Shiller PE ends 2020-05 (in the rank default).
+  - Sweden CPI ends 2025-12 (probably not used by the rank model, which takes inflation from IMF and Bloomberg consensus; the Sweden IMF source is unconfirmed).
+- Only the rank default was checked against the 130 stale entries. Fuzzy, Value and T2 NN were not.
+- The `ASADO-exp-NN` worktree no longer exists and is absent from `git worktree list`. The rank-model code is on `main`. It also held the Glimmer experiment, whose watcher was still running on 10 Oct.
+
+### Open Questions
+- Does Arjun switch Shiller PE to local terms, and does the T2 NN get retrained?
+- Did Glimmer finish, or was it moved deliberately when the worktree was removed?
+- Do the other 130 stale series hit Fuzzy, Value or T2 NN?
+
+### Context for Next Session
+Change nothing in ASADO's T2 pull, `monthly_worker.json` or the factor sets until Arjun decides. Re-pinning the monthly worker is timed after a monthly acceptance.
+
+---
+SESSION END: 2026-10-16 08:47 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---

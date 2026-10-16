@@ -2283,3 +2283,124 @@ The memory note is `rank-model-closed.md`.
 ---
 SESSION END: 2026-10-08 10:35 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-10 15:53 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+### Session Summary
+Arjun asked to free disk space. The session began as a broad survey (Pattern 84 GB, ASADO neural-net experiments 56 GB, New Writing Dataset 41 GB, FineTuning 28 GB, 62 GB of git/venv/node_modules). Arjun redirected: look only at what is redundant in the ASADO repo, and don't solve the wider problem. The survey was killed, and its partial output is in `/Users/arjundivecha/Dropbox/AAA Backup/Temp/disk_survey_20261010/`. ASADO measured 80 GB, and the `ASADO-exp-NN` worktree was 58 GB of that. I proposed about 24 GB of plainly redundant files plus about 27 GB of superseded snapshots, and Arjun answered "both". About 51 GB was deleted. `df` will not show the gain until macOS releases two local Time Machine snapshots (9 Oct, and 10 Oct 10:09), both taken before the deletions.
+
+### Decisions Made
+- **Deleted, all under `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/`:**
+  - 52 `.git/objects/pack/tmp_pack_*` files (13.6 GB), left by interrupted git operations on 21–24 Aug. `.git` went from 14.0 GB to 1.4 GB, and the connectivity check still passes.
+  - Nine full `asado.duckdb` snapshots in `Data/backups` (27 GB nominal). The folder is now 1.6 GB.
+  - The staging and rollback databases from the 3 Oct operations: `Data/work/xo_monthly_repair_20261003` and `Data/work/p2p_migration_20261003`, including `backups/120_asado.duckdb` and `backups/016_asado.duckdb`. CSV backups, code backups and logs were kept.
+  - The aborted `Data/runs/daily_full_20260821_103105` and the pre-run backup of the real run `daily_full_20260821_103116`. All seven files in that backup still exist today at the same size or larger.
+  - `ASADO-exp-NN/experiments/2026_10_rank_model/.venv` (1 GB).
+- **Kept** the small mixed backups in `Data/backups` (July Bloomberg pull, ledger copies, config snapshots, panel files), because some are originals and not derived data.
+- **Not touched:** the live `Data/asado.duckdb`, `T2 Daily Update`, the pipeline venv, the GDELT data, and `ASADO-exp-NN/experiments/2026_10_glimmer_returns/runtime/base` (55.5 GB). The Glimmer base model is in use by a running watcher, and later inference will need its weights.
+
+### Architecture / Design
+`asado.duckdb` is derived data. `setup_duckdb.py` rebuilds it from the parquet files, which is why the old snapshots were treated as redundant.
+
+### Constraints & Gotchas
+- **The 3 Oct rollback copies are gone.** I had advised keeping them until the next monthly run went through cleanly, but Arjun chose "both". Recovery for those operations now relies only on Dropbox's deleted-files area.
+- **Dropbox here is the classic client, v275.** `~/Dropbox` is a real folder, not File Provider, so there is no command-line eviction. Making folders online-only would have to go through Dropbox's Smart Sync or Selective Sync settings.
+- **Arjun does not want the problem solved broadly.** The task was to find redundancy inside this repo.
+
+### Open Questions
+- Delete the two local Time Machine snapshots with `tmutil` to get the space back now? Otherwise macOS drops them on its own, normally within a day. This is Arjun's call.
+- The Pattern, New Writing Dataset and FineTuning folders were not examined and are outside this request.
+
+### Context for Next Session
+Deletion manifest: `/Users/arjundivecha/Dropbox/AAA Backup/Temp/disk_survey_20261010/deleted_manifest_20261010.txt`. No git commit was recorded for this cleanup.
+
+---
+SESSION END: 2026-10-10 15:53 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+
+<!-- SESSION START 2026-10-13T17:36:02.863353-07:00 | Codex monthly readiness deployment -->
+## Monthly readiness and NN acceptance — 2026-10-13T17:36:02.863353-07:00
+
+User approved monthly readiness scheduling and per-input alerts at 2026-10-13 17:10 PDT. ASADO main c5b2377 adds scripts/monthly_readiness.py, config/monthly_readiness.json, launchd/com.arjundivecha.asado-monthly.plist, isolated tests and docs/MONTHLY_READINESS.md. Installed label com.arjundivecha.asado-monthly runs hourly + RunAtLoad; first launchd check completed exit 0 at 17:32:53 PDT. This schedule performs readiness/acceptance/alerts only; vendor collection and NN production remain separate bounded operator actions. No October producer was repeated.
+
+Canonical status: /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/monthly/status.json; state ACCEPTED_WITH_WARNINGS, full_coverage=false. October's independently validated 16:53:37 recovery receipt was adopted once; immutable accepted ledger is outside the warehouse. Monthly semantics: October NN uses September observations; T2/GDELT require October availability labels, Bloomberg requires September observation labels. Daily green does not certify this monthly contract.
+
+All 29 selected Bloomberg inputs have September endpoints; CPI_CS/TS each cover 9 countries versus trailing mean 18.3. New per-input audit also exposes 8 selected T2 variants absent at October availability label: Bloom Country Risk CS/TS latest 2025-10; GDP and Budget Def CS/TS latest 2026-01; Current Account CS/TS latest 2026-07. These sparse T2 cells warn under the existing NN source aggregate gate (98.8%); their absence is not proof a monthly collector never ran. 26 slow-source inputs also lag. Current report has 44 warnings (36 per-input, 8 slow-source group warnings), zero hard input gaps. No missing cells fabricated.
+
+Quota preview is read-only and never reserves/edits quotas: ASADO-associated October allowance counts ASADO64 + recovery_collect.py45 =109/150; global3726/3800, daily3085. Core preview is union521 names,1366 hits including setup; current new0; projected November initial nonrecurring109. Full monthly_update.py reaches additional sources and performs destructive DB rebuild; it is deliberately not attached to launchd by this readiness change. Per-request original provider gates still govern actual future collection.
+
+Tests: 34 isolated ASADO and 62 isolated XO tests pass; warehouse read/close measured1.37s. Existing pipeline/loop/repair locks exclude overlap, checker singleton deduplicates; accepted month exclusive receipt cannot silently rerun. Changed accepted content/receipt or pinned definitions trigger review. XO now has an independent asado_monthly criterion, rerunnable=false,no_fixer=true,check_only; deployed criterion evaluated directly against current receipt ->WARN. No full XO controller/remediation/messaging pass was run; next regular XO pass confirms live ledger visibility. Native macOS freshness notification requested once; durable alerts authoritative.
+
+No NN output/holdings/contracts or Bloomberg ledger SHA changed during activation; warehouse bytes/mtime unchanged. Existing dirty changes preserved. NightWatch commit hook automatically refreshed three unrelated .pks context files; e0c469a restores their exact original bytes, so net NightWatch changes are only the monthly module/dispatch/registry/test (5756e0b + e0c469a). No PKS/News repair was performed.
+
+Next month eligibility: 2026-11-01 00:00 America/Los_Angeles; first hourly tick/login after eligibility creates one November work ticket and reports readiness, not an assumed midnight publication. Disable only readiness: launchctl bootout gui/501/com.arjundivecha.asado-monthly. Preserve Data/monthly receipts; code/registry backups and evidence /Users/arjundivecha/Documents/Codex/2026-10-13/task/prevention_deployment/. Do not roll back recovered warehouse/NN to disable monitoring. Recovery backup remains retained.
+<!-- SESSION END 2026-10-13T17:36:02.863353-07:00 -->
+
+Monthly readiness follow-up: read-only live XO actions-ledger inspection confirmed asado-monthly WARN at 2026-10-13 17:35:04 PDT, 44 input/source warnings plus report path. Criterion visibility is established; no full controller pass was invoked by this session. Full-coverage OK remains unobserved. Evidence: /Users/arjundivecha/Documents/Codex/2026-10-13/task/prevention_deployment/XO_live_ledger_monthly.json.
+
+---
+SESSION START: 2026-10-14 01:44 PDT | Agent: Codex
+---
+
+### Session Summary
+Full recurring monthly collection through validated NN publication is deployed and active. This supersedes the October13 readiness-only notes and the earlier open question about automation. Explicit user Yes October14 00:28PDT, Sentinel_4ce29c054d9c8191ac4d25006590362e.
+
+### Architecture / Design
+ASADO main492b01f installs scripts/monthly_service.py under loaded com.arjundivecha.asado-monthly, hourly3600sec/RunAtLoad. NN master98895c3 adds a shared manual/scheduled publication lock and --existing-models-only/--no-notify;7862de5 ignores the runtime lock. No model/tensor/lag/basket formula changed. Profile config/monthly_worker.json pins43 source files and validated fold2026-02 nets/meta. One durable claim/month; singleton+pipeline+loop+repair+NN locks; verified backups before providers; one bounded collection attempt, staged source/history gates, two saved-model NN sandbox scores, parity, native workbook, journaled hash-verified publication, complete exclusive acceptance. Failed/interrupted attempts rollback known writes, alert and stop; hourly ticks cannot retry collection. Later-writer conflicts require reconciliation.
+
+### Decisions Made
+- First eligible trade month November2026, first hourly tick after Nov1 00:00Pacific/login/wake; needs completed October observations. Accepted October exits before producers/backup/NN lock. Starts04:00-08:30 defer; two-hour maximum, earlier work finishes before06:00/month rollover.
+- Bloomberg union521 names,1363 history security-field/currency hits +10 maximum setup/ping hits. Shared gated runtime/original hard-stop and per-request gates remain. Canonical read-only setup only; no VM startup/login/access changes, fallback or retries. Associated October usage109/150 includes recovery_collect.py45, not a second allowance. November local preview109 nonrecurring, no reservation.
+- Eight sparse T2 dimensions still zero-imputed by existing NN,26 slow-source dimensions and thin CPI retain warnings; legacy Fill=P/cached annual denominators exposed. No full-coverage claim. Only NN-core T2/P2P/GDELT/Bloomberg profile, no full monthly_update destructive rebuild, slow-source refresh, graph/optimizer, daily-panel or loop writes. Feb2027 requires separately validated model cache; no automatic refit.
+
+### Verification
+71 isolated tests pass. Real offline builders/warehouse/dual-sandbox replay preserves all36 tables' original observations, matches published October34 scores/eight holdings and journal-publishes only task-local fixtures. Deployed read-only November preflight passes43 pins/prior holdings/model/runtime/local quota without claim/provider/NN calls. Actual launchd first full-service run logged ACCEPTED_NOOP, exit0; no attempt created. October status ACCEPTED_WITH_WARNINGS,0 problems/44 warnings; XO read-only classifier WARN. Warehouse SHA, NN outputs/holdings/models/contracts, accepted receipt and provider-ledger hashes unchanged. Alert dedup state unchanged. No trades, production collection or training used for testing.
+
+### Constraints & Gotchas
+- Do not remove an attempt/acceptance marker to force recollection. Preserve runs, immutable receipts, verified backups and publication journal; stop and reconcile failures, source-pin changes or later-writer conflicts.
+- Disable only this job with launchctl bootout gui/501/com.arjundivecha.asado-monthly. Restore consistent source/plist versions only with no later modifications; never roll back warehouse/NN merely to disable automation.
+
+### Context for Next Session
+Operator runbook: ASADO/docs/MONTHLY_READINESS.md. Evidence/backups: /Users/arjundivecha/Documents/Codex/2026-10-13/task/monthly_worker_deployment; ACTIVATION_VERIFIED.json,november_preflight.json,canonical_unchanged.json,launchctl_after.txt. Offline evidence: /Users/arjundivecha/Documents/Codex/2026-10-13/task/monthly_worker_evidence/replay/OFFLINE_REPLAY_PASSED.json. Original October recovery backups remain retained. No duplicate worker/provider call is outstanding; no further activation work remains.
+
+---
+SESSION END: 2026-10-14 01:44 PDT | Agent: Codex
+---
+
+---
+SESSION START: 2026-10-15 08:53 PDT | Agent: Claude Code (auto, sessionend, session dc8244a3)
+---
+
+### Session Summary
+Continuation of the country top-8 ranking model work in the ASADO worktree `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO-exp-NN` (branch `exp/NN`, folder `experiments/2026_10_rank_model/`). This stretch covered the GDELT tests, the Rung B multi-task toolkit, a T2-only ablation and a disk cleanup. The rank-model work and the GDELT tests are closed out. The summary excerpt I was given has no result numbers for the GDELT tests, the λ runs or the T2-only ablation. Those are in the committed reports in the experiment folder.
+
+### Decisions Made
+- GDELT is dropped. The user surveyed the GDELT repos, ran the daily-GDELT deep test and two rule tests, then concluded "forget about using GDELT". The tests were a drop-countries rule (news score ≤ −1) and a boost rule (news score ≥ +1). The GDELT pipeline restart was not done.
+- News is dropped altogether, with no Bloomberg news pull ("let's skip the news altogether").
+- The ladder was adopted. The user wants rolling 5-year and EMA variants tested.
+- The user will decide on judgement and wants no numerical targets. PIT models were discussed and the user agreed with my recommendation.
+- Rung B: the multi-task MLP has 7 outputs (return plus six fundamental-change heads) with auxiliary MSE weighted λ. I ran λ 0.005, 0.05 and 0.5, and compared default, λ0.5 and a 50/50 blend on annualized return, standard deviation, max drawdown, turnover and period returns. The user stayed with the default: rolling 60-month window, 30 nets, hold-while-top-16 buffer, cleaned v3 factors (238). Write-up done, "put it to bed".
+- T2-only ablation (no GDELT, no extra economic variables) was run against the default. The user said "Yes push and merge it".
+- Investment Learnings entries were pushed. The experiment branch was merged and pushed on the user's explicit yes.
+- Disk cleanup: the user said "both", approving deletion of the clearly redundant ~24 GB and the superseded-snapshot ~27 GB, scoped to this repo only. Whether the deletions ran is not in the excerpt, so verify disk state before assuming.
+
+### Architecture / Design
+- Hysteresis basket: top 8, hold while rank ≤ 16 (`hysteresis.build_baskets`).
+- GDELT shock: 14-day (7/30) pre-rebalance window mean, z-scored against the trailing 365 days ending at D−w. It is a composite of attention, tone (sign-flipped), dispersion and risk, plus attention_share (amendment A1).
+- Evaluation discipline: PREREG.md committed before runs, three seed draws (s0, s1000, s2000) plus a pooled ensemble, and a rule of pooled paired t ≥ 2 with all draws ahead. Controls were stale-news and country-shuffled.
+- Recency weights: `--half-life`, 0.5^(age/H), normalised to mean 1.
+- λ scale: return MSE ≈ 0.0023 (fwd_excess sd 0.048) and each scaled auxiliary loss ≈ 1. So λ0.5 is about 220× the return term and λ0.005 about 2×. This is why λ0.5 behaves very differently.
+
+### Constraints & Gotchas
+- Time Machine local snapshots keep deleted blocks on APFS, so deleting files may not free space until snapshots are thinned. Dropbox is the classic (non-File-Provider) client v275.3.
+- Disk help is limited to what is redundant inside this repo. The user rejected broader disk-solving.
+
+### Context for Next Session
+Open questions: confirm the cleanup actually ran and how much space it freed, and decide whether the rolling-5-year and EMA tests are queued or done. The GDELT and news paths are closed, so do not revive them without a new case.
+
+---
+SESSION END: 2026-10-15 08:53 PDT | Agent: Claude Code (auto, sessionend, session dc8244a3)
+---

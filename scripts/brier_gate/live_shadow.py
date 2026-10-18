@@ -6,7 +6,9 @@ SCRIPT NAME: live_shadow.py (Brier Gate — live shadow mode)
 INPUT FILES:
 - Polymarket Gamma API (https://gamma-api.polymarket.com/events, active
   macro-tag events; and market lookups by condition_ids for scoring)
-- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt (ANTHROPIC_API_KEY)
+- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt (DEEPSEEK_API_KEY)
+- /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/.env (per-project OPENROUTER_API_KEY, for
+  the Kalshi matcher's Sonnet call via OpenRouter, read with orkit.api_key)
 - ASADO DuckDBs read-only via context_packs.py:
   /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/loop/asado_loop.duckdb
   /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/asado.duckdb
@@ -88,6 +90,9 @@ import requests
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR / "scripts" / "brier_gate"))
+# OpenRouter: per-project key in ASADO/.env; Sonnet family resolved to the newest model at run time.
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as _or_api_key, model as _or_model  # noqa: E402
 from context_packs import ContextPackBuilder  # noqa: E402
 from listable import us_listable  # noqa: E402
 
@@ -108,7 +113,7 @@ BLACKLIST = re.compile(
 # compatible) at reasoning_effort="max" (native supports low/medium/high/
 # xhigh/max; validated retrospectively at xhigh: A2 beats market, Brier
 # 0.186 vs 0.202). ~10-30x cheaper than Fable (<$2/day at 40x5 calls).
-# The Kalshi matcher still uses a cheap Anthropic Sonnet call.
+# The Kalshi matcher uses a cheap Sonnet call through OpenRouter (family anthropic/sonnet).
 MODEL_ID = "deepseek-v4-pro"
 EFFORT = "max"
 DEEPSEEK_BASE = "https://api.deepseek.com"
@@ -249,7 +254,7 @@ def match_kalshi(
         listing = "\n".join(f"{i}. {k['title'][:120]}" for i, k in enumerate(shortlist))
         try:
             resp = llm_client.messages.create(
-                model="claude-sonnet-5-5",
+                model=_or_model("anthropic/sonnet"),  # family -> newest Sonnet
                 max_tokens=2048,
                 system=(
                     "You match prediction-market questions across venues. Answer with ONLY "
@@ -494,7 +499,9 @@ def main() -> int:
             from openai import OpenAI
 
             ds_client = OpenAI(base_url=DEEPSEEK_BASE, api_key=_env_key("DEEPSEEK_API_KEY"))
-            match_client = anthropic.Anthropic(api_key=_env_key("ANTHROPIC_API_KEY"))
+            match_client = anthropic.Anthropic(
+                base_url=ANTHROPIC_BASE_URL, api_key=_or_api_key(__file__)
+            )
             cpb = ContextPackBuilder()
             now = datetime.now(timezone.utc)
             fdate = now.date()

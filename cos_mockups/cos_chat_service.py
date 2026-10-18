@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """FastAPI service for the ASADO Chief-of-Staff cockpit.
 
+Opus calls go through OpenRouter's Anthropic-compatible endpoint with ASADO's
+per-project OPENROUTER_API_KEY (ASADO/.env); the model is the newest Opus, resolved
+at run time via orkit (override: ASADO_COS_MODEL = an OpenRouter slug).
+
 The service intentionally keeps deterministic cockpit answers in front of the
 model. Opus is used as an external synthesis agent for open-ended questions,
 with only bounded, read-only evidence passed into the prompt.
@@ -12,6 +16,7 @@ import html
 import json
 import os
 import re
+import sys
 import time
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -23,11 +28,14 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+# OpenRouter (per-project key in ASADO/.env, newest-Opus family resolved at run time).
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, OrkitError, api_key as _or_api_key, model as _or_model  # noqa: E402
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
 DATA_PATH = HERE / "cockpit_data.json"
-ENV_FILE = Path.home() / "Dropbox" / "AAA Backup" / ".env.txt"
 
 
 class ChatContext(BaseModel):
@@ -415,45 +423,22 @@ def deterministic_answer(question: str, data: dict[str, Any]) -> ChatResponse | 
     return None
 
 
-def _load_anthropic_api_key() -> str | None:
-    env_key = os.getenv("ANTHROPIC_API_KEY")
-    if not ENV_FILE.exists():
-        return env_key
-    pattern = re.compile(r"^ANTHROPIC_API_KEY=(.+)$")
-    key = None
-    for line in ENV_FILE.read_text(errors="ignore").splitlines():
-        match = pattern.match(line.strip())
-        if not match:
-            continue
-        value = match.group(1).strip()
-        value = re.sub(r"\s+#.*$", "", value).strip().strip("\"'")
-        if value.startswith("sk-ant-api"):
-            key = value
-    # Match the Opus skill behavior: prefer the configured file key so a stale
-    # ambient shell key does not poison local app runs.
-    return key or env_key
+def _load_openrouter_api_key() -> str | None:
+    """Per-project OpenRouter key from ASADO/.env (never the shared shell key)."""
+    try:
+        return _or_api_key(__file__)
+    except OrkitError:
+        return None
 
 
 @lru_cache(maxsize=1)
 def resolve_opus_model() -> str:
+    """Concrete newest Opus behind OpenRouter's family alias; ASADO_COS_MODEL overrides
+    (an OpenRouter slug such as anthropic/claude-opus-5.5)."""
     requested = os.getenv("ASADO_COS_MODEL")
     if requested:
         return requested
-    api_key = _load_anthropic_api_key()
-    if not api_key:
-        raise RuntimeError("ANTHROPIC_API_KEY unavailable for Opus external agent.")
-    response = requests.get(
-        "https://api.anthropic.com/v1/models",
-        headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
-        timeout=20,
-    )
-    response.raise_for_status()
-    models = response.json().get("data") or []
-    opus = [m for m in models if re.match(r"^claude-opus-", m.get("id", ""))]
-    if not opus:
-        raise RuntimeError("No claude-opus-* model found in Anthropic Models API.")
-    opus.sort(key=lambda m: m.get("created_at") or "")
-    return opus[-1]["id"]
+    return _or_model("anthropic/opus")
 
 
 # C1 follow-up (red-team 2026-06-26): the COS evidence packet is built from
@@ -544,9 +529,9 @@ def _evidence_packet(question: str, data: dict[str, Any]) -> dict[str, Any]:
 
 
 def call_opus_agent(question: str, data: dict[str, Any], timeout: int = 90) -> tuple[str, str]:
-    api_key = _load_anthropic_api_key()
+    api_key = _load_openrouter_api_key()
     if not api_key:
-        raise RuntimeError("ANTHROPIC_API_KEY unavailable for Opus external agent.")
+        raise RuntimeError("OPENROUTER_API_KEY unavailable for Opus external agent.")
     model = resolve_opus_model()
     evidence = _evidence_packet(question, data)
     system = (
@@ -573,12 +558,12 @@ def call_opus_agent(question: str, data: dict[str, Any], timeout: int = 90) -> t
         "system": system,
         "messages": [{"role": "user", "content": user}],
     }
-    if not model.startswith("claude-"):  # every current Claude model rejects temperature
+    if "claude-" not in model:  # every current Claude model rejects temperature (slug is anthropic/claude-*)
         payload["temperature"] = 0.1
     response = requests.post(
-        "https://api.anthropic.com/v1/messages",
+        f"{ANTHROPIC_BASE_URL}/v1/messages",
         headers={
-            "x-api-key": api_key,
+            "Authorization": f"Bearer {api_key}",
             "anthropic-version": "2023-06-01",
             "content-type": "application/json",
         },
@@ -597,7 +582,7 @@ def call_opus_agent(question: str, data: dict[str, Any], timeout: int = 90) -> t
 def health() -> dict[str, Any]:
     model = None
     model_error = None
-    if _load_anthropic_api_key():
+    if _load_openrouter_api_key():
         try:
             model = resolve_opus_model()
         except Exception as exc:  # pragma: no cover - network-dependent
@@ -607,7 +592,7 @@ def health() -> dict[str, Any]:
         "service": "asado-cos-chat",
         "ts": _now_iso(),
         "cockpit_data": DATA_PATH.exists(),
-        "opus_available": bool(_load_anthropic_api_key()),
+        "opus_available": bool(_load_openrouter_api_key()),
         "opus_model": model,
         "opus_model_error": model_error,
     }

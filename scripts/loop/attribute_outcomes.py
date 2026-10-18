@@ -17,6 +17,8 @@ recommendation, this step explains WHY it worked or failed. It is the
      mechanism WITHIN the code-assigned axes and proposes a generalizable
      adjustment. Appends to ledgers/lesson_ledger.jsonl with full provenance.
      GATED behind ASADO_RUN_ATTRIBUTION_LLM=1 so it never auto-spends.
+     Calls go through OpenRouter (Anthropic-compatible endpoint, ASADO's per-project
+     OPENROUTER_API_KEY from ASADO/.env; model = newest Fable via orkit family).
 
 The six axes (each independent — a headline class is DERIVED from them):
   data_validity  : confirmed / revised_away / unknown   (detector z persisted vs reverted)
@@ -60,6 +62,10 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 from scripts.loop.loopdb import loop_connection, MAIN_DB  # noqa: E402
+
+# OpenRouter: per-project key in ASADO/.env; newest Fable resolved at run time.
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, OrkitError, api_key as _or_api_key, model as _or_model  # noqa: E402
 
 LEDGER = BASE_DIR / "ledgers" / "lesson_ledger.jsonl"
 ATTRIBUTION_VERSION = "1.0"
@@ -239,7 +245,7 @@ def generate_lesson(packet: dict) -> dict | None:
         "generalizable lesson by mechanism cluster, and one concrete adjustment. 3-5 sentences. "
         "Record it by calling the record_lesson tool.")
     body = {
-        "model": _resolve_fable_model(key), "max_tokens": 8000,
+        "model": _resolve_fable_model(), "max_tokens": 8000,
         # Claude 5 effort API: adaptive thinking + xhigh effort. Forced tool_choice
         # is incompatible with thinking, so use auto and instruct the tool call.
         "thinking": {"type": "adaptive"}, "output_config": {"effort": "xhigh"},
@@ -247,8 +253,8 @@ def generate_lesson(packet: dict) -> dict | None:
         "messages": [{"role": "user", "content": json.dumps(packet, default=str)}],
     }
     try:
-        r = requests.post("https://api.anthropic.com/v1/messages",
-                          headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+        r = requests.post(f"{ANTHROPIC_BASE_URL}/v1/messages",
+                          headers={"Authorization": f"Bearer {key}", "anthropic-version": "2023-06-01",
                                    "content-type": "application/json"},
                           json=body, timeout=300)
         r.raise_for_status()
@@ -270,25 +276,16 @@ def generate_lesson(packet: dict) -> dict | None:
 
 
 def _load_api_key() -> str | None:
-    env = Path.home() / "Dropbox" / "AAA Backup" / ".env.txt"
-    if os.getenv("ANTHROPIC_API_KEY"):
-        return os.getenv("ANTHROPIC_API_KEY")
-    if env.exists():
-        for line in env.read_text().splitlines():
-            if "ANTHROPIC_API_KEY" in line and "=" in line:
-                return line.split("=", 1)[1].strip().strip('"')
-    return None
-
-
-def _resolve_fable_model(key: str) -> str:
-    import requests
+    """ASADO's per-project OpenRouter key (ASADO/.env); None if absent."""
     try:
-        r = requests.get("https://api.anthropic.com/v1/models",
-                         headers={"x-api-key": key, "anthropic-version": "2023-06-01"}, timeout=30)
-        models = [m["id"] for m in r.json().get("data", []) if m.get("id", "").startswith("claude-fable-")]
-        return sorted(models)[-1] if models else "claude-fable-5-1"
-    except Exception:  # noqa: BLE001
-        return "claude-fable-5-1"
+        return _or_api_key(__file__)
+    except OrkitError:
+        return None
+
+
+def _resolve_fable_model() -> str:
+    """Concrete newest Fable behind OpenRouter's family alias."""
+    return _or_model("anthropic/fable")
 
 
 def append_lesson(record: dict) -> None:

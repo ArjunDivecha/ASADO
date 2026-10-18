@@ -6,8 +6,10 @@ SCRIPT NAME: run_forecasts.py (Brier Gate step 3)
 INPUT FILES:
 - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/brier_gate/corpus.parquet
   (from build_corpus.py)
-- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt (ANTHROPIC_API_KEY,
-  OPENROUTER_API_KEY — first occurrence of each)
+- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt (OPENROUTER_API_KEY, DEEPSEEK_API_KEY —
+  first occurrence of each; for the deepseek arms only)
+- /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/.env (per-project OPENROUTER_API_KEY,
+  used for the Claude arms via orkit.api_key)
 - ASADO DuckDBs via context_packs.py (read-only, PIT-embargoed)
 
 OUTPUT FILES:
@@ -27,9 +29,13 @@ corpus row (market × horizon), three arms × K samples per model:
   A0 baseline   — question + resolution rules only
   A1 +warehouse — A0 + the point-in-time ASADO context pack
   A2 +market    — A1 + the market price at forecast time
-Models: claude-sonnet-5 (Anthropic API) and deepseek/deepseek-v4-pro
-(OpenRouter, OpenAI-compatible endpoint) on the full corpus;
-claude-fable-5 on a deterministic subsample (--fable-markets N).
+Models: Sonnet (orkit family anthropic/sonnet = newest Sonnet, via OpenRouter's
+Anthropic-compatible endpoint; originally claude-sonnet-5) and deepseek/deepseek-v4-pro
+(OpenRouter, OpenAI-compatible endpoint) on the full corpus; Fable (family
+anthropic/fable = newest Fable; originally claude-fable-5) on a deterministic
+subsample (--fable-markets N). NOTE: Claude families now move to newer models
+automatically, so forecasts.jsonl rows from different dates may come from
+different model versions (the row records the arm key, not the concrete model).
 NO web/tool access anywhere — the anti-contamination requirement.
 
 Resumable: existing (market_id, horizon, arm, model, sample) keys in
@@ -66,6 +72,9 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR / "scripts" / "brier_gate"))
+# OpenRouter: per-project key in ASADO/.env; Claude families resolved to the newest model at run time.
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as _or_api_key, model as _or_model  # noqa: E402
 
 WORK_DIR = BASE_DIR / "Data" / "work" / "brier_gate"
 CORPUS_PATH = WORK_DIR / "corpus.parquet"
@@ -74,9 +83,9 @@ FORECASTS_PATH = WORK_DIR / "forecasts.jsonl"
 ENV_PATH = Path("/Users/arjundivecha/Dropbox/AAA Backup/.env.txt")
 
 MODELS = {
-    "sonnet": {"provider": "anthropic", "id": "claude-sonnet-5"},
+    "sonnet": {"provider": "anthropic", "id": "anthropic/sonnet"},  # orkit family -> newest Sonnet
     "deepseek": {"provider": "openrouter", "id": "deepseek/deepseek-v4-pro"},
-    "fable": {"provider": "anthropic", "id": "claude-fable-5", "subsample": True},
+    "fable": {"provider": "anthropic", "id": "anthropic/fable", "subsample": True},  # orkit family -> newest Fable
     # Same DeepSeek model with reasoning at xhigh, on the same subsample as
     # fable: separates "smarter model" from "more deliberation".
     "deepseek-xhigh": {
@@ -95,7 +104,8 @@ MODELS = {
     },
 }
 ARMS = ["A0", "A1", "A2"]
-MAX_TOKENS = 300
+MAX_TOKENS = 300          # OpenRouter/deepseek non-reasoning arm
+SONNET_MAX_TOKENS = 2000  # Claude Sonnet arm (reasons aloud before the JSON)
 TEMPERATURE = 1.0
 
 _write_lock = threading.Lock()
@@ -159,7 +169,9 @@ class Caller:
         import anthropic
         from openai import OpenAI
 
-        self.anthropic = anthropic.Anthropic(api_key=keys["ANTHROPIC_API_KEY"])
+        self.anthropic = anthropic.Anthropic(
+            base_url=ANTHROPIC_BASE_URL, api_key=_or_api_key(__file__)
+        )
         self.openrouter = OpenAI(
             base_url="https://openrouter.ai/api/v1", api_key=keys["OPENROUTER_API_KEY"]
         )
@@ -179,9 +191,15 @@ class Caller:
                     "max_tokens": 16000,
                 }
             else:
-                kwargs = {"thinking": {"type": "disabled"}, "max_tokens": MAX_TOKENS}
+                # thinking={"type":"disabled"} is rejected by the newest Sonnet via OpenRouter
+                # ("Reasoning is mandatory", live test 2026-10-17); omitting the param gives plain
+                # no-thinking answers (76 output tokens on a probe).
+                # The newest Sonnet reasons aloud before the JSON ("Think briefly" in the system
+                # prompt); at MAX_TOKENS=300 the JSON was truncated and the bare-number regex
+                # fallback recorded p=0.0 (live test 2026-10-17). Give it room to finish.
+                kwargs = {"max_tokens": SONNET_MAX_TOKENS}
             resp = self.anthropic.messages.create(
-                model=model_id,
+                model=_or_model(model_id),  # family -> concrete newest model (6h cache)
                 temperature=TEMPERATURE,
                 system=system,
                 messages=[{"role": "user", "content": user}],

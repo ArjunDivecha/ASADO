@@ -34,6 +34,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+# OpenRouter: per-project key in ASADO/.env; Sonnet family resolved to the newest model at run time.
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, OrkitError, api_key as _or_api_key, model as _or_model  # noqa: E402
+
 from scripts.build_schema_registry import CACHE_DIR, build_and_write_schema_cache, load_schema_cache
 from scripts.db_bridge import AsadoDB
 
@@ -302,12 +306,15 @@ class ASADOQueryAssistant:
 
         if os.getenv("OPENAI_API_KEY"):
             return "openai"
-        if os.getenv("ANTHROPIC_API_KEY"):
+        try:
+            _or_api_key(__file__)
             return "anthropic"
+        except OrkitError:
+            pass
 
         raise QueryAssistantError(
-            "No LLM API key found. Set OPENAI_API_KEY or ANTHROPIC_API_KEY, "
-            "or launch Streamlit via `oprun Anthropic,OpenAI -- ...`."
+            "No LLM API key found. Set OPENAI_API_KEY, or add OPENROUTER_API_KEY to "
+            "ASADO/.env (Claude runs through OpenRouter)."
         )
 
     @staticmethod
@@ -323,7 +330,7 @@ class ASADOQueryAssistant:
             os.getenv("ASADO_QUERY_MODEL")
             or os.getenv("ASADO_QUERY_ANTHROPIC_MODEL")
             or os.getenv("ANTHROPIC_MODEL")
-            or "claude-sonnet-5-5"
+            or _or_model("anthropic/sonnet")   # family -> newest Sonnet (OpenRouter slug)
         )
 
     def _schema_bundle(self) -> Dict[str, Any]:
@@ -685,9 +692,10 @@ class ASADOQueryAssistant:
         return _extract_openai_output_text(response.json())
 
     def _call_anthropic(self, system_prompt: str, user_prompt: str) -> str:
-        api_key = os.getenv("ANTHROPIC_API_KEY")
-        if not api_key:
-            raise QueryAssistantError("ANTHROPIC_API_KEY is not set.")
+        try:
+            api_key = _or_api_key(__file__)
+        except OrkitError as exc:
+            raise QueryAssistantError(f"OPENROUTER_API_KEY is not set: {exc}") from None
 
         payload = {
             "model": self.model,
@@ -696,9 +704,9 @@ class ASADOQueryAssistant:
             "max_tokens": 2200,
         }
         response = requests.post(
-            "https://api.anthropic.com/v1/messages",
+            f"{ANTHROPIC_BASE_URL}/v1/messages",
             headers={
-                "x-api-key": api_key,
+                "Authorization": f"Bearer {api_key}",
                 "anthropic-version": "2023-06-01",
                 "content-type": "application/json",
             },
@@ -707,7 +715,7 @@ class ASADOQueryAssistant:
         )
         if not response.ok:
             raise QueryAssistantError(
-                f"Anthropic request failed ({response.status_code}): {response.text}"
+                f"Anthropic-via-OpenRouter request failed ({response.status_code}): {response.text}"
             )
         return _extract_anthropic_output_text(response.json())
 

@@ -14,7 +14,8 @@ INPUT FILES:
     (attached read-only as `asado`) commodity_panel Pink Sheet 3m aggregates.
 - Neo4j @ bolt://localhost:7687 (read-only queries; fail-soft if down):
     SIMILAR_TO fundamental twins, LEADS lead-lag edges, TRADES_WITH partners.
-- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt  (ANTHROPIC_API_KEY)
+- /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/.env  (OPENROUTER_API_KEY, per-project key,
+  read via orkit.api_key)
 
 OUTPUT FILES:
 - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/loop/fable/connections_YYYY_MM_DD.json
@@ -50,11 +51,11 @@ EPISTEMIC CONTRACT (non-negotiable):
   falsifiable check — the bridge into the existing Lab/harness custody path.
 
 COST / GATING:
-- One Anthropic API call per night (~25KB in, <=4K tokens out).
+- One Claude call per night (via OpenRouter's Anthropic-compatible endpoint) (~25KB in, <=4K tokens out).
 - Set ASADO_SKIP_FABLE=1 to disable in the nightly job (exit 2 = PARTIAL,
   the loop treats it as a warning). Missing API key also exits 2, loudly.
-- Model: latest claude-fable-* from the Models API; override with
-  ASADO_FABLE_MODEL.
+- Model: newest Fable, resolved through orkit's anthropic/fable family; override with
+  ASADO_FABLE_MODEL (an OpenRouter slug).
 
 DEPENDENCIES:
 - duckdb, pandas, requests (project venv); neo4j optional (fail-soft)
@@ -85,9 +86,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from scripts.loop.loopdb import LOOP_DIR, T2_UNIVERSE, loop_connection
 
+# OpenRouter: per-project key in ASADO/.env; newest Fable resolved at run time.
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, OrkitError, api_key as _or_api_key, model as _or_model  # noqa: E402
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 FABLE_DIR = LOOP_DIR / "fable"
-ENV_FILE = Path.home() / "Dropbox" / "AAA Backup" / ".env.txt"
 
 NEO4J_URI = "bolt://localhost:7687"
 NEO4J_AUTH = ("neo4j", "mythos2026")
@@ -213,33 +217,20 @@ def log(msg: str) -> None:
 
 
 def load_api_key() -> str | None:
-    env_key = os.getenv("ANTHROPIC_API_KEY")
-    if not ENV_FILE.exists():
-        return env_key
-    key = None
-    for line in ENV_FILE.read_text(errors="ignore").splitlines():
-        m = re.match(r"^ANTHROPIC_API_KEY=(.+)$", line.strip())
-        if m:
-            value = re.sub(r"\s+#.*$", "", m.group(1)).strip().strip("\"'")
-            if value.startswith("sk-ant-api"):
-                key = value
-    return key or env_key
+    """ASADO's per-project OpenRouter key (ASADO/.env); None if absent."""
+    try:
+        return _or_api_key(__file__)
+    except OrkitError:
+        return None
 
 
-def resolve_fable_model(api_key: str) -> str:
+def resolve_fable_model(api_key: str | None = None) -> str:
+    """Concrete newest Fable behind OpenRouter's family alias; ASADO_FABLE_MODEL
+    overrides (an OpenRouter slug such as anthropic/claude-fable-5.1)."""
     requested = os.getenv("ASADO_FABLE_MODEL")
     if requested:
         return requested
-    r = requests.get("https://api.anthropic.com/v1/models",
-                     headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
-                     timeout=30)
-    r.raise_for_status()
-    models = [m for m in r.json().get("data", []) if m.get("id", "").startswith("claude-fable-")]
-    if not models:
-        raise RuntimeError("No claude-fable-* model in the Anthropic Models API "
-                           "(set ASADO_FABLE_MODEL to override).")
-    models.sort(key=lambda m: m.get("created_at") or "")
-    return models[-1]["id"]
+    return _or_model("anthropic/fable")
 
 
 def _table_exists(con, name: str) -> bool:
@@ -526,8 +517,8 @@ def call_fable(packet: dict, api_key: str) -> tuple[list[dict], str]:
                       "Tonight's evidence packet (bounded JSON):\n"
                       + json.dumps(packet, ensure_ascii=True, default=str)[:60000]}],
     }
-    r = requests.post("https://api.anthropic.com/v1/messages",
-                      headers={"x-api-key": api_key,
+    r = requests.post(f"{ANTHROPIC_BASE_URL}/v1/messages",
+                      headers={"Authorization": f"Bearer {api_key}",
                                "anthropic-version": "2023-06-01",
                                "content-type": "application/json"},
                       json=body, timeout=API_TIMEOUT_S)
@@ -677,7 +668,7 @@ def main() -> int:
 
     api_key = load_api_key()
     if not api_key:
-        log("ANTHROPIC_API_KEY unavailable — skipping Fable pass (PARTIAL).")
+        log("OPENROUTER_API_KEY unavailable — skipping Fable pass (PARTIAL).")
         return 2
 
     conns, model = call_fable(packet, api_key)

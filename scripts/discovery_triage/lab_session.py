@@ -18,14 +18,15 @@ Discipline enforced here:
 - Every card is tagged with its certification route from the provenance classifier;
   with a null model cutoff, historical ideas route prospective-only (the safe default).
 
-The Anthropic client and the snapshot are INJECTABLE so the Lab is unit-tested
+The Anthropic client (pointed at OpenRouter's Anthropic-compatible endpoint) and the snapshot are INJECTABLE so the Lab is unit-tested
 offline (no API spend, no DB). The real run builds both from the environment.
 
 INPUT FILES:
 - config/discovery_triage.yaml (per-search allowed_surfaces)
 - config/model_registry.yaml   (model training cutoff)
 - Data/loop/asado_loop.duckdb  (read-only) for the outcome-blind snapshot
-- SAKANA/ANTHROPIC key: env ANTHROPIC_API_KEY, else AAA Backup/.env.txt
+- OpenRouter key: OPENROUTER_API_KEY in /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/.env
+  (per-project; read via orkit.api_key)
 OUTPUT FILES (append-only):
 - .../journal/looks/research_looks.jsonl
 - .../journal/drafts/detector_drafts.jsonl + per-object <DRAFT_ID>.yaml
@@ -42,6 +43,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any, Optional
 
@@ -54,7 +56,12 @@ from .paths import DETECTOR_DRAFTS, DISCOVERY_CONFIG, DRAFTS_DIR, RESEARCH_LOOKS
 from .record_look import record_look
 from .surface_loader import check_surface, load_country_snapshot
 
-DEFAULT_MODEL = "claude-opus-5-5"
+# OpenRouter: per-project key in ASADO/.env. DEFAULT_MODEL is an orkit family, resolved to the
+# newest Opus when a session runs (so importing this module needs no network).
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as _or_api_key, model as _or_model  # noqa: E402
+
+DEFAULT_MODEL = "anthropic/opus"
 
 # FuguPRD §24 forbidden vocabulary — the Lab emits drafts, never validation claims.
 _FORBIDDEN = re.compile(
@@ -176,27 +183,13 @@ def _searches() -> dict[str, dict[str, Any]]:
 
 
 def _load_key() -> str:
-    # 1) explicit override always wins.
-    if os.environ.get("ASADO_ANTHROPIC_KEY"):
-        return os.environ["ASADO_ANTHROPIC_KEY"].strip()
-    # 2) the project key file is preferred over ambient env: a stale shell
-    #    ANTHROPIC_API_KEY has caused failures in ASADO/Opus runs before (Codex review).
-    for p in (Path("/Users/arjundivecha/Dropbox/AAA Backup/.env.txt"),):
-        if p.exists():
-            for line in p.read_text().splitlines():
-                if line.strip().startswith("ANTHROPIC_API_KEY") and "=" in line:
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    # 3) fall back to ambient env.
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return os.environ["ANTHROPIC_API_KEY"].strip()
-    raise RuntimeError(
-        "No Anthropic key found (ASADO_ANTHROPIC_KEY, project .env.txt, or env) — FAIL IS FAIL."
-    )
+    # ASADO's per-project OpenRouter key (ASADO/.env); never the shared shell key.
+    return _or_api_key(__file__)
 
 
 def _build_client():
     import anthropic
-    return anthropic.Anthropic(api_key=_load_key())
+    return anthropic.Anthropic(base_url=ANTHROPIC_BASE_URL, api_key=_load_key())
 
 
 def _extract_cards(response: Any) -> list[dict[str, Any]]:
@@ -265,6 +258,8 @@ def run_lab_session(
 ) -> dict[str, Any]:
     """Run one outcome-blind discovery search; record a look, emit + persist drafts.
     Returns {look_id, drafts, dropped}. `client`/`snapshot` are injectable for tests."""
+    if model_id == DEFAULT_MODEL:   # family -> concrete newest Opus (recorded in the look)
+        model_id = _or_model(DEFAULT_MODEL)
     searches = _searches()
     if search_id not in searches:
         raise ValueError(f"unknown search {search_id!r}; known: {sorted(searches)}")

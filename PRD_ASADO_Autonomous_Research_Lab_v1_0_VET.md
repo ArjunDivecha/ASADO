@@ -5,6 +5,14 @@ experiment, Investment Learnings, the loop ledgers and the T2 NN tree. The PRD w
 full (26 sections, 36 acceptance tests). Sakana Fugu Ultra's independent adversarial vet is
 appended when it lands.
 
+> **Correction, 2026-10-18 (later the same day).** Two statements below were wrong. (1) Forward
+> scoring does exist: the rank model was moved to production in `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/`
+> on 2026-10-08 and issues a hashed monthly contract via ASADO's monthly worker; what was missing was
+> timing discipline and realized outcomes, now added as `rank_model/forward_record/forward_record.py`
+> (October 2026 was issued 353 h after the month began, so November is the first countable month).
+> (2) The production default is `v4_pit_slow_ffill` (234 factors, +3.32%/yr), not v3_clean. The corrected-input
+> re-baseline (Issue 6, T2 NN commit aaf5641) left it unchanged: +3.34%/yr, paired +0.03 (t 0.04).
+
 ## Verdict
 
 The scientific design is sound and unusually honest. The build plan is the wrong size and

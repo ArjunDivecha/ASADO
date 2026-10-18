@@ -2488,3 +2488,43 @@ Still no ASADO changes until the cutover is scheduled. The stale-series question
 ---
 SESSION END: 2026-10-16 11:21 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-18 13:45 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+### Session Summary
+Vetted an external "ASADO Autonomous Research Lab" PRD (34 pages, 8 milestones, 5 research cards) and had Sakana Fugu Ultra vet it independently. Verdict from both: adopt the PRD's measurement rules, build nothing beyond M0. Judged the PRD not faithful to Apple's ml-rsi-inference-bench. Then ran the user-approved "do it": re-baselined the production rank model on corrected inputs (Issue 6). Time Machine snapshots from the earlier cleanup were already thinned by macOS; free space is 731 GB.
+
+### Decisions Made
+- Frozen-series call (user approved my recommendation): quarantine Bloom Country Risk, set Philippines Budget Def and Poland Shiller PE stale cells to missing, Shiller PE in local terms.
+- Production is untouched. Whether to adopt the corrected inputs is Arjun's call; natural moments are the Feb 2027 refit or the T2 feed switch to the Data Mart.
+
+### Architecture / Design
+- **Issue 6 result:** corrected model +3.34%/yr over equal weight vs +3.32% for production `v4_pit_slow_ffill`. Gap 0.03 pts/yr, t 0.04, so no difference. Local Shiller alone cost 0.60 pts (t −0.95); dropping Bloom Country Risk won it back. Monthly excess correlates only 0.83 with production, so baskets would change. Poland Shiller PE is stale in local terms too (ends 2020-05). 3 arms × 3 draws × 30 nets took 6 min.
+- Verification: rebuilding dollar-terms inputs through ASADO's pipeline matches the snapshot to ~2e-15, and my build args reproduce the production v4 panel exactly.
+- Code: T2 NN commit aaf5641 (README has an Issue 6 entry). `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/issue6_input_hygiene/build_inputs.py`, `.../run_issue6.py`. Results: `.../rank_model/results/issue6_20261018_130746/comparison.xlsx`, `.../results/issue6_inputs_20261018_130639/`. Data: `.../Data/snapshot_2026_10_07_i6_shiller_local/`, `.../Data/snapshot_2026_10_07_i6_hygiene/`, `.../Data/panel_v6c_hygiene/`, `.../rank_model/factor_set_v6c_hygiene.json`.
+- Forward record tracker: `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/forward_record/forward_record.py`. It logs every issue with timing and adds realized returns as months complete.
+
+### Constraints & Gotchas
+- **Correction to an earlier claim:** forward scoring does exist. The rank model went into production in T2 NN on Oct 8, and ASADO's monthly worker writes a hashed contract each month. The live baseline is `v4_pit_slow_ffill`, not the older default. Surviving artifacts are in `.../A Complete/T2 NN/rank_model/results/`; the exp-NN worktree is gone.
+- October is not a clean forward month: the basket was issued 353 hours after the month began, and three times. November is the first clean one.
+- Vet findings: the PRD's compute is mis-sized ~100× (full 22-fold, 30-net walk-forward ran in ~50 s on 14 workers). The signal harness is top-7, not the top-8 buffered ranker. The snapshot helper has no hashes. `weo_vintages` has 37 vintages from 2008 and `graph_edge_vintages` start in 1997. Only cards A (forecast revisions) and B (peer propagation) are new-information questions.
+- Sakana (WEAK, high confidence, ~$5.93): the incumbent beats ridge by only +1.16 pts/yr under the buffer (t 1.07), so it needs a frozen comparator suite (equal weight, ridge, MLP). Strict point-in-time data may not exist given blank lag/vintage metadata. Sakana wrongly called the budget infeasible, because it extrapolated from the PRD's own 6-thread cap.
+- Vet memo with Sakana appendix and correction note: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/PRD_ASADO_Autonomous_Research_Lab_v1_0_VET.md`. Raw report: `/Users/arjundivecha/.sakana/vet-reports/vet_prd.md_20261018_100913.md`.
+
+### What To Build Next
+- Experiment contract: PRD §9–12 as template, plus a hashed-manifest wrapper and a separate ranker evaluator. Then run cards A and B by hand.
+- Frozen comparator suite, retuned symmetrically on corrected data.
+
+### Open Questions
+- Write the one-page counter-PRD? The idea: an agent improves ASADO's research infrastructure under a verifier, with the ranker as the benchmark it is judged on. Offered; unanswered.
+- Adopt corrected inputs in production, and when?
+- The stale series Debt to GDP and Sweden CPI were not addressed.
+
+### Context for Next Session
+T2 NN session was sent the Issue 6 results. Watch the November forward basket (issued Oct 31).
+
+---
+SESSION END: 2026-10-18 13:45 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---

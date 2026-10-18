@@ -168,7 +168,7 @@ def t2_workbook(c, stage, raw):
         meta = [(ws.cell(1,i+2).value, ws.cell(2,i+2).value) for i in range(len(cols))]
         if meta != [(v["ticker"], v["field"]) for v in cols]:
             raise RuntimeError("T2 raw metadata/country order differs from pinned manifest: " + name)
-        currency = None if name == "10Yr Bond" else "USD"
+        currency = None if name in ("10Yr Bond", "Shiller PE") else "USD"   # local-terms sheets, as monthly_collect.requests_for
         values = [series[(v["ticker"],v["field"],currency)].get(obs, np.nan) for v in cols]
         observed = [bool(pd.notna(v) and np.isfinite(v)) for v in values]
         if name in ("Tot Return Index ", "PX_LAST") and not all(observed):

@@ -25,7 +25,8 @@ def requests_for(c, cfg):
     manifest = read(Path(c["root"]) / "scripts/config/t2_bbg_manifest.json")
     groups = defaultdict(set)
     for sheet in manifest["sheets"]:
-        currency = None if sheet["sheet"] == "10Yr Bond" else manifest["bdh_params"]["currency"]
+        # Local terms (no USD override) for the same sheets as collect_t2_bloomberg.NO_OVERRIDE_SHEETS
+        currency = None if sheet["sheet"] in ("10Yr Bond", "Shiller PE") else manifest["bdh_params"]["currency"]
         for col in sheet["columns"]:
             groups[(col["field"], currency)].add(col["ticker"])
     start = shift(c["observation_month"], -1).replace("-", "") + "01"

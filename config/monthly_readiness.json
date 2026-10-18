@@ -2,8 +2,8 @@
   "schema_version": 1,
   "nn_root": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN",
   "bbg_root": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg",
-  "factor_set": "rank_model/factor_set_v4_pit_slow_ffill.json",
-  "factor_set_sha256": "279628d9e3011796ebc838bdc6328bb2fc56a0dbeea89f59c1de654b16fbde33",
+  "factor_set": "rank_model/factor_set_v6d_prod.json",
+  "factor_set_sha256": "9da189fe982d41eb114b161a9c30ae5cf2a092c27a046ede70636095533b0ea5",
   "countries": [
     "Singapore",
     "Australia",
@@ -43,7 +43,7 @@
   "source_hashes": {
     "scripts/config/t2_bbg_manifest.json": "70378882ed59ed34040f31a7088a615c8d8a31429e2f937a670dc7ae135bc662",
     "scripts/collect_bloomberg.py": "c59a5ff98f9514357e53493126b9cceea21464a3ed6af6010d1cf4ef8a0bc6dd",
-    "scripts/collect_t2_bloomberg.py": "1a1db6b97bc23af002a1661238e77d0042efebf38d22019a2ad9677d6f8ff167"
+    "scripts/collect_t2_bloomberg.py": "38cba82a319521cfe65e1a77e13a5494db03d7a4ad243b851ca074e70321e715"
   },
   "quota_associations": [
     {
@@ -580,7 +580,10 @@
     "estimated_hits": 1373
   },
   "consumer_source_hashes": {
-    "production/run_monthly.py": "fe6bb905d886e96d940d1b8088e7020ec42d9fbc5cf0dca613062789a68b2697",
+    "production/run_monthly.py": "e4be32d8243b8d307550e2224dc90b2881014f3c8f72d62d9229d1b8a0bbec5b",
     "production/monthly_lock.py": "177d57d1419e1060a5d6ebd0a4ebd0f2c83c634e06b6c8d60ae9415d9dae92a5"
+  },
+  "accepted_factor_set_sha256": {
+    "2026-10": "279628d9e3011796ebc838bdc6328bb2fc56a0dbeea89f59c1de654b16fbde33"
   }
 }

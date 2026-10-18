@@ -77,8 +77,9 @@ def preflight(c, cfg):
     state = read(nn / "production/state/holdings.json", {})
     if not accepted or state.get("months", {}).get(shift(c["month"], -1), {}).get("source") != "live":
         raise StopAttempt("Previous trade month is not accepted with live NN holdings; no automatic gap replay")
-    from monthly_readiness import consumer
-    previous_consumer = consumer(nn, shift(c["month"], -1), cfg["factor_set_sha256"], accepted)
+    from monthly_readiness import accepted_factor_set, consumer
+    prev = shift(c["month"], -1)
+    previous_consumer = consumer(nn, prev, accepted_factor_set(cfg, prev, cfg["factor_set_sha256"]), accepted)
     if not previous_consumer["passed"]:
         raise StopAttempt("Previous accepted NN outputs/state changed; reconcile before monthly work")
     for rel in cfg["required_inputs"]:

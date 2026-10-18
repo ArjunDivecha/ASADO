@@ -208,6 +208,13 @@ def quota(root, scope, now, associations):
                 new_nonrecurring_securities=sorted(free_new), local_preview_only=True)
 
 
+def accepted_factor_set(cfg, month, current):
+    """Factor-set hash a month's NN contract must carry. A model change takes effect at a
+    trade-month boundary; months already published under an earlier model are recorded in
+    `accepted_factor_set_sha256` (e.g. 2026-10 under v4_pit_slow_ffill) and checked against it."""
+    return cfg.get("accepted_factor_set_sha256", {}).get(month, current)
+
+
 def consumer(nn, target, fs_hash, accepted=None):
     contract = nn / f"production/output/contracts/nn_contract_{target}.json"
     parquet = contract.with_suffix(".parquet")
@@ -248,7 +255,7 @@ def build_status(root, cfg, now, rows, accepted):
     fr = freshness(rows, fs["factors"], cfg["countries"], target)
     q = quota(Path(cfg["bbg_root"]), cfg["request_scope"], now, cfg["quota_associations"])
     receipt = accepted.get(target)
-    nn = consumer(Path(cfg["nn_root"]), target, fs_hash, receipt)
+    nn = consumer(Path(cfg["nn_root"]), target, accepted_factor_set(cfg, target, fs_hash), receipt)
     older = sorted(m for m in accepted if m < target)
     missed = []
     if older:

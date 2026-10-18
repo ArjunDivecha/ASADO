@@ -144,7 +144,12 @@ def main() -> int:
     # Sheets whose values must be pulled in LOCAL terms (no USD currency
     # override — Bloomberg's BDH FX-conversion divides yield-type series by
     # the spot rate, which is never the right thing for a bond yield).
-    NO_OVERRIDE_SHEETS = {"10Yr Bond"}
+    # Shiller PE added 2026-10-18 (Arjun, 2026-10-16: "make local the default
+    # everywhere"): the USD override distorted LONG_TERM_PRICE_EARNINGS_RATIO
+    # (Denmark/South Africa/Turkey 0.2-0.3x, Germany/Italy/Netherlands ~1.18x)
+    # and returned nothing for seven markets. Matches the Global Data Mart's
+    # t2_store.DEFAULT_LOCAL_SHEETS.
+    NO_OVERRIDE_SHEETS = {"10Yr Bond", "Shiller PE"}
 
     by_field = defaultdict(set)
     for s in sheets:

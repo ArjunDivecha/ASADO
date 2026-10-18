@@ -2455,3 +2455,36 @@ Change nothing in ASADO's T2 pull, `monthly_worker.json` or the factor sets unti
 ---
 SESSION END: 2026-10-16 08:47 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-16 11:21 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+### Session Summary
+Cross-session message from global-data-mart-7a relayed Arjun's decision (2026-10-16, "make local the default everywhere"): Shiller PE (`LONG_TERM_PRICE_EARNINGS_RATIO`) is served in local terms with no FX=USD override, in every model including the ASADO rank model at the T2 cutover. Closes the open Shiller-PE question in the prior entry. ASADO made no code or config changes this turn.
+
+### Decisions Made
+- Shiller PE moves to local terms everywhere; the earlier "Arjun's call" item is settled. GDM's renders already do this (GDM commit 3e39b4b, `t2_store.DEFAULT_LOCAL_SHEETS`).
+- ASADO's live collector (`collect_t2_bloomberg.py`) and pins are NOT changed now. ASADO picks up local Shiller by reading GDM's render at the cutover. Switching ASADO's own collector earlier would need Arjun's go-ahead first, because it forces a monthly acceptance and a re-pin of `monthly_worker.json`.
+
+### Architecture / Design
+GDM monthly render `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/t2/data/render/T2 Bloomberg Master.xlsx` now differs from ASADO's collector output only on the Shiller PE sheet: 1,863 changed values and 2,111 new ones. Corrected: Denmark, South Africa, Turkey, Germany, Italy, Netherlands. Eight markets that were blank in USD are filled.
+
+### What To Build Next
+- Fold local Shiller into the cutover plan: ASADO reads GDM's monthly render, then the workbook is re-pinned after a monthly acceptance.
+- Rerun the rank-model backtest on local Shiller PE (default `factor_set_v3_clean.json`, which uses it raw, cross-sectional and time-series) before the forward paper-trade means anything.
+- The live T2 NN (`/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/production/models/fold_2026-02/meta.json`) uses Shiller PE_CS and PE_TS, so retraining is implied. This was not confirmed with that project's session in this turn.
+
+### Constraints & Gotchas
+- Local terms do not fix the frozen inputs: Bloom Country Risk (ends 2025-09), Philippines Budget Def (ends 2021), Poland Shiller PE (ends 2020-05). All are in the rank default and still need a decision.
+
+### Open Questions
+- Does the T2 NN retrain on local Shiller, and when?
+- Poland Shiller PE stale since 2020-05: does local terms change that, or does it stay frozen?
+
+### Context for Next Session
+Still no ASADO changes until the cutover is scheduled. The stale-series question and the rank-model rerun remain open.
+
+---
+SESSION END: 2026-10-16 11:21 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---

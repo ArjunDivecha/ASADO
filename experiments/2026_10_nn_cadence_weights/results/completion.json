@@ -1,0 +1,19 @@
+{
+  "registration": "M_20261019_001",
+  "status": "complete",
+  "historical_verdict": "DEAD",
+  "completed_at": "2026-10-19T11:18:50.495100-07:00",
+  "checks_passed": 1154,
+  "check_groups": {
+    "preflight": 790,
+    "analysis_preflight": 35,
+    "baseline": 3,
+    "independent_audit": 258,
+    "browser": 66,
+    "archive": 1,
+    "ledger": 1
+  },
+  "report": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_cadence_weights/results/report.html",
+  "forward_confirmation": "NOT_RUN",
+  "production_changed": false
+}

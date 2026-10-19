@@ -1,0 +1,22 @@
+{
+  "status": "awaiting_validation",
+  "stage": "awaiting_independent_browser_and_ledger_validation",
+  "outer_origin": "2026-02-01",
+  "completed_fits": 338513,
+  "failed_fits": 16,
+  "maximum_fits": 804420,
+  "elapsed_session_s": 29813.74222812499,
+  "fits_per_second": 11.287848315886,
+  "workers": 14,
+  "backend": "cpu",
+  "worst_budget_remaining_compute_hours": 11.465303881606319,
+  "updated_at": "2026-10-18T21:36:54.736900-07:00",
+  "pid": 14086,
+  "completed_outer_years": 13,
+  "total_outer_years": 13,
+  "accepted_moves_completed_years": 186,
+  "budget_ceiling_estimated_finish": "2026-10-19T11:34:49.832597-07:00",
+  "adaptive_projected_total_fits": 338513,
+  "adaptive_estimated_finish": "2026-10-18T21:36:54.738665-07:00",
+  "adaptive_estimate_note": "Extrapolated from completed outer years; early estimates are uncertain and cache reuse may change rate"
+}

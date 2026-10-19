@@ -1,0 +1,21 @@
+{
+  "status": "awaiting_analysis",
+  "stage": "training_complete",
+  "completed_fits": 72090,
+  "failed_fits": 0,
+  "counts": {
+    "canonical": 1980,
+    "rank": 23400,
+    "soft": 23400,
+    "warm": 23310
+  },
+  "total_new_fits": 72090,
+  "fits_per_second": 26.933412295293678,
+  "elapsed_s": 2676.6010637499858,
+  "current_origin": "2026-09-01",
+  "estimated_finish": "2026-10-19T11:12:31.621891-07:00",
+  "eta_note": "Observed fit throughput; rank stopping and warm fits may have different duration.",
+  "updated_at": "2026-10-19T11:12:31.621898-07:00",
+  "pid": 1647,
+  "registration": "M_20261019_001"
+}

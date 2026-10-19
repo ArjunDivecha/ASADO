@@ -1,0 +1,676 @@
+{
+  "passed": 145,
+  "checks": [
+    {
+      "name": "automatic314_checks_passed",
+      "passed": true
+    },
+    {
+      "name": "preregistration_hash_unchanged",
+      "passed": true
+    },
+    {
+      "name": "source_data_code_and_dependencies_unchanged",
+      "passed": true
+    },
+    {
+      "name": "frozen_original_sources_unchanged",
+      "passed": true
+    },
+    {
+      "name": "deterministic_screen_unchanged",
+      "passed": true
+    },
+    {
+      "name": "exact78_unique_recorded_paths",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2014-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2014-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2014-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2015-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2015-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2015-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2016-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2016-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2016-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2017-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2017-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2017-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2018-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2018-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2018-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2019-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2019-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2019-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2020-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2020-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2020-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2021-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2021-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2021-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2022-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2022-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2022-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2023-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2023-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2023-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2024-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2024-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2024-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2025-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2025-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2025-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "six_start_screen_ranking_2026-02-01",
+      "passed": true
+    },
+    {
+      "name": "own_outer_json_matches_summary_2026-02-01",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_1",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_2",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_3",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_4",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_5",
+      "passed": true
+    },
+    {
+      "name": "complete_neighborhood_steepest_moves_and_stop_2026-02-01_6",
+      "passed": true
+    },
+    {
+      "name": "all13_origins_and186_moves",
+      "passed": true
+    },
+    {
+      "name": "77_plateaus_one_honest_budget_cap",
+      "passed": true
+    },
+    {
+      "name": "all_config_ids_match_canonical_settings",
+      "passed": true
+    },
+    {
+      "name": "all338513_saved_fits_finite_shape_epochs_and_past_month_counts",
+      "passed": true
+    },
+    {
+      "name": "all16_failed_fits_explicit_not_partial_success",
+      "passed": true
+    },
+    {
+      "name": "fit_budget_not_exceeded",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2014-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2015-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2016-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2017-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2018-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2019-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2020-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2021-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2022-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2023-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2024-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2025-02-01",
+      "passed": true
+    },
+    {
+      "name": "original_engine_all_finalists_ranking_bootstrap_fallback_2026-02-01",
+      "passed": true
+    },
+    {
+      "name": "primary145_dates_matched",
+      "passed": true
+    },
+    {
+      "name": "independent_continuous_holdings_and_returns",
+      "passed": true
+    },
+    {
+      "name": "saved_holdings_identical_to_independent_book",
+      "passed": true
+    },
+    {
+      "name": "original_engine_primary_baseline_reproduced",
+      "passed": true
+    },
+    {
+      "name": "identical_equal_weight_benchmark",
+      "passed": true
+    },
+    {
+      "name": "independent_statsmodels_paired_HAC",
+      "passed": true
+    },
+    {
+      "name": "independent_block_histogram10000_bootstrap",
+      "passed": true
+    },
+    {
+      "name": "independent_paired_mean",
+      "passed": true
+    },
+    {
+      "name": "complete_year_count_and_signs",
+      "passed": true
+    },
+    {
+      "name": "independent_three_draws_and_three_leave_one_out",
+      "passed": true
+    },
+    {
+      "name": "baseline_retained11_years_two_alternatives",
+      "passed": true
+    },
+    {
+      "name": "CAGR_and_initial_wealth_drawdowns_selected",
+      "passed": true
+    },
+    {
+      "name": "CAGR_and_initial_wealth_drawdowns_baseline",
+      "passed": true
+    },
+    {
+      "name": "gross_sharpe_diagnostic_trigger_not_met",
+      "passed": true
+    },
+    {
+      "name": "gate3_failure_not_claimed_significant_inferiority",
+      "passed": true
+    },
+    {
+      "name": "all_phase_preflight_checks_recorded",
+      "passed": true
+    }
+  ],
+  "successful_fits": 338513,
+  "failed_fits": 16,
+  "distinct_model_configs": 5514,
+  "accepted_moves": 186,
+  "paths": 78,
+  "stop_counts": {
+    "no_improvement": 77,
+    "model_budget": 1
+  },
+  "budget_caps": [
+    {
+      "origin": "2025-02-01",
+      "path": 3,
+      "moves": 7,
+      "considered": 167,
+      "next_neighborhood_total": 196
+    }
+  ],
+  "baseline_retained_years": 11,
+  "selected_states": 3,
+  "gross_sharpe": 0.6284838196012354,
+  "annual_tie_tolerance_pp": 1e-10,
+  "complete_years": [
+    {
+      "year": 2014,
+      "months": 4,
+      "paired_ann_pct": 6.607919131973795
+    },
+    {
+      "year": 2015,
+      "months": 12,
+      "paired_ann_pct": -3.6807098697723375
+    },
+    {
+      "year": 2016,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2017,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2018,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2019,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2020,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2021,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2022,
+      "months": 12,
+      "paired_ann_pct": -5.451952984505489
+    },
+    {
+      "year": 2023,
+      "months": 12,
+      "paired_ann_pct": 0.9886054887808519
+    },
+    {
+      "year": 2024,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2025,
+      "months": 12,
+      "paired_ann_pct": 0.0
+    },
+    {
+      "year": 2026,
+      "months": 9,
+      "paired_ann_pct": 0.0
+    }
+  ],
+  "source_sha256": "e2aeaa88255396b4a9c198bc7bf3f01a8aec96b4dcb5724e7238b3204203fe8a",
+  "audited_at": "2026-10-18T21:55:51.772449-07:00"
+}

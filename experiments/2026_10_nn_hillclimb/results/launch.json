@@ -1,0 +1,12 @@
+{
+  "pid": 14086,
+  "caffeinate_pid": 14087,
+  "command": [
+    "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/timestral_zero_shot/worktree/experiments/2026_10_timestral/.venv/bin/python",
+    "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/timestral_zero_shot/worktree/experiments/2026_10_nn_hillclimb/run.py",
+    "--registration",
+    "M_20261018_005"
+  ],
+  "launched_at": "2026-10-18T13:19:59.296090-07:00",
+  "log": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_hillclimb_iterative/runner.log"
+}

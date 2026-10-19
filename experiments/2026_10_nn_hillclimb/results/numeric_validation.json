@@ -1,0 +1,1261 @@
+{
+  "passed": 314,
+  "checks": [
+    {
+      "name": "input_hash_panel.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_hash_nn_scores_0.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_hash_nn_scores_1.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_hash_nn_scores_2.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_hash_nn_hysteresis.py",
+      "passed": true
+    },
+    {
+      "name": "input_hash_factor_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "code_hash_run.py",
+      "passed": true
+    },
+    {
+      "name": "code_hash_trainer.py",
+      "passed": true
+    },
+    {
+      "name": "code_hash_search.py",
+      "passed": true
+    },
+    {
+      "name": "code_hash_benchmark.py",
+      "passed": true
+    },
+    {
+      "name": "code_hash_tests.py",
+      "passed": true
+    },
+    {
+      "name": "code_hash_finalize.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_hash_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "dependency_hash_hill_evaluate.py",
+      "passed": true
+    },
+    {
+      "name": "original_hash_train_nn.py",
+      "passed": true
+    },
+    {
+      "name": "original_hash_train_floor.py",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2014-02-01_c691ffddb84a9d6f02611c0e",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_b5acc2f2d7db0ea0ccb3cc93_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_0c8164426212f544254bbbfa_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_cc9c5c7bdbc0d7370c1cb967_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_c691ffddb84a9d6f02611c0e_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_abc096f4817867ae41123bc4_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_b944e23decfe1f8daf6d6086_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_df5bddec1f2637ede556f406_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_bc1fda85eee6c3179e348001_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_a8d56827d14f078c154a6280_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_a8d56827d14f078c154a6280_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2014-02-01_212300c55879a892f532d50d_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_212300c55879a892f532d50d_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_a9cdbbe848db01f3cb53dc71_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2014-02-01_41329aa9fa1af582a509867c_M8",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2014-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2015-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_80453115c52a3d62c2f55fc7_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_3cca30e9b62e495d022e3e8f_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_3cca30e9b62e495d022e3e8f_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_ffeab4c0bbab8eeec4581cef_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_b2c087554e1c294f8854df29_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_d6ba73d8a552b33310fe5d47_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_120c41317451807e12a062c6_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_91ef4637f2002bc967522a9f_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_15331eb3fa17279f047b4433_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_b9f7c0364cfec63d652c4ac1_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_ff9ccb2a0cb262b515a1dce0_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2015-02-01_6422389754e3be19beeeabf2_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_572538b4bad6fae485a4e456_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2015-02-01_efe3e3bbdae1df42c10707d5_M16",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2015-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2016-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_f50d40b4a5c3df7a1a920f8a_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_f50d40b4a5c3df7a1a920f8a_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_2a902dbb25b23a8de8a8fe6b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_ba84833d4fbe9708dcac369a_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_b2d404a2373f1b9f6d8bbd3c_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_d4ab7b4e209c45187c79a16b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_b0b01fb2940e91b93fed3998_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_eaf626929a031fc97f35e98b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_a1b27df4e605a9b38ca62117_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_da71f8a8e8ee1ef29d1778b9_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_6422389754e3be19beeeabf2_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_14ebb917f37a227a25d9f746_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_9293c386b055d85859c34850_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2016-02-01_0a702317025fef9793883677_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_900863d218e0a9613496def8_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2016-02-01_2d50d36c0c7b2e1d19e0a8ad_M16",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2016-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2017-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_2354208d7989a5a1b4c9e572_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_4df4f005f5eb0d1d0e288874_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_77003fae41d55bf04a0e959a_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_fe7f2c65a5c1cb2613183d37_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_8afba3c5dde31178abdb092c_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_e475250a324136f7da3e2077_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_8c8963286591e90f914bce73_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_ca5a7c1e630a363c748e9d14_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_79aa9cd22ebcbf40205847aa_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_934e70062b79fc55499b66ec_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_1c58a0d6f89d3d7ecbc11886_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_6321caab55619e40b6a0a251_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2017-02-01_c1e11ae56ea5e4fc11f4df65_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_c1e11ae56ea5e4fc11f4df65_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_2b7c9b8e2949df4144b7d76c_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_d568aae85570fd70af292bc5_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_6c16b0d2ba65706cc92b6f60_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2017-02-01_baa9b5d693fd56efad4e1798_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2017-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2018-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_840df35d90d42e1f6970036b_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_840df35d90d42e1f6970036b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_38f5d780bc27b3d9066ae155_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_8afba3c5dde31178abdb092c_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_cd577ca1962b279fd4d95d68_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_3203a6268445a6096791b40d_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_73d876fbe445cc4e07c15621_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_1c58a0d6f89d3d7ecbc11886_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_0658d83811914f012fb48116_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_283215a0caa2056ad25320e2_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2018-02-01_5260da455c73b7db9d81fb88_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_5260da455c73b7db9d81fb88_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2018-02-01_5f88a245f60cdc9c461d9419_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2018-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2019-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_28ffc63420356402bcc156b7_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_80453115c52a3d62c2f55fc7_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_da3beaf38a78351462ba5bc7_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_da3beaf38a78351462ba5bc7_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_5b393fe27acec49259768517_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_5ff1922b620c39046177297d_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_1de9e38e12ac6cc2aee099ad_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_96e4411178d3d3aaee7c452e_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_2cdcad3dce363e2101febf70_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_5260da455c73b7db9d81fb88_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_5260da455c73b7db9d81fb88_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_b11dce2e2436c705ca19b506_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_33c62c481344791bcdff5c2d_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_d41202dcc30dd3bae97a0e7c_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_d8f2aa6b47ea1476f6d35bdf_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_1a439d40210549814a0ef5f2_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_cd577ca1962b279fd4d95d68_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_e1c9e69731fd1b0648ccc0e6_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_340d2a1532cffa49e280d107_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_0af34aab2ec3dee90d6e96fc_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_5c6b228cf2a630d39406d0da_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2019-02-01_d251f151d504c72138f8ab2b_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_0997aed8320edf0e54fc8ce8_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_7d5d510b5f05a4c001840ae5_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_7d5d510b5f05a4c001840ae5_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_260e30376b795a67140f9a58_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_3e5793a14dc078864331cf7a_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2019-02-01_f1384cb8efc9b37343a2b0cb_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2019-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2020-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_dc53c95abea867c97b2bfed6_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_dc53c95abea867c97b2bfed6_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_49bea79a44927d3f316021ba_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_09d9cccf41f82b4729f77c51_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_26532713e68bf8ebc444f75a_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_7d8b4263d8a89c916443b984_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_b9c15b7e167afb1ed01b1703_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_2e21ff1942839bc40712f00e_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_5260da455c73b7db9d81fb88_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_5260da455c73b7db9d81fb88_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_b7cf884aba38082c301a9f35_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_15b9ad58306b126a9f8b4bc9_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_eaf626929a031fc97f35e98b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_9f5a26e5eea818172959c791_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_8cb02267a1d46ea8a0d8853d_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_3c09406efe1defd8d4644c4c_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2020-02-01_1ac20513885d500bc836bd4e_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_1ac20513885d500bc836bd4e_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2020-02-01_ed5c3ce133607dc2233cfc28_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2020-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2021-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_5135e0bf1835a52c84dba054_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_0ff5c3c808b968ff2ab3521c_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_c2f5b04a34a06254992120f8_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_68989b2c32ddcb25435dcd38_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_2c08f0abf66e08419a3c995a_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_8c6f72c57b8dac4babbd0aae_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_50ab3f4a2b36e748ab755538_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_2739098cf9d87d5e2a90c24e_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_69ebda89ac9f381564d1a80b_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_be79eeca5c14e43b2d6b8c7a_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_ed0af092851add8dc990189c_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_91ef4637f2002bc967522a9f_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_f2077f92b951f7704f5bab76_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_cea8e008043360a97822c69f_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_59cc1206184439ca66a08406_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_aefcea208fe5110a3d7713ff_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_90b73b0abf7e426e00e5c77a_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_c148b16d450b23b1904330af_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2021-02-01_1ac20513885d500bc836bd4e_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_87851e238f87fdbe2cf62891_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_372906821677852a5589b98f_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2021-02-01_372906821677852a5589b98f_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2021-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2022-02-01_1eb477056c2dad2dd280d66b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_acbf7d4bbc757cfcbfbf94ef_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_c0c3534d9d9d08d2e50308d0_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_68989b2c32ddcb25435dcd38_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_2c08f0abf66e08419a3c995a_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_0e3aa9c1fee07da4af2ce40e_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_9f1c8115912cb876de7b03d5_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_1eb477056c2dad2dd280d66b_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_a8d8ea4f741ba03c6100d714_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_df401015072596e538a03a97_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_a8d52f5770057b965eedb774_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_ba581bd9ae97f3ca1e358f96_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_ab401e2e4b3911bf8af6d2d6_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_a5cc7390e9347dedf5eed446_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2022-02-01_de91c76a81b27db531f324bf_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_410df1bee7a395fee8319d2c_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_b18ab1afd29df7e0502d3bf8_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2022-02-01_b18ab1afd29df7e0502d3bf8_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2022-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2023-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_17d11be49981879ccc6410ee_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_36d39e5cf220fdada98bb341_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_80453115c52a3d62c2f55fc7_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_ee1190c31fc85831e786bf2b_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_801bdda056aab285be238d7e_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_5fea6fc3803bd85cdd34c18c_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_e691fe504ef9f2a4c86ed9f2_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_1185d3d5fc451587e05c95ea_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_75271e54c5562e57d45693f7_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_eaf302cf5add059ed1367be0_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_eaf302cf5add059ed1367be0_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_fc6359019158103c4afd5328_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_ba581bd9ae97f3ca1e358f96_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_4cde781a67f88836b7185df3_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2023-02-01_e14049e1813b71619e5dd85c_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_3334b70c93b6a905b2adef11_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_5ceb16d97e9edaa4607821e1_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2023-02-01_b63cbd8361cf80987660b47a_M12",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2023-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2024-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_bdce86ebc738e0da42f27121_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_e4c6e9604e52cfe0b6c08836_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_4845cbad1baee45cf5ebdd29_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_b5acc2f2d7db0ea0ccb3cc93_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_b928afe4bca45a53e98e258b_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_3bf95091af192b98726c7a96_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_3bf95091af192b98726c7a96_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_e691fe504ef9f2a4c86ed9f2_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_1185d3d5fc451587e05c95ea_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_75271e54c5562e57d45693f7_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_eaf302cf5add059ed1367be0_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_fc6359019158103c4afd5328_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_88aff48741556eb427c13aaa_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_bda8a0b270b8cbc6b19b1f6f_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_0a41506c3e9455a8e6be0778_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_7241c44d8e71f4a99075e11e_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_e00090fbe18ef5cc1612d0b4_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_f98826eb565ac813c85fa748_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2024-02-01_96391eb2d3d3e08d3614c0c2_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_96391eb2d3d3e08d3614c0c2_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2024-02-01_1b02679352ab2e83d837899d_M8",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2024-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2025-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_bdce86ebc738e0da42f27121_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_e4c6e9604e52cfe0b6c08836_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_4845cbad1baee45cf5ebdd29_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_a6c8719db1fc3eae12aea869_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_b5acc2f2d7db0ea0ccb3cc93_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_8a47ba83f6efb5c4b1a3604b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_e823beb57c24649fc76d96fb_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_2db57fc714c27dc9a5a1fd38_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_c2c9bd5345f648373cdf0802_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_c2c9bd5345f648373cdf0802_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_8eb734feb2643c27f2f578dd_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_7ed28be5479eba3cd781cb41_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_cf359fe41c2389ecc5bd08a5_M16",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_5260da455c73b7db9d81fb88_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_0fb87fa6c62d7eb0e3b7c21d_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_807be820e4ad4b96b4dec921_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_559c3632dbda8690304d277e_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_8da4c881b94710fc5396a50a_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_760d2bdd13a67be71738273e_M8",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_843ef1276a3050b401f2e062_M8",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2025-02-01_d06325748184246faa1e1825_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_1cc5dc042dfd60db7c0b053f_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2025-02-01_dcb5fb8342ef52ae11af6160_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2025-02-01",
+      "passed": true
+    },
+    {
+      "name": "ninety_nets_2026-02-01_c199a8f7fb1bc0c4ea20892b",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_c199a8f7fb1bc0c4ea20892b_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_bdce86ebc738e0da42f27121_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_e4c6e9604e52cfe0b6c08836_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_7916573b46bedddc507f5ba8_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_7916573b46bedddc507f5ba8_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_cde031f2d7a1fa28879cb8e9_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_8771eeaf77c767a856c57f1d_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_b272c908bd4945cbe71462a8_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_8a47ba83f6efb5c4b1a3604b_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_770f6fd4dc8db0c61c3080fd_M20",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_2a902dbb25b23a8de8a8fe6b_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_33ce4e7182a834003a8d069f_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_54bd975823788f586f63f9a9_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_e8df0b0acaddbe42288ff8f1_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_6f4bdb3057aae6977418f2c3_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_0a41506c3e9455a8e6be0778_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_8781246cb223f79c3f4ac630_M20",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_8781246cb223f79c3f4ac630_M12",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_742d175e7908fc1b8aca8840_M12",
+      "passed": true
+    },
+    {
+      "name": "bounded_path_2026-02-01_7b0882387b833ef0ff78938d_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_af10b545467ad64d067b233a_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_bf3928c3d5f4830328a5d671_M16",
+      "passed": true
+    },
+    {
+      "name": "monotonic_neighbor_2026-02-01_bf3928c3d5f4830328a5d671_M20",
+      "passed": true
+    },
+    {
+      "name": "fallback_rule_2026-02-01",
+      "passed": true
+    },
+    {
+      "name": "primary145_fixed34",
+      "passed": true
+    },
+    {
+      "name": "independent_pooled_return_replay",
+      "passed": true
+    },
+    {
+      "name": "baseline_primary_reproduction",
+      "passed": true
+    },
+    {
+      "name": "holdings_unique_eight",
+      "passed": true
+    },
+    {
+      "name": "independent_weighted_accounting",
+      "passed": true
+    },
+    {
+      "name": "statsmodels_HAC_parity",
+      "passed": true
+    },
+    {
+      "name": "wealth_initial_one_CAGR",
+      "passed": true
+    },
+    {
+      "name": "allfits_budget",
+      "passed": true
+    }
+  ]
+}

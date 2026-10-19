@@ -1,0 +1,59 @@
+{
+  "passed": 1,
+  "record": {
+    "ts": "2026-10-19T10:27:49",
+    "experiment_id": "M_20261019_001",
+    "author": "codex",
+    "model_id": "unknown",
+    "model_version": "unknown",
+    "session_id": "unknown",
+    "experiment_name": "nn_v6d_controlled_cadence_and_weights",
+    "experiment_dir": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_cadence_weights",
+    "hypothesis_text": "Stable validation membership and shared date-indexed fitted neural networks isolate whether more frequent estimation captures changing cross-country relationships; rank-based stopping and fixed alternative weights may capture incremental gross return on corrected v6d inputs.",
+    "gate_ladder": [
+      {
+        "gate": 1,
+        "description": "Frozen v6d provenance and full canonical reproduction"
+      },
+      {
+        "gate": 2,
+        "description": "Chronology, shared-model identity, warm ancestry, full accounting and independent report audit"
+      },
+      {
+        "gate": 3,
+        "description": "Preregistered 77-comparison simultaneous inference and draw/era robustness"
+      },
+      {
+        "gate": 4,
+        "description": "Timestamped forward confirmation before promotion; not run"
+      }
+    ],
+    "prd_path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_cadence_weights/PREREG.md",
+    "pre_registered": true,
+    "status": "dead",
+    "verdict": "DEAD",
+    "died_at_gate": 3,
+    "gate_results": [
+      {
+        "gate": 1,
+        "passed": true
+      },
+      {
+        "gate": 2,
+        "passed": true
+      },
+      {
+        "gate": 3,
+        "passed": false
+      },
+      {
+        "gate": 4,
+        "passed": false,
+        "status": "not_run"
+      }
+    ],
+    "evidence_path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_cadence_weights/results/RESULTS.md",
+    "lesson": "Controlled v6d cadence, rank stopping and weighting yielded no alternative passing simultaneous inference and draw/era improvement gates; retain the production recipe.",
+    "verdict_date": "2026-10-19"
+  }
+}

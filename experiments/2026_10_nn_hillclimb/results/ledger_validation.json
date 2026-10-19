@@ -1,0 +1,8 @@
+{
+  "passed": 1,
+  "check": "methodology_verdict_append_and_fold_readback",
+  "registration": "M_20261018_005",
+  "verdict": "DEAD",
+  "died_at_gate": 3,
+  "evidence_path": "experiments/2026_10_nn_hillclimb/results/RESULTS.md"
+}

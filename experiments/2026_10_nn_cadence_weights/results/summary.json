@@ -1,0 +1,35 @@
+{
+  "registration": "M_20261019_001",
+  "status": "validated",
+  "historical_verdict": "DEAD",
+  "passed_books": [],
+  "months": 260,
+  "period": "2005-02 to 2026-09",
+  "primary_baseline": {
+    "mean_ann_pct": 3.1195401358056505,
+    "nw_t": 2.9950516593601773,
+    "se_ann_pct": 1.0415647176089335,
+    "cagr_pct": 11.09766440681037,
+    "benchmark_cagr_pct": 8.272945076835025,
+    "ir": 0.5134706245183434,
+    "tracking_error_pct": 6.07540137029632,
+    "max_drawdown_pct": -58.518797580068615,
+    "max_relative_drawdown_pct": -10.715885882597087,
+    "effective_holdings": 8.0,
+    "maximum_weight": 0.125,
+    "target_weight_turnover_ann_pct": 260.6177606177606,
+    "positive_month_fraction": 0.5538461538461539
+  },
+  "total_fits": 72090,
+  "portfolio_count": 40,
+  "comparison_count": 77,
+  "simultaneous_critical": 3.1623572118958894,
+  "forward_confirmation": "NOT_RUN",
+  "production_changed": false,
+  "caveats": [
+    "Known historical sample, screened inputs and revised data; no untouched holdout.",
+    "Eligible universe32/33/34 follows frozen inception schedule.",
+    "Warm starting retains information older than60 months.",
+    "Gross index-close results; no executable ETF performance claim."
+  ]
+}

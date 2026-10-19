@@ -1,0 +1,8 @@
+{
+  "passed": 7,
+  "automatic_numeric_checks": 49,
+  "purpose": "Known-answer identical baseline on both sides; synthetic choices only under diagnostic subdirectory",
+  "original_engine_full_active_pct": 3.3189314717022356,
+  "original_engine_primary_active_pct": 3.963717921039896,
+  "report": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_hillclimb_iterative/baseline_only_finalizer_smoke/results/report.html"
+}

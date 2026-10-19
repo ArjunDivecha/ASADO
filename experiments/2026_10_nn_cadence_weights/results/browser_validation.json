@@ -1,0 +1,203 @@
+{
+  "passed": 66,
+  "failed": 0,
+  "checks": [
+    "40_complete_table_rows",
+    "selection_canonical_12m/equal8",
+    "selection_canonical_12m/mild8",
+    "selection_canonical_12m/steep8",
+    "selection_canonical_12m/broad16",
+    "selection_canonical_12m/invvol8",
+    "selection_soft_12m/equal8",
+    "selection_soft_12m/mild8",
+    "selection_soft_12m/steep8",
+    "selection_soft_12m/broad16",
+    "selection_soft_12m/invvol8",
+    "selection_soft_3m/equal8",
+    "selection_soft_3m/mild8",
+    "selection_soft_3m/steep8",
+    "selection_soft_3m/broad16",
+    "selection_soft_3m/invvol8",
+    "selection_soft_1m/equal8",
+    "selection_soft_1m/mild8",
+    "selection_soft_1m/steep8",
+    "selection_soft_1m/broad16",
+    "selection_soft_1m/invvol8",
+    "selection_rank_12m/equal8",
+    "selection_rank_12m/mild8",
+    "selection_rank_12m/steep8",
+    "selection_rank_12m/broad16",
+    "selection_rank_12m/invvol8",
+    "selection_rank_3m/equal8",
+    "selection_rank_3m/mild8",
+    "selection_rank_3m/steep8",
+    "selection_rank_3m/broad16",
+    "selection_rank_3m/invvol8",
+    "selection_rank_1m/equal8",
+    "selection_rank_1m/mild8",
+    "selection_rank_1m/steep8",
+    "selection_rank_1m/broad16",
+    "selection_rank_1m/invvol8",
+    "selection_warm_1m/equal8",
+    "selection_warm_1m/mild8",
+    "selection_warm_1m/steep8",
+    "selection_warm_1m/broad16",
+    "selection_warm_1m/invvol8",
+    "desktop_no_page_overflow",
+    "desktop_metrics_fit",
+    "desktop_charts_framed",
+    "mobile_no_page_overflow",
+    "mobile_metrics_fit",
+    "mobile_charts_framed",
+    "disclosure_Cadence, stopping metric and weighting contrasts",
+    "disclosure_Rank diagnostics",
+    "expanded_tables_no_page_overflow",
+    "download_portfolio_summary.csv",
+    "download_contrasts.csv",
+    "download_monthly.csv",
+    "download_annual.csv",
+    "download_eras.csv",
+    "download_draw_robustness.csv",
+    "download_rank_diagnostics.csv",
+    "download_update_diagnostics.csv",
+    "download_sensitivities.csv",
+    "download_holdings.csv",
+    "download_audit.json",
+    "download_summary.json",
+    "download_PREREG.md",
+    "download_CLARIFICATIONS.md",
+    "no_browser_errors",
+    "visual_desktop_mobile_charts_and_text"
+  ],
+  "geometries": [
+    {
+      "name": "desktop",
+      "viewport": 1440,
+      "body": 1425,
+      "metrics": true,
+      "charts": [
+        {
+          "id": "absolute",
+          "width": 1152,
+          "layout": 1152,
+          "paths": 6,
+          "legend_clear": true,
+          "legend_inside": true
+        },
+        {
+          "id": "relative",
+          "width": 1152,
+          "layout": 1152,
+          "paths": 4,
+          "legend_clear": true,
+          "legend_inside": true
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "viewport": 390,
+      "body": 375,
+      "metrics": true,
+      "charts": [
+        {
+          "id": "absolute",
+          "width": 347,
+          "layout": 347,
+          "paths": 6,
+          "legend_clear": true,
+          "legend_inside": true
+        },
+        {
+          "id": "relative",
+          "width": 347,
+          "layout": 347,
+          "paths": 4,
+          "legend_clear": true,
+          "legend_inside": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "file": "portfolio_summary.csv",
+      "status": 200,
+      "bytes": 16702
+    },
+    {
+      "file": "contrasts.csv",
+      "status": 200,
+      "bytes": 14050
+    },
+    {
+      "file": "monthly.csv",
+      "status": 200,
+      "bytes": 1158643
+    },
+    {
+      "file": "annual.csv",
+      "status": 200,
+      "bytes": 54403
+    },
+    {
+      "file": "eras.csv",
+      "status": 200,
+      "bytes": 45881
+    },
+    {
+      "file": "draw_robustness.csv",
+      "status": 200,
+      "bytes": 15325
+    },
+    {
+      "file": "rank_diagnostics.csv",
+      "status": 200,
+      "bytes": 530
+    },
+    {
+      "file": "update_diagnostics.csv",
+      "status": 200,
+      "bytes": 45282
+    },
+    {
+      "file": "sensitivities.csv",
+      "status": 200,
+      "bytes": 13431
+    },
+    {
+      "file": "holdings.csv",
+      "status": 200,
+      "bytes": 5179035
+    },
+    {
+      "file": "audit.json",
+      "status": 200,
+      "bytes": 13170
+    },
+    {
+      "file": "summary.json",
+      "status": 200,
+      "bytes": 1246
+    },
+    {
+      "file": "PREREG.md",
+      "status": 200,
+      "bytes": 8465
+    },
+    {
+      "file": "CLARIFICATIONS.md",
+      "status": 200,
+      "bytes": 898
+    }
+  ],
+  "errors": [],
+  "report_sha256": "820854932f9d6abb1d08bdb61b3cf662109c17c1abf1fda72cb9362851cd3530",
+  "visual_evidence": [
+    "output/playwright/desktop.png",
+    "output/playwright/desktop_relative.png",
+    "output/playwright/mobile.png",
+    "output/playwright/mobile_charts.png",
+    "output/playwright/mobile_relative.png"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": 1,
+  "check": "all_archived_files_hash_readback_and_event_log_decompression",
+  "files_verified": 25,
+  "report_sha256": "5a58e241f9b0c4c93a322e28fb06170bf426843d8d14614acb29e057ec6ac717",
+  "browser_validated_report": true
+}

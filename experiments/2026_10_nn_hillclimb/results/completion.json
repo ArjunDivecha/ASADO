@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "registration": "M_20261018_005",
+  "scientific_verdict": "DEAD",
+  "failed_gate": 3,
+  "validation_counts": {
+    "automatic_numeric": 314,
+    "independent_postrun_audit": 145,
+    "browser": 6,
+    "archive_readback": 1,
+    "methodology_readback": 1,
+    "rerun_preflight": 39
+  },
+  "checks_passed": 506,
+  "successful_net_fits": 338513,
+  "failed_net_fits": 16,
+  "distinct_model_configurations": 5514,
+  "annual_searches": 13,
+  "paths": 78,
+  "accepted_moves": 186,
+  "stop_counts": {
+    "no_improvement": 77,
+    "model_budget": 1
+  },
+  "baseline_retained_years": 11,
+  "primary_months": 145,
+  "selected_active_ann_pct": 3.4720143909842496,
+  "baseline_active_ann_pct": 3.963717921039895,
+  "paired_gap_ann_pp": -0.49170353005564493,
+  "paired_nw_t": -1.0446090490198916,
+  "paired_bootstrap95_ann_pp": [
+    -1.530749586952533,
+    0.2639789697947643
+  ],
+  "launched_at": "2026-10-18T13:19:59.296090-07:00",
+  "training_finished_at": "2026-10-18T21:36:54.736900-07:00",
+  "validated_at": "2026-10-18T22:10:37.026948-07:00",
+  "report": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_hillclimb/results/report.html",
+  "production_pipeline_changed_by_this_trial": false,
+  "forward_confirmation_performed": false,
+  "paid_compute_used": false,
+  "temporary_browser_server_stopped": true,
+  "cache_retained": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_hillclimb_iterative/cache.sqlite",
+  "archive_manifest": "archive_manifest.json"
+}

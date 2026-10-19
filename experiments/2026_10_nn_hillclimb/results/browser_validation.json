@@ -1,0 +1,16 @@
+{
+  "passed": 6,
+  "engine": "Playwright Chromium",
+  "checks": [
+    {"name": "desktop_chart_and_matched_numbers", "passed": true, "viewport": [1440, 1000], "document_width": 1425, "traces": 5, "points_per_trace": 146, "initial_wealth": 100, "initial_relative": 0, "all_values_finite": true, "matched_active_values": [3.472, 3.964]},
+    {"name": "legend_toggles_both_panels_without_overlapping_tip", "passed": true},
+    {"name": "all78_paths_expand", "passed": true, "rows": 78},
+    {"name": "all11_evidence_links_return_content", "passed": true, "responses": 11, "all_status200_and_nonempty": true},
+    {"name": "mobile390_no_overflow_nonblank_no_tip", "passed": true, "viewport": [390, 844], "document_width": 375, "chart_width": 339, "chart_height": 620, "notifier_count": 0},
+    {"name": "no_console_or_page_errors", "passed": true, "errors": []}
+  ],
+  "screenshots": ["screenshots/desktop.png", "screenshots/mobile.png"],
+  "visual_inspection_passed": true,
+  "presentation_only_repairs": ["Grouped legend controls across both chart panels", "Disabled Plotly first-use tip that overlapped the mobile heading"],
+  "training_and_search_source_unchanged": true
+}

@@ -1,0 +1,161 @@
+{
+  "passed": 39,
+  "checks": [
+    {
+      "name": "screen_256_unique_deterministic",
+      "passed": true
+    },
+    {
+      "name": "baseline_first",
+      "passed": true
+    },
+    {
+      "name": "all_five_losses_in_screen",
+      "passed": true
+    },
+    {
+      "name": "unique_neighbors_mse",
+      "passed": true
+    },
+    {
+      "name": "one_active_coordinate_mse",
+      "passed": true
+    },
+    {
+      "name": "unique_neighbors_huber",
+      "passed": true
+    },
+    {
+      "name": "one_active_coordinate_huber",
+      "passed": true
+    },
+    {
+      "name": "unique_neighbors_soft_top8",
+      "passed": true
+    },
+    {
+      "name": "one_active_coordinate_soft_top8",
+      "passed": true
+    },
+    {
+      "name": "unique_neighbors_warm_soft",
+      "passed": true
+    },
+    {
+      "name": "one_active_coordinate_warm_soft",
+      "passed": true
+    },
+    {
+      "name": "unique_neighbors_warm_dual",
+      "passed": true
+    },
+    {
+      "name": "one_active_coordinate_warm_dual",
+      "passed": true
+    },
+    {
+      "name": "inactive_parameters_canonical",
+      "passed": true
+    },
+    {
+      "name": "genuine_three_step_climb",
+      "passed": true
+    },
+    {
+      "name": "plateau_stops",
+      "passed": true
+    },
+    {
+      "name": "whole_neighborhood_budget_no_partial_winner",
+      "passed": true
+    },
+    {
+      "name": "move_cap_not_claimed_optimum",
+      "passed": true
+    },
+    {
+      "name": "six_distinct_starts_loss_diversity",
+      "passed": true
+    },
+    {
+      "name": "seed_fidelity_nested",
+      "passed": true
+    },
+    {
+      "name": "inner_bootstrap_zero",
+      "passed": true
+    },
+    {
+      "name": "inner_bootstrap_constant",
+      "passed": true
+    },
+    {
+      "name": "screen_climb_finalist_future_outcome_poison_invariant",
+      "passed": true
+    },
+    {
+      "name": "selector_rejects_outer_labels",
+      "passed": true
+    },
+    {
+      "name": "unchanged_original_trainer_exact_scores",
+      "passed": true
+    },
+    {
+      "name": "training_and_stopping_before_origin",
+      "passed": true
+    },
+    {
+      "name": "all_future_labels_poison_invariant",
+      "passed": true
+    },
+    {
+      "name": "future_features_poison_origin_invariant",
+      "passed": true
+    },
+    {
+      "name": "explicit_loss_finite_mse",
+      "passed": true
+    },
+    {
+      "name": "explicit_loss_finite_huber",
+      "passed": true
+    },
+    {
+      "name": "explicit_loss_finite_soft_top8",
+      "passed": true
+    },
+    {
+      "name": "explicit_loss_finite_warm_soft",
+      "passed": true
+    },
+    {
+      "name": "explicit_loss_finite_warm_dual",
+      "passed": true
+    },
+    {
+      "name": "huber_delta_changes_training",
+      "passed": true
+    },
+    {
+      "name": "extended_controls_relu",
+      "passed": true
+    },
+    {
+      "name": "extended_controls_silu",
+      "passed": true
+    },
+    {
+      "name": "unknown_loss_fails_closed",
+      "passed": true
+    },
+    {
+      "name": "basket_switch_carries_actual_holdings",
+      "passed": true
+    },
+    {
+      "name": "fit_budget_arithmetic",
+      "passed": true
+    }
+  ]
+}

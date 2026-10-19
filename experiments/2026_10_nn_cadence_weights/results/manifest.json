@@ -1,0 +1,52 @@
+{
+  "registration": "M_20261019_001",
+  "registered_at": "2026-10-19T10:27:49.809842-07:00",
+  "inputs": {
+    "panel.parquet": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/Data/panel_v6d_prod/feature_panel_v6d_prod.parquet",
+      "sha256": "e436a2dbd63f5fd8d1f806f32c9c8322ce49945f74d8af8bb35a4f3a09a7d75c"
+    },
+    "factors.json": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/factor_set_v6d_prod.json",
+      "sha256": "9da189fe982d41eb114b161a9c30ae5cf2a092c27a046ede70636095533b0ea5"
+    },
+    "train_nn.py": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/train_nn.py",
+      "sha256": "7a8b5693884b430918e0ced0d777fa73f2eb56a2e5a2052684a4aeac3351850a"
+    },
+    "hysteresis.py": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/hysteresis.py",
+      "sha256": "b9a1a2f671bdbbfb933e620898eedc7ac16912441ecb9a1d787d830d37f64fff"
+    },
+    "production_recipe.py": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/production/run_monthly.py",
+      "sha256": "e4be32d8243b8d307550e2224dc90b2881014f3c8f72d62d9229d1b8a0bbec5b"
+    },
+    "v6d_summary.json": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/results/issue6_v6d_20261018_151045/summary.json",
+      "sha256": "4e6e2fe4fba3291817ab0a08d4e5cd3d62ca15a95f0f66203ea051350dbbf586"
+    },
+    "predictions_0.parquet": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/results/walk_20261018_151049_v6d_prod_s0/predictions_oos.parquet",
+      "sha256": "95c4bd3bc6fde605071d510f91ec928c320ba15c052aedc6bd7158917c5440b7"
+    },
+    "predictions_1000.parquet": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/results/walk_20261018_151206_v6d_prod_s1000/predictions_oos.parquet",
+      "sha256": "bc4361261a0ed2c0246821672ed24834955d2b1f147bad2d180767c039f204df"
+    },
+    "predictions_2000.parquet": {
+      "source": "/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/rank_model/results/walk_20261018_151322_v6d_prod_s2000/predictions_oos.parquet",
+      "sha256": "e1ba36574e0cd9ec30224782c1a5d1079f799eb7472e5e5ddd432a3d5778b9e2"
+    }
+  },
+  "prereg_sha256": "3b91c9f05a24f4157e76382f52b3eb78e6b9757d461d1809f1066df244c5d993",
+  "training_code": {
+    "common.py": "e74c8f89d65c2578c18adc0a8fbd242244aaad214c5862623b54f0e7b73fd46a",
+    "training.py": "5d249af6ef15b9e30ccb4a5ed249e8d823533089cd27357f9548cef2a911f8b8",
+    "preflight.py": "834a16ae10142d8de2054487a62bab5b130228ca1cbddcccb2ee4533f41d59a2",
+    "run.py": "bcb6eaff88c2d054d23a4271e6715dffa77803ae4e32ac8e3e43e7f85c58b795"
+  },
+  "workers": 14,
+  "total_new_fits": 72090,
+  "quiet_window": "06:00-08:30 America/Los_Angeles"
+}

@@ -2528,3 +2528,41 @@ T2 NN session was sent the Issue 6 results. Watch the November forward basket (i
 ---
 SESSION END: 2026-10-18 13:45 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-18 15:56 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---
+
+### Session Summary
+User said "Make the changes to production"; the corrected-input model (v6d) is now live. No Bloomberg calls, no trades, October not re-issued. Nov 1 automatic run will score with v6d; read-only November preflight passes (0 new Bloomberg names). ASADO commit 9f72a06, T2 NN commit 5fc9c0a (README headline and Issue 6 entry). All 74 monthly tests pass (71 original plus 3 new in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/tests/test_monthly_v6_inputs.py`). The Global Data Mart session independently confirmed the new monthly Shiller sheet matches its render cell for cell (9,236 equal, 0 differences).
+
+### Decisions Made
+- Production scores v6d: stale cells blanked after z-scoring (Poland and Philippines), Bloom Country Risk quarantined, Shiller PE in local terms.
+- Rehearsed monthly flow in two sandboxes; results matched exactly.
+- Did not copy the Data Mart's whole T2 Master into ASADO (it differs on many other sheets from newer pulls). Replaced only the Shiller sheet.
+
+### Architecture / Design
+- **Production backtest is lower than the research figure:** production only receives z-scores, so masking happens post-hoc. That version earns **+3.12%/yr** vs +3.32% for v4 (gap 0.20 pts, t −0.30). The +3.34% belongs to the research version. Single training runs are ~0.6 pts weaker than v4; the pooled 90-net book is about the same.
+- The 2026-02 nets were retrained with research seeds and reproduce the research model to 7e-9. v4 nets and code are archived in `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/production/archive_v4_pit_slow_ffill_20261018/`.
+- `collect_t2_bloomberg.py` and `monthly_stage.py` request Shiller PE without the USD currency override (same securities, same hit count). `monthly_readiness.py` and `monthly_worker.py` gained a per-month factor-set record: October is checked against v4, November onward against v6d. Both configs re-pinned: `config/monthly_worker.json`, `config/monthly_readiness.json`.
+- Workbook `Data/work/t2/T2 Bloomberg Master.xlsx` repaired after backup. The other 40 sheets are equal on read-back.
+- Backups, hashes and October evidence: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/monthly/reconcile_v6_20261018_151707/`. Docs section added to `docs/MONTHLY_READINESS.md`.
+
+### What To Build Next
+- Rebuild ASADO's T2 warehouse layer on local Shiller before the Feb 2027 refit. Historical Shiller z-scores in the warehouse are still USD-based. This needs DB recreation, so it is a proposed card for a quiet window.
+
+### Constraints & Gotchas
+- October's acceptance had gone ACCEPTANCE_INVALID because an Oct 15 re-run rewrote the contract file with a new timestamp, run folder and snapshot. Scores and basket were byte-identical. Now ACCEPTED_WITH_WARNINGS; old receipt kept as superseded.
+- Backtest: on September's holdings, v6d would have bought Japan and France for October instead of Mexico and the U.S.; the other six names were the same.
+- Monday's 07:30 ASADO daily pull is the first real test that the daily workbook carries local Shiller. GDM's shadow job (`com.arjundivecha.gdm-t2`, 07:50, GDM commit 4798496) compares it and skips only Bloom Country Risk. Diffs appear in `sources/t2/runs/shadow/<date>_daily_by_sheet.csv`.
+
+### Open Questions
+- Whether Monday's daily pull really switches the whole history to local; the daily pull re-pulls from 1999, so it should.
+- Debt to GDP and Sweden CPI stale series remain unaddressed.
+
+### Context for Next Session
+Rank-model memory updated. Watch the Nov 1 run and Monday's GDM shadow comparison.
+
+---
+SESSION END: 2026-10-18 15:56 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
+---

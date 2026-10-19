@@ -10,8 +10,9 @@ evidence packs is the GDELT DOC API (country_news.py), but GDELT throttles
 by IP — no API key exists, ~1 request/5s, and a 15-minute penalty box whose
 timer resets on every request. When GDELT is rate-limited mid-pull, this
 module fetches the same "recent market/economy headlines for country X"
-via the Gemini API with Google Search grounding, which is quota'd per API
-key (Arjun's key), not per IP.
+via Gemini with Google Search grounding, routed through OpenRouter
+(chat completions + the openrouter:web_search server tool, engine "native"),
+billed on ASADO's per-project OpenRouter key rather than per IP.
 
 Explicitly authorized fallback (Arjun, 2026-06-11): "what if we use my
 Gemini api key". Packs produced this way are labeled news_source=
@@ -23,22 +24,23 @@ Returns the SAME dict shape as country_news.fetch_country_news():
                  "sourcecountry"}], "source": "gemini_search"}
 
 INPUT FILES:
-- /Users/arjundivecha/Dropbox/AAA Backup/.env.txt
-    Read only if GEMINI_API_KEY is not already in the environment
-    (first GEMINI_API_KEY= line wins, per house rules).
+- /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/.env
+    OPENROUTER_API_KEY (read via orkit.api_key, nearest .env above this file).
 
 OUTPUT FILES:
 - None (library module; returns data to the caller). When run as a script
   (self-test) it prints the fetched articles for one country to stdout.
 
-VERSION: 1.0
-LAST UPDATED: 2026-06-11
+VERSION: 2.0 (moved to OpenRouter 2026-10-19; was a direct Gemini API call)
+LAST UPDATED: 2026-10-19
 AUTHOR: Claude Code for Arjun Divecha
 
-DEPENDENCIES: requests (ASADO venv). Gemini API v1beta REST
-(generativelanguage.googleapis.com), model gemini-3.5-flash with the
-google_search grounding tool (verified against current docs via Context7
-2026-06-11).
+DEPENDENCIES: requests (ASADO venv); /Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router/orkit.py.
+Model: orkit.model("google/flash") = newest Gemini Flash on OpenRouter.
+Sources: with engine "native" OpenRouter returns NO url_citation annotations
+(verified 2026-10-19); the Google grounding redirect URLs come back only if
+the model is asked to put them in its JSON ("url" key), which this module does.
+Any url_citation annotations that are present (other engines) are also used.
 
 USAGE:
   from country_news_gemini import fetch_country_news_gemini
@@ -51,8 +53,7 @@ NOTES:
   decides what a missing pack means. No silent empty results: an empty
   article list from a successful call is returned as-is and logged loudly
   by the caller.
-- Cost: one grounded generateContent call per country (~7/day worst case);
-  negligible.
+- Cost: one grounded call per country (~7/day worst case); about $0.06 each.
 =============================================================================
 """
 from __future__ import annotations
@@ -66,12 +67,11 @@ from urllib.parse import urlparse
 
 import requests
 
-ENV_TXT = "/Users/arjundivecha/Dropbox/AAA Backup/.env.txt"
-GEMINI_MODEL = "gemini-3.5-flash"
-GEMINI_URL = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    f"{GEMINI_MODEL}:generateContent"
-)
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import BASE_URL, OrkitError, api_key, model  # noqa: E402
+
+GEMINI_MODEL = model("google/flash")  # family -> newest Gemini Flash (OpenRouter slug)
+GEMINI_URL = f"{BASE_URL}/chat/completions"
 
 
 class GeminiNewsError(RuntimeError):
@@ -79,17 +79,10 @@ class GeminiNewsError(RuntimeError):
 
 
 def _gemini_api_key() -> str:
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if key:
-        return key
     try:
-        with open(ENV_TXT, "r") as fh:
-            for line in fh:
-                if line.strip().startswith("GEMINI_API_KEY="):
-                    return line.strip().split("=", 1)[1].strip()
-    except OSError as exc:
-        raise GeminiNewsError(f"GEMINI_API_KEY not in env and {ENV_TXT} unreadable: {exc}")
-    raise GeminiNewsError(f"GEMINI_API_KEY not found in env or {ENV_TXT}")
+        return api_key(__file__)
+    except OrkitError as exc:
+        raise GeminiNewsError(f"OPENROUTER_API_KEY not found: {exc}") from None
 
 
 def _extract_json_array(text: str) -> list[dict]:
@@ -125,17 +118,19 @@ def fetch_country_news_gemini(
         f"Return ONLY a JSON array (no prose) of up to {int(max_records)} "
         f"objects, most important first, each with keys: "
         f'"title" (the headline), "domain" (news source domain like '
-        f'"reuters.com"), "summary" (one sentence). Use only information '
+        f'"reuters.com"), "url" (the source URL exactly as returned by the search tool), "summary" (one sentence). Use only information '
         f"found via search, no invention."
     )
     body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
+        "model": GEMINI_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "tools": [{"type": "openrouter:web_search",
+                   "parameters": {"engine": "native"}}],
     }
     try:
         resp = requests.post(
             GEMINI_URL,
-            headers={"x-goog-api-key": _gemini_api_key(),
+            headers={"Authorization": f"Bearer {_gemini_api_key()}",
                      "Content-Type": "application/json"},
             json=body,
             timeout=timeout,
@@ -149,24 +144,24 @@ def fetch_country_news_gemini(
 
     data = resp.json()
     try:
-        candidate = data["candidates"][0]
-        text = "".join(
-            p.get("text", "") for p in candidate["content"]["parts"]
-        )
+        message = data["choices"][0]["message"]
+        text = message.get("content") or ""
     except (KeyError, IndexError, TypeError) as exc:
         raise GeminiNewsError(f"Unexpected Gemini response shape: {exc}") from exc
 
     raw_articles = _extract_json_array(text)
 
-    # Grounding chunks give us real source URIs (redirect links) keyed by
-    # domain-ish titles; map them onto articles by domain where possible.
+    # url_citation annotations (when the engine returns them) give real source
+    # URLs keyed by title / host; the model-supplied "url" is the fallback.
     chunk_by_domain: dict[str, str] = {}
-    meta = candidate.get("groundingMetadata") or {}
-    for chunk in meta.get("groundingChunks", []):
-        web = chunk.get("web") or {}
-        title, uri = web.get("title", ""), web.get("uri", "")
-        if title and uri:
+    for ann in message.get("annotations") or []:
+        cite = ann.get("url_citation") or {}
+        title, uri = cite.get("title", ""), cite.get("url", "")
+        if not uri:
+            continue
+        if title:
             chunk_by_domain.setdefault(title.lower().strip(), uri)
+        chunk_by_domain.setdefault((urlparse(uri).netloc or "").lower().removeprefix("www."), uri)
 
     now_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     articles = []
@@ -180,7 +175,9 @@ def fetch_country_news_gemini(
             "seendate": now_tag,
             "domain": domain,
             "title": title,
-            "url": chunk_by_domain.get(domain, ""),
+            "url": (str(raw.get("url", "")).strip()
+                    if str(raw.get("url", "")).startswith("http")
+                    else chunk_by_domain.get(domain.removeprefix("www."), "")),
             "language": "English",
             "sourcecountry": "",
         })
@@ -193,6 +190,8 @@ def fetch_country_news_gemini(
         "n_deduped": len(articles),
         "articles": articles,
         "source": "gemini_search",
+        "model": data.get("model", ""),
+        "n_annotations": len(message.get("annotations") or []),
     }
 
 

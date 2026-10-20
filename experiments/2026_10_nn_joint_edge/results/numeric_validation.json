@@ -1,0 +1,17 @@
+{
+  "passed": 4913,
+  "failed": 0,
+  "synthetic_preflight": 28,
+  "future_canary": 2,
+  "independent_preflight": 16,
+  "operational_checks": 2,
+  "independent_numeric_checks": 4865,
+  "complete_origins": 45,
+  "joint_candidates": 270,
+  "mse_member_trajectories": 4050,
+  "joint_epochs": 5525,
+  "production_changed": false,
+  "conditional_calibration_state_replay": true,
+  "hard_rank_boundary_derivative": false,
+  "source_hashes_verified": true
+}

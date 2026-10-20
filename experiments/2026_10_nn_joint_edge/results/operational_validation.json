@@ -1,0 +1,6 @@
+{
+  "passed": 2,
+  "failed": 0,
+  "exclusive_lock_observed": true,
+  "quiet_window_unit_test": true
+}

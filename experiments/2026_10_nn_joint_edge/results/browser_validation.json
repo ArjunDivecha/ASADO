@@ -1,0 +1,39 @@
+{
+  "passed": 79,
+  "failed": 0,
+  "failures": [],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "plots": 2,
+      "links": 8,
+      "page_overflow": false
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "plots": 2,
+      "links": 8,
+      "page_overflow": false
+    },
+    {
+      "name": "narrow",
+      "width": 320,
+      "height": 800,
+      "plots": 2,
+      "links": 8,
+      "page_overflow": false
+    }
+  ],
+  "errors": [],
+  "report_sha256": "cf9c54e5aff42012bc2d54d2d7f236b432650674a09536ccdbc869eefca22688",
+  "visual_review": {
+    "desktop": true,
+    "mobile_wealth": true,
+    "narrow": true
+  },
+  "procedure_sha256": "9900c94a8b63d7988d7b2a50c2d79bb0ffd8de599d5b8d794945646de9d745ac"
+}

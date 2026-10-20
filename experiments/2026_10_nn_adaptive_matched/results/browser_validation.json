@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "passed": 78,
+  "desktop": true,
+  "mobile": true,
+  "narrow": true,
+  "plots": true,
+  "links": true,
+  "visual_review": true,
+  "report_sha256": "9e8da85c63568969ee6202f19348538aa6b6a6ba13ddf5762af1e70cb08b5667",
+  "viewports": [[1440, 1000], [390, 844], [320, 800]],
+  "checks": [
+    "desktop_no_page_overflow", "desktop_title", "desktop_matched_tables", "desktop_plot_counts", "desktop_plot_data", "desktop_no_js_errors",
+    "plotted_wealth_fresh_equal8", "plotted_wealth_fresh_strong8", "plotted_wealth_fresh_s1_softmax", "plotted_wealth_fresh_s1_sparsemax", "plotted_wealth_fresh_s1_entmax", "plotted_wealth_fresh_s1_positive", "plotted_wealth_fresh_s2_softmax", "plotted_wealth_fresh_s2_sparsemax", "plotted_wealth_fresh_s2_entmax", "plotted_wealth_fresh_s2_positive", "plotted_wealth_fresh_combined",
+    "plotted_wealth_retained8_equal8", "plotted_wealth_retained8_strong8", "plotted_wealth_retained8_s1_softmax", "plotted_wealth_retained8_s1_sparsemax", "plotted_wealth_retained8_s1_entmax", "plotted_wealth_retained8_s1_positive", "plotted_wealth_retained8_s2_softmax", "plotted_wealth_retained8_s2_sparsemax", "plotted_wealth_retained8_s2_entmax", "plotted_wealth_retained8_s2_positive", "plotted_wealth_retained8_combined",
+    "download_portfolio_summary.csv", "download_original_references.csv", "download_monthly.csv.gz", "download_candidate_monthly.csv.gz", "download_choices.json.gz", "download_contrasts.csv", "download_era_returns.csv.gz", "download_weights_pooled.npz", "download_normalized_scores.npz", "download_fit_accounting.json.gz", "download_numeric_validation.json", "download_summary.json", "download_PREREG.md", "download_manifest.json", "download_preflight.json",
+    "legend_hide", "legend_restore", "interval_details_open", "all_interval_rows",
+    "mobile_no_page_overflow", "mobile_title", "mobile_matched_tables", "mobile_plot_counts", "mobile_plot_data", "mobile_no_js_errors",
+    "narrow_no_page_overflow", "narrow_title", "narrow_matched_tables", "narrow_plot_counts", "narrow_plot_data", "narrow_no_js_errors",
+    "relative_endpoint_fresh_s1_softmax", "relative_endpoint_fresh_s1_sparsemax", "relative_endpoint_fresh_s1_entmax", "relative_endpoint_fresh_s1_positive", "relative_endpoint_fresh_s2_softmax", "relative_endpoint_fresh_s2_sparsemax", "relative_endpoint_fresh_s2_entmax", "relative_endpoint_fresh_s2_positive", "relative_endpoint_fresh_combined",
+    "relative_endpoint_retained8_s1_softmax", "relative_endpoint_retained8_s1_sparsemax", "relative_endpoint_retained8_s1_entmax", "relative_endpoint_retained8_s1_positive", "relative_endpoint_retained8_s2_softmax", "relative_endpoint_retained8_s2_sparsemax", "relative_endpoint_retained8_s2_entmax", "relative_endpoint_retained8_s2_positive", "relative_endpoint_retained8_combined",
+    "visual_review"
+  ],
+  "screenshots": ["desktop.png", "desktop_fresh_wealth.png", "desktop_retained8_wealth.png", "mobile.png", "mobile_fresh_wealth.png", "mobile_retained8_wealth.png", "narrow.png", "narrow_fresh_wealth.png", "narrow_retained8_wealth.png", "mobile_fresh_relative.png", "mobile_retained8_relative.png"]
+}

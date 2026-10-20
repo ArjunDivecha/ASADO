@@ -2566,3 +2566,31 @@ Rank-model memory updated. Watch the Nov 1 run and Monday's GDM shadow compariso
 ---
 SESSION END: 2026-10-18 15:56 PDT | Agent: Claude Code (auto, idle, session dc8244a3)
 ---
+
+---
+SESSION START: 2026-10-19 12:02 PDT | Agent: Claude Code (auto, sessionend, session ee8269a9)
+---
+
+### Session Summary
+Overseer automated repair agent diagnosed the `asado-daily` failure on 2026-10-19 (weekday 07:30 PT run, critical job). Root cause is Bloomberg API access, not a code regression. No repo edits, no Bloomberg calls, no pipeline retry. Report written to `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-10-19.md`.
+
+### Architecture / Design
+- Failure signature: Parallels Windows VM, Bloomberg processes, `bbcomm.exe`, port forward, firewall rule and TCP 8194 all healthy. BLPAPI handshake rejected every attempt with `Session negotiation failed … result = 1` / "Could not start BLPAPI session".
+- The runner retried every 20 minutes until its 11:00 deadline, then aborted. A second run at 11:30 failed identically.
+- No `-4001`, `-4002` or "Daily Capacity" messages in the logs, so this is not a quota error.
+- Same code ran cleanly on Oct 9 and Oct 12–16, so it is not a regression.
+
+### Constraints & Gotchas
+- Fixer agent could not read `~/Library/LaunchAgents` or the OpusBloomberg folder, so launchd job config and `bbg.py` were not checked.
+- "Likely cause = Terminal in the VM logged out or session expired over the weekend" is inferred from the error only. The VM was not inspected.
+- Job log path did not resolve in the Overseer manifest ("no log path resolved"). Real logs are `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_runner.log` and `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_launchd.log`.
+
+### Open Questions
+- Is the Bloomberg Terminal in the Windows 11 VM actually logged out? Unconfirmed.
+
+### Context for Next Session
+Human action needed: log back in to the Bloomberg Terminal in the Windows VM, then rerun the daily job (uses `--resume`). Today's daily pull was meant to be the first one carrying local-currency Shiller PE, so it did not happen. After the rerun, check the Global Data Mart shadow comparison (`com.arjundivecha.gdm-t2`, `sources/t2/runs/shadow/<date>_daily_by_sheet.csv`) to confirm the daily workbook carries local Shiller. The Nov 1 run depends on the daily workbook being current.
+
+---
+SESSION END: 2026-10-19 12:02 PDT | Agent: Claude Code (auto, sessionend, session ee8269a9)
+---

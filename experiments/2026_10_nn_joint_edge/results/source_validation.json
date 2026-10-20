@@ -1,0 +1,48 @@
+{
+  "training_manifest": {
+    "created_at": "2026-10-19T13:39:33.437414-07:00",
+    "inputs": {
+      "original_references.csv": "41bcff0c26a90749e0c4e55efd64e74d978da564b661ad21c405095280eb0d25",
+      "inputs.npz": "5393f17a06bf4a6feb03e722f594bf876e47fdcc258b9e08354ff7926254f9ee",
+      "weights_pooled.npz": "1e3118689b5afeb65c2878cc4c664b608b2d4085aef30f131099e8225e20f0db",
+      "monthly.csv.gz": "58699bc493c1fcbbf4eaa210549436da5fad43949a578c148d07362cefa10079",
+      "portfolio_summary.csv": "12b4b7899b6a9451acb55ce7519e239cba044578e2b5b193bc112ee7e1699fa2"
+    },
+    "source_inputs": {
+      "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_adaptive_matched/results/normalized_scores.npz": "cab4770ba79906137d3027a78be62f06500346781a146c533e0bf0511cfb68c8"
+    },
+    "dependencies": {
+      "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_adaptive_matched/code/matched.py": "64771dde05a5ccc45be71324a85b5cfc1ca40a4118f2306773affaa877d4b8f6",
+      "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_10_nn_adaptive_selection/code/common.py": "a90106788c86c44081b123f923cdb5185d1ab7a872505c7ff9d7ed78d53d2d84"
+    },
+    "source": {
+      "run.py": "880287f4b34610d08a12c746f1522c429f5ebcb4685b3d6b9b704ab9d43a2f29",
+      "engine.py": "5793bebba8cb7a089afcc044fc2d6be1084f431c2b7aaddcc8510aa3989990c7",
+      "preflight.py": "679f01519ab54f2961d40e533cb9422ca82a0b05469353618720585474fa9d0a"
+    },
+    "prereg_sha256": "d26c7a98a07909f4b54c353282dee80a9bc9580fcb1531e050f9dce1865e88cd",
+    "threads": 8,
+    "environment": {
+      "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "torch": "2.10.0",
+      "platform": "macOS-26.7-arm64-arm-64bit-Mach-O"
+    },
+    "fitting": {
+      "repetitions": 3,
+      "outer_origins": 15,
+      "members": 90,
+      "candidates": 6,
+      "mse_max": 120,
+      "fine_max": 60
+    }
+  },
+  "analysis_sha256": "eabb386c3aa2879cbb7500f2c549e3d9a432d816e485c5c69e9be0cc4115f0f3",
+  "parent_manifest_sha256": "fa8d34b2e09ba103de2efa5da25e9ff8492d0aa532193e2dd5546bd80f99b517",
+  "reference_sources": {
+    "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_selection/frozen/predictions_0.parquet": "95c4bd3bc6fde605071d510f91ec928c320ba15c052aedc6bd7158917c5440b7",
+    "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_selection/frozen/predictions_1000.parquet": "bc4361261a0ed2c0246821672ed24834955d2b1f147bad2d180767c039f204df",
+    "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_selection/frozen/predictions_2000.parquet": "e1ba36574e0cd9ec30224782c1a5d1079f799eb7472e5e5ddd432a3d5778b9e2"
+  },
+  "finalizer_sha256": "f62d9ef7be36753131fd9fdf3b10848698add82dc08ebc8996ef44f79e14f707",
+  "browser_procedure_sha256": "9900c94a8b63d7988d7b2a50c2d79bb0ffd8de599d5b8d794945646de9d745ac"
+}

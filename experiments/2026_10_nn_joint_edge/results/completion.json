@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "experiment_id": "M_20261019_004",
+  "completed_at": "2026-10-19T14:02:12.532085-07:00",
+  "passed": 5030,
+  "failed": 0,
+  "numeric_checks": 4913,
+  "browser_checks": 79,
+  "archived_files": 37,
+  "readback_hashes_verified": true,
+  "verdict": "DEAD",
+  "production_changed": false
+}

@@ -1,0 +1,145 @@
+{
+  "experiment_id": "M_20261019_004",
+  "status": "complete",
+  "generated_at": "2026-10-19T14:00:32.604332-07:00",
+  "start": "2012-02-01",
+  "end": "2026-09-01",
+  "months": 176,
+  "primary": "joint_rep0",
+  "repetitions": 3,
+  "members_per_ensemble": 90,
+  "complete_outer_fits": 45,
+  "joint_candidates": 270,
+  "seed_improvements_vs_matched_mse": 0,
+  "gate3_pass": false,
+  "provisional_verdict": "DEAD",
+  "died_at_gate": 3,
+  "simultaneous_quantile": 2.2982609880219336,
+  "bootstrap_replicates": 10000,
+  "block_months": 12,
+  "production_changed": false,
+  "portfolios": [
+    {
+      "book": "joint_rep0",
+      "months": 176,
+      "total_return_pct": 160.43390199981138,
+      "ending_wealth": 2.604339019998114,
+      "cagr_pct": 6.743886831433847,
+      "funded_names": 6.579545454545454,
+      "effective_names": 6.082723846539193
+    },
+    {
+      "book": "mse_rep0",
+      "months": 176,
+      "total_return_pct": 173.30690378400223,
+      "ending_wealth": 2.733069037840022,
+      "cagr_pct": 7.095600903992788,
+      "funded_names": 5.693181818181818,
+      "effective_names": 5.120947212911367
+    },
+    {
+      "book": "joint_rep1",
+      "months": 176,
+      "total_return_pct": 220.8466813731081,
+      "ending_wealth": 3.2084668137310812,
+      "cagr_pct": 8.273029254966993,
+      "funded_names": 5.863636363636363,
+      "effective_names": 5.390575715083333
+    },
+    {
+      "book": "mse_rep1",
+      "months": 176,
+      "total_return_pct": 274.0233929056388,
+      "ending_wealth": 3.7402339290563877,
+      "cagr_pct": 9.41107357103074,
+      "funded_names": 6.096590909090909,
+      "effective_names": 5.4878710552930565
+    },
+    {
+      "book": "joint_rep2",
+      "months": 176,
+      "total_return_pct": 72.21450437116968,
+      "ending_wealth": 1.7221450437116967,
+      "cagr_pct": 3.7756979998935694,
+      "funded_names": 5.8352272727272725,
+      "effective_names": 5.421153085486464
+    },
+    {
+      "book": "mse_rep2",
+      "months": 176,
+      "total_return_pct": 94.54319696413849,
+      "ending_wealth": 1.9454319696413849,
+      "cagr_pct": 4.641905555987967,
+      "funded_names": 5.801136363636363,
+      "effective_names": 5.387225736348262
+    },
+    {
+      "book": "normalized_equal8",
+      "months": 176,
+      "total_return_pct": 314.1259165371974,
+      "ending_wealth": 4.141259165371974,
+      "cagr_pct": 10.173516090210432,
+      "funded_names": 8.0,
+      "effective_names": 8.0
+    },
+    {
+      "book": "normalized_strong8",
+      "months": 176,
+      "total_return_pct": 360.56211257818313,
+      "ending_wealth": 4.605621125781831,
+      "cagr_pct": 10.974755289877045,
+      "funded_names": 8.0,
+      "effective_names": 6.352941176470588
+    },
+    {
+      "book": "existing_calibrated_edge",
+      "months": 176,
+      "total_return_pct": 445.45984463387373,
+      "ending_wealth": 5.454598446338737,
+      "cagr_pct": 12.262271702245,
+      "funded_names": 5.755681818181818,
+      "effective_names": 4.92494888685353
+    },
+    {
+      "book": "existing_nn_equal8",
+      "months": 176,
+      "total_return_pct": 357.13626065782887,
+      "ending_wealth": 4.571362606578289,
+      "cagr_pct": 10.918276825986572,
+      "funded_names": 8.0,
+      "effective_names": 8.0
+    },
+    {
+      "book": "existing_nn_strong8",
+      "months": 176,
+      "total_return_pct": 395.5753427658598,
+      "ending_wealth": 4.955753427658598,
+      "cagr_pct": 11.530549646326133,
+      "funded_names": 8.0,
+      "effective_names": 6.352941176470588
+    }
+  ],
+  "validation": {
+    "passed": 4913,
+    "failed": 0,
+    "synthetic_preflight": 28,
+    "future_canary": 2,
+    "independent_preflight": 16,
+    "operational_checks": 2,
+    "independent_numeric_checks": 4865,
+    "complete_origins": 45,
+    "joint_candidates": 270,
+    "mse_member_trajectories": 4050,
+    "joint_epochs": 5525,
+    "production_changed": false,
+    "conditional_calibration_state_replay": true,
+    "hard_rank_boundary_derivative": false,
+    "source_hashes_verified": true
+  },
+  "nonzero_finetune_origins_by_rep": {
+    "0": 15,
+    "1": 13,
+    "2": 12
+  },
+  "registered_verdict": "DEAD"
+}

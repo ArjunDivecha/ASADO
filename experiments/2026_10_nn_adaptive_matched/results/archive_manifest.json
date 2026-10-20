@@ -1,0 +1,170 @@
+{
+  "files": {
+    "PREREG.md": {
+      "sha256": "42ad729265c6f6d37c750cf76d4c10598682cf11bd5695036fb9c8fb39766279",
+      "bytes": 9123
+    },
+    "RESULTS.md": {
+      "sha256": "80781cb7294943c343341b03877874602e6c9a7adcf0db39cd8c1576279f618b",
+      "bytes": 5369
+    },
+    "browser_validation.json": {
+      "sha256": "93f9752a7b0a45096ec1d242283d0e5b8303ce88fcc58a2d39d83a42845337df",
+      "bytes": 3139
+    },
+    "candidate_monthly.csv.gz": {
+      "sha256": "980ae532042a2ba470be2f9c3d48fc9aeb0beb690443a24c1158afa13526599f",
+      "bytes": 2933664
+    },
+    "choices.json.gz": {
+      "sha256": "f370da4ab1fb99b68b6a8d25798892f3ff2beb3c6910dea95f754969b774547b",
+      "bytes": 613835
+    },
+    "contrasts.csv": {
+      "sha256": "08749f17dddfc6a4e9d396549fa00b77d4143c1ed073eac3956d6e7bdb7fc2da",
+      "bytes": 7079
+    },
+    "desktop.png": {
+      "sha256": "b9866ad0d9288fc124d080d8f53d462fd14544fe9fe8a1857e682a654934f593",
+      "bytes": 168527
+    },
+    "desktop_fresh_wealth.png": {
+      "sha256": "ea53c2554aa15f10b0b43efc9eb3410c4f74ca43f3ab586a6ad9674b601d39b4",
+      "bytes": 100932
+    },
+    "desktop_retained8_wealth.png": {
+      "sha256": "0d3520ab3b9b02a29a11ecc15dc55c6fe9550f7eac4258e6f98354a738a5c2fe",
+      "bytes": 87168
+    },
+    "environment.json": {
+      "sha256": "ae5efc520d790165f5316f59a467be3cf0dbb67baf273835a07950f319b5452f",
+      "bytes": 421
+    },
+    "era_returns.csv.gz": {
+      "sha256": "03003d5c2544c47af0c4fbbf6479ec115b0f95ca631b179632c09d436811f409",
+      "bytes": 163577
+    },
+    "fit_accounting.json.gz": {
+      "sha256": "8202b5c5e460597f95aaf0fab5752c60da1f2f002689c3835d9f9a6964739b8d",
+      "bytes": 626862
+    },
+    "manifest.json": {
+      "sha256": "138b62b289c37d00aaaf34c09215c52da424db7d7798745513eccc8b69ad9dbf",
+      "bytes": 1448
+    },
+    "mobile.png": {
+      "sha256": "d8a490b2b6dc933e7a64767c76cd20390ea97561b5f727e4a9fa1e789eb3adc9",
+      "bytes": 73984
+    },
+    "mobile_fresh_relative.png": {
+      "sha256": "b8c5e87b698718434f6b453a2b8c4c2ad4efe0242291cc76a9c2da1efe3a79ed",
+      "bytes": 42009
+    },
+    "mobile_fresh_wealth.png": {
+      "sha256": "1058bd8385ae1bb01ed3a652b0de1843b2213f83ae2e4b3a36a73cc7dbac2c1b",
+      "bytes": 37895
+    },
+    "mobile_retained8_relative.png": {
+      "sha256": "4952ec52044627b73da9f7ae2f3e425cd15273d306368b57f004402699064bb4",
+      "bytes": 40807
+    },
+    "mobile_retained8_wealth.png": {
+      "sha256": "3a24a4bbc65bcaf3116fe54ed08d3d5e44ee2ffbd7b64cde177049e1200b4be5",
+      "bytes": 37166
+    },
+    "monthly.csv.gz": {
+      "sha256": "58699bc493c1fcbbf4eaa210549436da5fad43949a578c148d07362cefa10079",
+      "bytes": 539303
+    },
+    "narrow.png": {
+      "sha256": "bbc4aca34dd3c381c6ea1df10ca44d438fa8244604265df3f21c91bd3c35c876",
+      "bytes": 63285
+    },
+    "narrow_fresh_wealth.png": {
+      "sha256": "e7ef7b0b8e82dce2803ac58ff35418c470faad8ba71bd0e7b3f89afc5e5e92b4",
+      "bytes": 31628
+    },
+    "narrow_retained8_wealth.png": {
+      "sha256": "e7508c5cb0f0596732e461fcdfd63ed427244993d5375a2b99b027f08c98f1ab",
+      "bytes": 31461
+    },
+    "normalized_scores.npz": {
+      "sha256": "cab4770ba79906137d3027a78be62f06500346781a146c533e0bf0511cfb68c8",
+      "bytes": 4596288
+    },
+    "numeric_validation.json": {
+      "sha256": "b2c1490a67be268f1580f7ce4eff1af679079968585c3de8b93a538f90faed9b",
+      "bytes": 584992
+    },
+    "original_references.csv": {
+      "sha256": "41bcff0c26a90749e0c4e55efd64e74d978da564b661ad21c405095280eb0d25",
+      "bytes": 3182
+    },
+    "portfolio_summary.csv": {
+      "sha256": "12b4b7899b6a9451acb55ce7519e239cba044578e2b5b193bc112ee7e1699fa2",
+      "bytes": 41473
+    },
+    "preflight.json": {
+      "sha256": "e8d013150fbdaced6d22a1120a892597495d416c4ec6640eac1b3aea9716ae04",
+      "bytes": 13985
+    },
+    "report.html": {
+      "sha256": "9e8da85c63568969ee6202f19348538aa6b6a6ba13ddf5762af1e70cb08b5667",
+      "bytes": 5099089
+    },
+    "source_snapshot.tar.gz": {
+      "sha256": "58eb010bfc767d30d8e7c5a114e65fc31960d3ae726d482a9ad78440de0d16b4",
+      "bytes": 37676
+    },
+    "summary.json": {
+      "sha256": "9e4da987f2628c25126e3fd23382fa1044708b7b48b70fd4dc1a8e975f2c70b2",
+      "bytes": 16061
+    },
+    "validation_notes.md": {
+      "sha256": "b28748175cd7a9c775e82673609383e7bba1c1add9a554daee338fe5a2b0fc65",
+      "bytes": 283
+    },
+    "weights_pooled.npz": {
+      "sha256": "1e3118689b5afeb65c2878cc4c664b608b2d4085aef30f131099e8225e20f0db",
+      "bytes": 3133728
+    }
+  },
+  "regenerable_private_run_files": {
+    "candidate_monthly.csv": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/candidate_monthly.csv",
+      "sha256": "92f0b05eebe69b76f75b8f8052a07cada7e619c783ea6eda64109cf8f7a2f99e",
+      "bytes": 15572988
+    },
+    "weights.npz": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/weights.npz",
+      "sha256": "b0958ab1ed3bc633fd7b75a8e8c61c1587c0b28041a24691ca3ec7a47e846e6a",
+      "bytes": 21651897
+    },
+    "fit_accounting.json": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/fit_accounting.json",
+      "sha256": "7b24132fad3d47374b63ab2fafab4900a3a74d7d3dfdd344077c9d85962b2817",
+      "bytes": 7567870
+    },
+    "era_returns.csv": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/era_returns.csv",
+      "sha256": "b1aeef4f9823a435260c7c0822c9be0d2fabadd1e91fbcff0ff0cf07219f866c",
+      "bytes": 615383
+    },
+    "choices.json": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/choices.json",
+      "sha256": "b8047ff8934c0e92eb6514d1a62ec608880b43b0a3216ad963df97f02d311172",
+      "bytes": 3273888
+    },
+    "monthly.csv": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/results/monthly.csv",
+      "sha256": "386f1daefaf7c40d3d4f565c6383f0787796ed267d2676c0c6dc9e54f379b5a1",
+      "bytes": 2683922
+    },
+    "members.sqlite": {
+      "path": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/experiments/nn_adaptive_matched/members.sqlite",
+      "sha256": "5e8c24dadb74c74c54c01581d2ef73adeb8b8c6a1ebb2c8fab14bd439b68419d",
+      "bytes": 83038208
+    }
+  },
+  "verified_at": "2026-10-19T13:17:54.363492-07:00"
+}

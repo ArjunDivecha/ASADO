@@ -1,0 +1,1 @@
+Independent calibration verification used SciPy bounded-variable least squares after a trust-region solver retained a spurious tiny slope at the nonnegative boundary. No evaluator or frozen settings changed. All cases then matched within 2.2537527399890678e-14 in portfolio weights.

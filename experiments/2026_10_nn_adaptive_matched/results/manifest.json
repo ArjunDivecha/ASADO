@@ -1,0 +1,33 @@
+{
+  "experiment_id": "M_20261019_003",
+  "parent_id": "M_20261019_002",
+  "registered_at": "2026-10-19T13:09:31.186218-07:00",
+  "prereg_sha256": "42ad729265c6f6d37c750cf76d4c10598682cf11bd5695036fb9c8fb39766279",
+  "members_sha256": "5e8c24dadb74c74c54c01581d2ef73adeb8b8c6a1ebb2c8fab14bd439b68419d",
+  "parent_manifest_sha256": "fa8d34b2e09ba103de2efa5da25e9ff8492d0aa532193e2dd5546bd80f99b517",
+  "code_hashes": {
+    "matched.py": "64771dde05a5ccc45be71324a85b5cfc1ca40a4118f2306773affaa877d4b8f6",
+    "preflight.py": "ac1a6d83710929eac11713a4d8c721bfdf9f0a3904a8eb2eb487ecafc8da8714",
+    "manage.py": "5ed5af31f941129de45f29a6527982231b118ed735471b7ed261359f7f4a7493"
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "description": "Complete frozen cached fits, reference replay, member-scale invariance and common holding-rule checks pass"
+    },
+    {
+      "gate": 2,
+      "description": "Independent continuous state/choice/return/aggregation/bootstrap audit and desktop/mobile report validation pass"
+    },
+    {
+      "gate": 3,
+      "description": "Primary fresh policy has positive simultaneous 95 percent lower CAGR-gap bounds versus both matched fresh controls; report original buffered comparisons separately"
+    },
+    {
+      "gate": 4,
+      "description": "Timestamped forward confirmation before production, not run in this historical amendment"
+    }
+  ],
+  "inherited_training_phases": 23400,
+  "new_training_phases": 0
+}

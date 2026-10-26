@@ -2594,3 +2594,57 @@ Human action needed: log back in to the Bloomberg Terminal in the Windows VM, th
 ---
 SESSION END: 2026-10-19 12:02 PDT | Agent: Claude Code (auto, sessionend, session ee8269a9)
 ---
+
+---
+SESSION START: 2026-10-20 11:09 PDT | Agent: Claude Code (auto, sessionend, session a7c5db72)
+---
+
+### Session Summary
+Overseer repair agent re-diagnosed the `asado-daily` failure for 2026-10-20 (critical job, weekday 07:30 PT). It is the same Bloomberg API failure as 2026-10-19, now more than 24 hours old. No repo edits, no Bloomberg calls, no pipeline rerun. Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-10-20.md`.
+
+### Architecture / Design
+- Failure signature is unchanged. The Terminal in the Parallels Windows VM accepts TCP 8194, but the BLPAPI handshake is rejected with `Session negotiation failed … result = 1`. The runner's preflight fails and the pipeline never starts.
+- The run started 00:05 on Oct 20, retried about every 20 minutes through the morning, and aborted at the 11:00 deadline.
+- Not a quota error, and no code change since the last good run on Fri Oct 16.
+
+### Constraints & Gotchas
+- `prlctl` and the OpusBloomberg folder were blocked by sandbox rules, so the VM and `bbg.py` were not inspected. The diagnosis is inferred from the error text.
+- The 24+ hour duration weakens the weekend-idle-session theory from the Oct 19 entry. Likelier now: the Terminal is logged out or stuck on a login prompt, or `bbcomm.exe` is stuck.
+- A grep of `~/.claude/skills/bloomberg-skill` for "negotiation" or "result = 1" found no recorded guidance on this error (as far as the logged commands show).
+- Overseer's manifest still reports "no log path resolved" for this job. The real logs are `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_runner.log` and `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_launchd.log`.
+
+### Open Questions
+- Is the Terminal logged out, or is `bbcomm.exe` hung? Still unconfirmed.
+
+### Context for Next Session
+Human action needed, escalated from yesterday: log back in to the Bloomberg Terminal in the Windows 11 VM, and restart `bbcomm.exe` if it still refuses the handshake. Then rerun the daily job (it uses `--resume`).
+
+Both Oct 19 and Oct 20 are now missing, so confirm both days were backfilled. Also check the GDM shadow comparison (`com.arjundivecha.gdm-t2`, `sources/t2/runs/shadow/<date>_daily_by_sheet.csv`) to see whether the daily workbook carries local Shiller. The Nov 1 run needs a current daily workbook.
+
+---
+SESSION END: 2026-10-20 11:09 PDT | Agent: Claude Code (auto, sessionend, session a7c5db72)
+---
+
+---
+NOTE FROM GLOBAL DATA MART: 2026-10-23 12:20 PDT | Agent: Claude Code (GDM session 2b34feb9)
+---
+**The T2 "Tot Return Index" sheet is wrong over long horizons.** This is Bloomberg's TOT_RETURN_INDEX_GROSS_DVDS with FX=USD on the MSCI country indices. Daily moves agree with MSCI (correlation about 0.998), but the series compounds far from MSCI's official gross USD series over 2000-12-29..2026-10-21:
+
+| Market | T2 | MSCI official |
+|---|---|---|
+| UK | 11.3%/yr | 5.5% |
+| Japan | 3.1% | 5.1% |
+| Germany | 3.3% | 5.9% |
+| France | 2.6% | 5.3% |
+| Italy | 2.0% | 5.0% |
+
+The error sits on dividend days. Anything that compounds this sheet, such as momentum lookbacks or return targets, is biased by country.
+
+**Where the official series now live.** GDM has them as `benchmarks.index_total_return_daily`:
+- MSCI World, ACWI, ACWI ex USA, EAFE, EM, Europe and USA, plus 19 MSCI countries, from 2000-12-29;
+- S&P 500, Russell 2000 and Nasdaq Composite from 1999-12-31;
+- gross, net and price variants, refreshed weekdays at 08:30 PT, with no Bloomberg quota.
+
+**Not covered yet:** Brazil, Korea, Taiwan, Mexico, Malaysia, Vietnam, Singapore, Indonesia, Philippines, Thailand and Saudi Arabia.
+
+**Nothing in ASADO was changed.** Whether and how ASADO switches is Arjun's call. Details are in GDM's `sources/benchmarks/README.md` and the flag on `t2.bbg_obs_daily`.

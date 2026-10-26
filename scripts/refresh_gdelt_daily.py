@@ -92,7 +92,13 @@ def panel_max_date(repo: Path) -> date | None:
 
 def run(cmd: list[str], repo: Path, timeout: int) -> None:
     log("CMD: " + " ".join(cmd))
-    subprocess.run(cmd, cwd=str(repo), check=True, timeout=timeout)
+    # The GDELT repo's stream_backfill_country_day.py spawns a bare `python3`.
+    # Put this interpreter's bin dir first on PATH so that child resolves to the
+    # ASADO venv (has pandas/pyarrow) instead of whatever Homebrew `python3`
+    # points at (went to 3.15 with no pandas, 2026-10-26 failure).
+    env = os.environ.copy()
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
+    subprocess.run(cmd, cwd=str(repo), check=True, timeout=timeout, env=env)
 
 
 def build_missing_days(repo: Path, target: date, workers: int, timeout: int) -> None:

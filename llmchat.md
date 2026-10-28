@@ -2648,3 +2648,42 @@ The error sits on dividend days. Anything that compounds this sheet, such as mom
 **Not covered yet:** Brazil, Korea, Taiwan, Mexico, Malaysia, Vietnam, Singapore, Indonesia, Philippines, Thailand and Saudi Arabia.
 
 **Nothing in ASADO was changed.** Whether and how ASADO switches is Arjun's call. Details are in GDM's `sources/benchmarks/README.md` and the flag on `t2.bbg_obs_daily`.
+
+---
+SESSION START: 2026-10-26 10:30 PDT | Agent: Claude Code (auto, sessionend, session c5d3547e)
+---
+
+### Session Summary
+Overseer repair agent diagnosed the `asado-daily` failure for 2026-10-26 (critical job, weekday 07:30 PT). Bloomberg was healthy this time. A 09:45 rerun passed all five T2 stages, then failed at the "GDELT: refresh upstream parquet" step with `ModuleNotFoundError: No module named 'pandas'`. The agent applied a small workaround in ASADO. It is not verified, because the agent's shell blocked Python and git commands, so `py_compile` and a pipeline rerun did not complete. Only a re-read of the edit was done.
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-10-26.md`
+Failing run log: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/daily_update_2026_10_26_094536.log`
+
+### Decisions Made
+Edited `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/refresh_gdelt_daily.py` (uncommitted). `run()` now puts the ASADO venv's `bin` directory first on `PATH` for the child process, so a bare `python3` resolves to the venv. The venv has pandas, pyarrow, numpy and requests. No schedule, Bloomberg or trading code was touched. If the venv lacks another module, the failure stays loud.
+
+### Architecture / Design
+- The GDELT repo's `scripts/stream_backfill_country_day.py` (`/Users/arjundivecha/Dropbox/AAA Backup/A Working/GDELT/`) spawns each day's build as a bare `python3`, around line 72.
+- `/opt/homebrew/bin/python3` now points to Python 3.15.1, which has no pandas. It pointed to 3.14 on Oct 22–23, when the step worked, so a Homebrew upgrade since then broke it.
+- The runner is `scripts/run_asado_daily.sh`, with `--resume` retries.
+
+### What To Build Next
+Proposed, not applied, because the GDELT repo is outside the agent's scope: in `stream_backfill_country_day.py`, replace `'python3'` with `sys.executable`. That is the cleaner fix and would make the ASADO PATH workaround unnecessary.
+
+### Constraints & Gotchas
+- A Homebrew Python major upgrade silently breaks any subprocess that calls bare `python3`. Check other repos for the same pattern.
+- The earlier Bloomberg handshake failure (Oct 19–20) is no longer the cause today. Whether it was resolved is not recorded.
+- Overseer's manifest still shows "no log path resolved" for this job. The real logs are in `ASADO/Data/logs/` (`asado_daily_runner.log`, `asado_daily_launchd.log`).
+
+### Open Questions
+- Did the PATH edit actually fix the GDELT step? Unverified.
+- Does the GDELT step need any module beyond pandas, pyarrow, numpy and requests?
+
+### Context for Next Session
+`run_asado_daily.sh` was still alive at about 10:29 and due for a second `--resume` attempt, which should pick up the edit. If it already failed again, rerun `daily_update.py --resume` in ASADO.
+
+To verify, run `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/venv/bin/python -m py_compile scripts/refresh_gdelt_daily.py`. Then check that the GDELT step in the next daily log completes. Confirm that Oct 19, 20 and 26 are all backfilled, and decide whether to commit the ASADO edit and fix the GDELT repo.
+
+---
+SESSION END: 2026-10-26 10:30 PDT | Agent: Claude Code (auto, sessionend, session c5d3547e)
+---

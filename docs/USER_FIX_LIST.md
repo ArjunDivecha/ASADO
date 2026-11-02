@@ -580,3 +580,29 @@ Nothing in the pipeline was changed; this entry records what it implies for ASAD
 Ref: rank-model experiment on branch `exp/NN` (`../ASADO-exp-NN/experiments/2026_10_rank_model`)
 found REER_CS the strongest single factor in a 341-factor screen (t 3.4) — consistent with the
 artifact — and showed the broad 256-factor ridge model is unchanged without it (5.2 vs 5.3 %/yr).
+
+## 2026-11-01 — Monthly update: why the November run took four attempts (logged by Claude, not fixed)
+
+1. **Bloomberg budget ordering.** On the first of the month every name is new, and ASADO's
+   150 free names are used up by Program 6 (`collect_bloomberg.py`: PMI, M2, CB, ETF passive)
+   before Program 6a (`collect_t2_bloomberg.py`, 63 new names) runs. A 100-name approval
+   created for 6a was consumed by Program 6 first. 6a then raised `BloombergBudgetError`, and
+   6b (`build_t2_master.py`) refused a stale Bloomberg master. Options: run 6a before 6, or
+   raise ASADO's standing allowance in OpusBloomberg's config (Arjun's call). Program 6 also
+   spends names on tickers that come back empty (M2 pulled 11 of 58), which wastes budget.
+2. **Approval accounting in OpusBloomberg's `budget_gate.py`.** A 70-name approval shows
+   "224/70" after one 310-security request that needed 63 non-recurring names. It appears to
+   charge every name not yet touched this month, not just the non-recurring ones. The next
+   1-name request was refused, so a 10-name top-up was needed. Outside ASADO; flag to the
+   OpusBloomberg owner.
+3. **No overall deadline on HTTP downloads.** `fetch_with_retry` in `collect_extended.py` /
+   `collect_external.py` uses `timeout=120`, which only covers a stalled read. A slow-trickling
+   server can hold a step for an hour: the OFAC SDN CSV took about 64 minutes on 2026-11-01,
+   and BIS, GPR and World Bank stalled for 20+ minutes. The same file downloads in 12 seconds
+   when the network is healthy. Step 1 took 105 minutes against a normal 30 to 220 seconds.
+   Fix: give each download a total-time cap (stream with a deadline) and fall back to the
+   cached file.
+4. **Agent-launched runs get killed.** The full monthly run takes 35 minutes to 3.5 hours.
+   Runs started from an agent's foreground shell (Cursor, 16:16 and 18:22) died mid-step when
+   the tool call timed out, with no summary written. Always launch with `nohup` in the
+   background, or through the `com.arjundivecha.asado-monthly` launchd job.

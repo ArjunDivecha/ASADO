@@ -5,7 +5,7 @@ SCRIPT NAME: scripts/loop/collect_sov_ratings_bql.py
 =============================================================================
 
 INPUT FILES:
-- Bloomberg Terminal via raw blpapi //blp/bqlsvc (network source, no local
+- Bloomberg Terminal via shared OpusBloomberg BBG.bql //blp/bqlsvc (network source, no local
     input file). This is ASADO's FIRST BQL-based collector. For each country
     it runs:
       get(rating(source=<SP|MOODY|FITCH>, dates=range(-20Y,0D, frq=M)))
@@ -37,8 +37,8 @@ OUTPUT FILES:
 - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/loop/bbg_quota_log.csv
     Append-only quota log per the bloomberg-skill mandatory pattern.
 
-VERSION: 1.0
-LAST UPDATED: 2026-06-12
+VERSION: 1.1
+LAST UPDATED: 2026-10-30
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop)
 
 DESCRIPTION:
@@ -74,7 +74,9 @@ USAGE:
 NOTES:
 - Bloomberg Terminal must be logged in on the Parallels VM.
 - ~96 BQL queries (32 countries x 3 sources), ~2s each => ~3-4 min run.
-  BQL is compute-capacity bound, not unique-ID bound — safe to run nightly.
+  BQL's compute allocation is documented, but security-meter interaction is
+  unconfirmed. The shared gate conservatively budgets every bounded request;
+  no exemption or guaranteed safe nightly workload is assumed.
 - FAIL-IS-FAIL: per-country/source isolation (one dead entity must not kill
   the run), but if NOTHING is collected the parquet is left untouched.
 =============================================================================
@@ -92,8 +94,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg")
-import blpapi  # noqa: E402
-from bbg import detect_vm_ip, bloomberg_setup  # noqa: E402
+from bbg import BBG, BloombergQuotaError, bloomberg_setup  # noqa: E402
+from budget_gate import bql_request_context  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "sov_ratings_monthly.parquet"
@@ -172,6 +174,11 @@ def rating_to_score(raw) -> float | None:
 
 
 def log_quota(operation: str, est_hits: int, rows: int, elapsed: float, status: str) -> None:
+    """Preserve legacy CSV shape; requests are observed, Bloomberg hits unknown.
+
+    The shared gate records each actual BQL request and conservative exposure.
+    Never report the number of queries as a measured refdata hit charge.
+    """
     QUOTA_LOG.parent.mkdir(parents=True, exist_ok=True)
     new = not QUOTA_LOG.exists()
     with QUOTA_LOG.open("a", newline="") as f:
@@ -179,29 +186,19 @@ def log_quota(operation: str, est_hits: int, rows: int, elapsed: float, status: 
         if new:
             w.writerow(["timestamp", "script", "operation", "est_hits", "rows", "elapsed_s", "status"])
         w.writerow([datetime.now().isoformat(timespec="seconds"),
-                    "collect_sov_ratings_bql", operation, est_hits, rows,
+                    "collect_sov_ratings_bql", f"{operation}; requests={est_hits}; metering=unknown", None, rows,
                     f"{elapsed:.1f}", status])
 
 
 class BQLSession:
-    """Minimal BQL-over-blpapi client (//blp/bqlsvc + the EXCEL unlock).
-    See bloomberg-skill references/bql.md — without appName='EXCEL'
-    Bloomberg returns a misleading 'User not authorized to use BQL' error."""
+    """Compatibility adapter over the shared gated, serialized BQL client."""
 
     def __init__(self) -> None:
-        opts = blpapi.SessionOptions()
-        opts.setServerHost(detect_vm_ip())
-        opts.setServerPort(8194)
-        self.session = blpapi.Session(opts)
-        if not self.session.start():
-            raise ConnectionError("Bloomberg session start failed")
-        if not self.session.openService("//blp/bqlsvc"):
-            self.session.stop()
-            raise ConnectionError("//blp/bqlsvc open failed")
-        self.svc = self.session.getService("//blp/bqlsvc")
+        self.client = BBG()
+        self.client.connect()
 
     def close(self) -> None:
-        self.session.stop()
+        self.client.disconnect()
 
     def __enter__(self) -> "BQLSession":
         return self
@@ -211,27 +208,10 @@ class BQLSession:
         return False
 
     def query(self, expression: str, timeout_ms: int = 60_000) -> dict:
-        """Run one BQL expression, return the parsed result JSON dict.
-        The answer arrives as a single scalar message named 'result' whose
-        VALUE is a JSON string (msg.asElement().getValueAsString() — it is
-        NOT a sub-element, msg.getElementAsString('result') fails)."""
-        req = self.svc.createRequest("sendQuery")
-        req.set("expression", expression)
-        try:
-            req.getElement("clientContext").setElement("appName", "EXCEL")
-        except blpapi.NotFoundException:
-            pass  # some blpapi versions lack the element; try anyway
-        self.session.sendRequest(req)
-        result: dict = {}
-        while True:
-            ev = self.session.nextEvent(timeout_ms)
-            if ev.eventType() == blpapi.Event.TIMEOUT:
-                raise TimeoutError(f"BQL timeout: {expression[:80]}")
-            for msg in ev:
-                if str(msg.messageType()) == "result":
-                    result = json.loads(msg.asElement().getValueAsString())
-            if ev.eventType() == blpapi.Event.RESPONSE:
-                return result
+        """Preserve query/response semantics; shared gate owns usage and failures."""
+        with bql_request_context({"caller": "ASADO", "product": "asado.sov_ratings_monthly",
+                                  "data_items": ["rating()"]}):
+            return self.client.bql(expression, timeout_total=timeout_ms / 1000)
 
 
 def parse_rating_result(result: dict) -> pd.Series:
@@ -266,6 +246,9 @@ def collect() -> pd.DataFrame:
                 n_queries += 1
                 try:
                     s = parse_rating_result(bql.query(expr))
+                except BloombergQuotaError:
+                    # Includes local budget refusals. Never continue the country loop.
+                    raise
                 except Exception as e:
                     print(f"  QUERY FAILED {country}/{src}: {e}")
                     continue

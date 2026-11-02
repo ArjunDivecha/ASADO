@@ -2687,3 +2687,35 @@ To verify, run `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/venv/bin/
 ---
 SESSION END: 2026-10-26 10:30 PDT | Agent: Claude Code (auto, sessionend, session c5d3547e)
 ---
+
+---
+SESSION START: 2026-10-28 16:01 EDT | Agent: Claude Code (auto, sessionend, session 88f13131)
+---
+
+### Session Summary
+Overseer repair agent diagnosed the `asado-daily` failure for 2026-10-28 (critical, weekday 07:30 PT). Root cause is not a code bug: Bloomberg Terminal is not logged in inside the Parallels "Windows 11" VM. Preflights at 10:30, 10:50, 13:14 and 14:35 all found the VM running and `bbcomm.exe` up, with port forwarding, the firewall rule and TCP on 8194 fine. The BLPAPI session still failed with `Session negotiation failed … result = 1`. The runner then aborted with "Pipeline NOT run". No `daily_update_2026_10_28*.log` exists, so no stage ran and no stale data was built.
+
+No edits were made. The report records the fix as PROPOSED (not applied).
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-10-28.md`
+Runner log: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_runner.log`
+
+### Decisions Made
+No change to `DEADLINE_HOUR=11` in `scripts/run_asado_daily.sh`. It uses the Mac's local clock, so any rerun after 11:00 gets only one Bloomberg attempt and no retry window. That is a policy choice, so it was flagged rather than edited.
+
+### Constraints & Gotchas
+- The Oct 26 GDELT `PATH` fix in `scripts/refresh_gdelt_daily.py` is now committed (b8c9cb5). The 10-26 and 10-27 runs completed after it, which resolves the earlier open question about whether it worked.
+- Same pattern as 10-27: the preflight failed until the Terminal was up, then a manual rerun at 11:28 completed.
+- Not the Bloomberg quota hard stop.
+- The agent's shell blocked `prlctl` and `conda run`, so the preflight was not re-run and VM processes were not listed. The live Terminal state is inferred from the logs.
+
+### Open Questions
+- Is Bloomberg Terminal logged in in the VM now? The failure repeats on consecutive days, so the cause of the logout is unknown.
+- Should `DEADLINE_HOUR` be changed or made to follow Pacific time?
+
+### Context for Next Session
+Arjun must log into Bloomberg Terminal in the VM, then run `scripts/run_asado_daily.sh` or `daily_update.py --resume` in ASADO. Since the Mac clock is past 11:00, the runner makes a single Bloomberg attempt and exits if the Terminal is still down, so log in first. Consider an automated Terminal-login check or keepalive. A sibling report, `bloomberg-keepalive_2026-10-28.md`, exists in the same `fixer_reports` directory.
+
+---
+SESSION END: 2026-10-28 16:01 EDT | Agent: Claude Code (auto, sessionend, session 88f13131)
+---

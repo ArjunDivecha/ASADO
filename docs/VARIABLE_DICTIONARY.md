@@ -1,6 +1,6 @@
 # ASADO Variable Dictionary
 
-**Generated:** 2026-11-01 20:48 — by `scripts/build_variable_registry.py`. DO NOT EDIT BY HAND: this file is rendered from the variable registry (`variable_registry` ⨝ `variable_registry_facts` in `Data/asado.duckdb`). Edit semantics in `config/variable_registry_seed.yaml` and re-run the build.
+**Generated:** 2026-11-01 20:58 — by `scripts/build_variable_registry.py`. DO NOT EDIT BY HAND: this file is rendered from the variable registry (`variable_registry` ⨝ `variable_registry_facts` in `Data/asado.duckdb`). Edit semantics in `config/variable_registry_seed.yaml` and re-run the build.
 
 **Coverage:** 1392 live variables across 8 surfaces. Registry rows: 1440 (0 verified, 1300 drafted/needs-review, 140 pending semantics).
 
@@ -212,7 +212,7 @@
 | FRED_Yield_Curve_10Y2Y | fred | M | ? |  | 43 | 2000-01-01→2026-10-01 | 31 | US 10-year minus 2-year Treasury spread, in percentage points (global broadcast) |
 | FRED_Yield_Curve_10Y2Y_CS | fred | M | ? |  | 43 | 2000-01-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: US 10-year minus 2-yea |
 | FRED_Yield_Curve_10Y2Y_TS | fred | M | ? |  | 43 | 2001-12-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: US 10-year minus 2-year Treasu |
-| 1MRet | gdelt | M | ↑ | RET-ALIAS | 34 | 2015-09-01→2026-10-01 | 31 |  |
+| 1MRet | gdelt | M | ↑ | RET-ALIAS | 34 | 2015-09-01→2026-11-01 | 0 |  |
 | attention_fast_CS | gdelt | M | ↑ |  | 34 | 2015-09-01→2026-11-01 | 0 |  |
 | attention_fast_TS | gdelt | M | ↑ |  | 34 | 2015-09-01→2026-11-01 | 0 |  |
 | attention_fast_z_CS | gdelt | M | ↑ |  | 34 | 2015-09-01→2026-11-01 | 0 |  |
@@ -457,170 +457,170 @@
 | MS_US_Holder_Share_Pct | portfolio_ownership | A | ? |  | 43 | 1997-12-01→2025-12-01 | 335 | Share of the country's portfolio securities held by US investors, in percent (IM |
 | MS_US_Holder_Share_Pct_CS | portfolio_ownership | A | ? |  | 43 | 1997-12-01→2025-12-01 | 335 | Cross-sectional z-score (across the 34-country panel) of: Share of the country's |
 | MS_US_Holder_Share_Pct_TS | portfolio_ownership | A | ? |  | 40 | 2004-12-01→2025-12-01 | 335 | Time-series z-score (vs own trailing history) of: Share of the country's portfol |
-| 10Yr Bond 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 12-period percent chan |
-| 10Yr Bond 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 12-period percent change in th |
-| 10Yr Bond_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 10-year government bon |
-| 10Yr Bond_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 10-year government bond yield, |
-| 12-1MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 12-month total return  |
-| 12-1MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 12-month total return minus th |
-| 120MA Signal_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country equity index p |
-| 120MA Signal_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country equity index price rel |
-| 120MA_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 120-period moving aver |
-| 120MA_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 120-period moving average of t |
-| 12MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-10-01 | 31 | Trailing 12-month price return of the country equity index. |
-| 12MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Trailing 12-month tota |
-| 12MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Trailing 12-month total return |
-| 1MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-10-01 | 31 |  |
-| 1MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Trailing 1-month total |
-| 1MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Trailing 1-month total return  |
-| 20 Day Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
-| 20 Day Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Realized volatility of daily i |
-| 360 Day Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
-| 360 Day Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Realized volatility of daily i |
-| 3MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-10-01 | 31 | Trailing 3-month price return of the country equity index. |
-| 3MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Trailing 3-month total |
-| 3MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Trailing 3-month total return  |
-| 6MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-10-01 | 31 | Trailing 6-month price return of the country equity index. |
-| 9MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-10-01 | 31 | Trailing 9-month price return of the country equity index. |
-| Advance Decline_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Net advancing minus de |
-| Advance Decline_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Net advancing minus declining  |
-| Agriculture 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: The country's agricult |
-| Agriculture 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: The country's agriculture beta |
-| Agriculture_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
-| Agriculture_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
-| BEST EPS_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
-| BEST EPS_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
-| Best Cash Flow_CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
-| Best Cash Flow_TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus cash- |
-| Best Div Yield_CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
-| Best Div Yield_TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
-| Best PBK_CS | t2 | M | ↑ |  | 34 | 2005-04-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
-| Best PBK_TS | t2 | M | ↑ |  | 34 | 2005-04-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country index price divided by |
-| Best PE _CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
-| Best PE _TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country index price divided by |
-| Best Price Sales_CS | t2 | M | ↑ |  | 34 | 2000-03-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
-| Best Price Sales_TS | t2 | M | ↑ |  | 34 | 2000-03-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country index price divided by |
-| Best ROE_CS | t2 | M | ↑ |  | 34 | 2005-09-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
-| Best ROE_TS | t2 | M | ↑ |  | 34 | 2005-09-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
+| 10Yr Bond 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 12-period percent chan |
+| 10Yr Bond 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 12-period percent change in th |
+| 10Yr Bond_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 10-year government bon |
+| 10Yr Bond_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 10-year government bond yield, |
+| 12-1MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 12-month total return  |
+| 12-1MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 12-month total return minus th |
+| 120MA Signal_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country equity index p |
+| 120MA Signal_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country equity index price rel |
+| 120MA_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 120-period moving aver |
+| 120MA_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 120-period moving average of t |
+| 12MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-11-01 | 0 | Trailing 12-month price return of the country equity index. |
+| 12MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Trailing 12-month tota |
+| 12MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Trailing 12-month total return |
+| 1MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-11-01 | 0 |  |
+| 1MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Trailing 1-month total |
+| 1MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Trailing 1-month total return  |
+| 20 Day Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
+| 20 Day Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Realized volatility of daily i |
+| 360 Day Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
+| 360 Day Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Realized volatility of daily i |
+| 3MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-11-01 | 0 | Trailing 3-month price return of the country equity index. |
+| 3MTR_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Trailing 3-month total |
+| 3MTR_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Trailing 3-month total return  |
+| 6MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-11-01 | 0 | Trailing 6-month price return of the country equity index. |
+| 9MRet | t2 | M | ↑ | RETURN | 34 | 2000-02-01→2026-11-01 | 0 | Trailing 9-month price return of the country equity index. |
+| Advance Decline_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Net advancing minus de |
+| Advance Decline_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Net advancing minus declining  |
+| Agriculture 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: The country's agricult |
+| Agriculture 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: The country's agriculture beta |
+| Agriculture_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
+| Agriculture_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
+| BEST EPS_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
+| BEST EPS_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
+| Best Cash Flow_CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
+| Best Cash Flow_TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus cash- |
+| Best Div Yield_CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
+| Best Div Yield_TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
+| Best PBK_CS | t2 | M | ↑ |  | 34 | 2005-04-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
+| Best PBK_TS | t2 | M | ↑ |  | 34 | 2005-04-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country index price divided by |
+| Best PE _CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
+| Best PE _TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country index price divided by |
+| Best Price Sales_CS | t2 | M | ↑ |  | 34 | 2000-03-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
+| Best Price Sales_TS | t2 | M | ↑ |  | 34 | 2000-03-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country index price divided by |
+| Best ROE_CS | t2 | M | ↑ |  | 34 | 2005-09-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg BEst consens |
+| Best ROE_TS | t2 | M | ↑ |  | 34 | 2005-09-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Bloomberg BEst consensus forwa |
 | Bloom Country Risk_CS | t2 | M | ↑ |  | 34 | 2009-07-01→2025-10-01 | 396 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: Bloomberg composite co |
 | Bloom Country Risk_TS | t2 | M | ↑ |  | 34 | 2009-07-01→2025-10-01 | 396 ⚠STALE | Time-series z-score (vs own trailing history) of: Bloomberg composite country ri |
 | Budget Def_CS | t2 | M | ↑ |  | 34 | 2001-01-01→2026-01-01 | 304 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: General government bud |
 | Budget Def_TS | t2 | M | ↑ |  | 34 | 2001-01-01→2026-01-01 | 304 ⚠STALE | Time-series z-score (vs own trailing history) of: General government budget bala |
-| Copper 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: The country's copper b |
-| Copper 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: The country's copper beta mult |
-| Copper_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
-| Copper_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
-| Currency 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 12-period percent chan |
-| Currency 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 12-period percent change in th |
-| Currency Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
-| Currency Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Realized volatility of the LCU |
-| Currency_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Spot exchange rate in  |
-| Currency_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Spot exchange rate in local cu |
-| Current Account_CS | t2 | M | ↑ |  | 34 | 2000-04-01→2026-07-01 | 123 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: Current account balanc |
-| Current Account_TS | t2 | M | ↑ |  | 34 | 2000-04-01→2026-07-01 | 123 ⚠STALE | Time-series z-score (vs own trailing history) of: Current account balance as a p |
-| Debt to EV_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Aggregate debt divided |
-| Debt to EV_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Aggregate debt divided by ente |
+| Copper 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: The country's copper b |
+| Copper 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: The country's copper beta mult |
+| Copper_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
+| Copper_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
+| Currency 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 12-period percent chan |
+| Currency 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 12-period percent change in th |
+| Currency Vol_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Realized volatility of |
+| Currency Vol_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Realized volatility of the LCU |
+| Currency_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Spot exchange rate in  |
+| Currency_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Spot exchange rate in local cu |
+| Current Account_CS | t2 | M | ↑ |  | 34 | 2000-04-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Current account balanc |
+| Current Account_TS | t2 | M | ↑ |  | 34 | 2000-04-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Current account balance as a p |
+| Debt to EV_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Aggregate debt divided |
+| Debt to EV_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Aggregate debt divided by ente |
 | Debt to GDP_CS | t2 | M | ↑ |  | 34 | 2001-01-01→2016-01-01 | 3957 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: Government debt as a p |
 | Debt to GDP_TS | t2 | M | ↑ |  | 34 | 2001-01-01→2016-01-01 | 3957 ⚠STALE | Time-series z-score (vs own trailing history) of: Government debt as a percent o |
-| EV to EBITDA_CS | t2 | M | ↑ |  | 34 | 2005-07-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Aggregate enterprise v |
-| EV to EBITDA_TS | t2 | M | ↑ |  | 34 | 2005-07-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Aggregate enterprise value div |
-| Earnings Yield_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Trailing aggregate ear |
-| Earnings Yield_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Trailing aggregate earnings di |
+| EV to EBITDA_CS | t2 | M | ↑ |  | 34 | 2005-07-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Aggregate enterprise v |
+| EV to EBITDA_TS | t2 | M | ↑ |  | 34 | 2005-07-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Aggregate enterprise value div |
+| Earnings Yield_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Trailing aggregate ear |
+| Earnings Yield_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Trailing aggregate earnings di |
 | GDP_CS | t2 | M | ↑ |  | 34 | 2001-01-01→2026-01-01 | 304 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: Real GDP growth rate,  |
 | GDP_TS | t2 | M | ↑ |  | 34 | 2001-01-01→2026-01-01 | 304 ⚠STALE | Time-series z-score (vs own trailing history) of: Real GDP growth rate, year ove |
-| Gold 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: The country's gold bet |
-| Gold 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: The country's gold beta multip |
-| Gold_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
-| Gold_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
-| Inflation_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Consumer price inflati |
-| Inflation_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Consumer price inflation, year |
-| LT Growth_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg consensus lo |
-| LT Growth_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Bloomberg consensus long-term  |
-| MCAP Adj_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Float/index-adjusted e |
-| MCAP Adj_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Float/index-adjusted equity ma |
-| MCAP_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Total equity market ca |
-| MCAP_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Total equity market capitaliza |
-| Mcap Weights_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country share of total |
-| Mcap Weights_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country share of total market  |
-| Oil 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: The country's crude oi |
-| Oil 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: The country's crude oil beta m |
-| Oil_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
-| Oil_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
-| Operating Margin_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Aggregate operating in |
-| Operating Margin_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Aggregate operating income as  |
-| P2P_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score of ASADO monthly P2P v2: latest completed adjusted ETF c |
-| P2P_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Expanding time-series z-score of ASADO monthly P2P v2: latest completed adjusted |
-| PX_LAST_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country equity index p |
-| PX_LAST_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country equity index price lev |
-| Positive PE _CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country index P/E comp |
-| Positive PE _TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country index P/E computed res |
-| REER_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-09-01 | 61 | Cross-sectional z-score (across the 34-country panel) of: Real effective exchang |
-| REER_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-09-01 | 61 | Time-series z-score (vs own trailing history) of: Real effective exchange rate i |
-| RSI14_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: 14-period Relative Str |
-| RSI14_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: 14-period Relative Strength In |
-| Shiller PE_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Cyclically-adjusted pr |
-| Shiller PE_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Cyclically-adjusted price-to-e |
-| Tot Return Index _CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country equity total r |
-| Tot Return Index _TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country equity total return in |
-| Trailing EPS 36_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Change in trailing 12- |
-| Trailing EPS 36_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Change in trailing 12-month EP |
-| Trailing EPS_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Trailing 12-month aggr |
-| Trailing EPS_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Trailing 12-month aggregate ea |
-| Trailing PE_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
-| Trailing PE_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Country index price divided by |
-| 10Yr Bond | t2_raw | M | ? |  | 33 | 2000-02-01→2026-10-01 | 31 | 10-year government bond yield, in percent. |
-| 10Yr Bond 12 | t2_raw | M | ↓ |  | 33 | 2001-02-01→2026-10-01 | 31 | 12-period percent change in the 10-year government bond yield (months on the mon |
-| 12-1MTR | t2_raw | M | ? |  | 34 | 2001-02-01→2026-10-01 | 31 | 12-month total return minus the most recent 1-month total return (momentum exclu |
-| 120MA | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | 120-period moving average of the country equity index price (months on the month |
-| 120MA Signal | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Country equity index price relative to its 120-period moving average (continuous |
-| 12MTR | t2_raw | M | ? |  | 34 | 2001-02-01→2026-10-01 | 31 | Trailing 12-month total return of the country equity index. |
-| 1MTR | t2_raw | M | ↓ |  | 34 | 2000-03-01→2026-10-01 | 31 | Trailing 1-month total return (dividends reinvested) of the country equity index |
-| 20 Day Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Realized volatility of daily index returns over the trailing 20 trading days. |
-| 360 Day Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Realized volatility of daily index returns over the trailing 360 trading days. |
-| 3MTR | t2_raw | M | ↓ |  | 34 | 2000-05-01→2026-10-01 | 31 | Trailing 3-month total return of the country equity index. |
-| Advance Decline | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Net advancing minus declining issues in the country market (market breadth count |
-| Agriculture | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | Country-specific trailing beta to the agriculture price, from a rolling 120-mont |
-| Agriculture 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | The country's agriculture beta multiplied by agriculture's 12-month return. Sema |
-| BEST EPS | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Bloomberg BEst consensus forward earnings per share for the country index (index |
-| Best Cash Flow | t2_raw | M | ↓ |  | 34 | 2005-05-01→2026-10-01 | 31 | Bloomberg BEst consensus cash-flow-based valuation measure for the country index |
-| Best Div Yield | t2_raw | M | ? |  | 34 | 2005-05-01→2026-10-01 | 31 | Bloomberg BEst consensus forward dividend yield for the country index, in percen |
-| Best PBK | t2_raw | M | ↓ |  | 34 | 2005-04-01→2026-10-01 | 31 | Country index price divided by Bloomberg BEst consensus book value per share. |
-| Best PE | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Country index price divided by Bloomberg BEst consensus forward earnings per sha |
-| Best Price Sales | t2_raw | M | ↓ |  | 34 | 2000-03-01→2026-10-01 | 31 | Country index price divided by Bloomberg BEst consensus sales per share. |
-| Best ROE | t2_raw | M | ? |  | 34 | 2005-09-01→2026-10-01 | 31 | Bloomberg BEst consensus forward return on equity for the country index, in perc |
+| Gold 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: The country's gold bet |
+| Gold 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: The country's gold beta multip |
+| Gold_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
+| Gold_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
+| Inflation_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Consumer price inflati |
+| Inflation_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Consumer price inflation, year |
+| LT Growth_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Bloomberg consensus lo |
+| LT Growth_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Bloomberg consensus long-term  |
+| MCAP Adj_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Float/index-adjusted e |
+| MCAP Adj_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Float/index-adjusted equity ma |
+| MCAP_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Total equity market ca |
+| MCAP_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Total equity market capitaliza |
+| Mcap Weights_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country share of total |
+| Mcap Weights_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country share of total market  |
+| Oil 12_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: The country's crude oi |
+| Oil 12_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: The country's crude oil beta m |
+| Oil_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country-specific trail |
+| Oil_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country-specific trailing beta |
+| Operating Margin_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Aggregate operating in |
+| Operating Margin_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Aggregate operating income as  |
+| P2P_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score of ASADO monthly P2P v2: latest completed adjusted ETF c |
+| P2P_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Expanding time-series z-score of ASADO monthly P2P v2: latest completed adjusted |
+| PX_LAST_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country equity index p |
+| PX_LAST_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country equity index price lev |
+| Positive PE _CS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country index P/E comp |
+| Positive PE _TS | t2 | M | ↑ |  | 34 | 2005-05-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country index P/E computed res |
+| REER_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Cross-sectional z-score (across the 34-country panel) of: Real effective exchang |
+| REER_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-10-01 | 31 | Time-series z-score (vs own trailing history) of: Real effective exchange rate i |
+| RSI14_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: 14-period Relative Str |
+| RSI14_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: 14-period Relative Strength In |
+| Shiller PE_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Cyclically-adjusted pr |
+| Shiller PE_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Cyclically-adjusted price-to-e |
+| Tot Return Index _CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country equity total r |
+| Tot Return Index _TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country equity total return in |
+| Trailing EPS 36_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Change in trailing 12- |
+| Trailing EPS 36_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Change in trailing 12-month EP |
+| Trailing EPS_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Trailing 12-month aggr |
+| Trailing EPS_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Trailing 12-month aggregate ea |
+| Trailing PE_CS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Cross-sectional z-score (across the 34-country panel) of: Country index price di |
+| Trailing PE_TS | t2 | M | ↑ |  | 34 | 2000-02-01→2026-11-01 | 0 | Time-series z-score (vs own trailing history) of: Country index price divided by |
+| 10Yr Bond | t2_raw | M | ? |  | 33 | 2000-02-01→2026-11-01 | 0 | 10-year government bond yield, in percent. |
+| 10Yr Bond 12 | t2_raw | M | ↓ |  | 33 | 2001-02-01→2026-11-01 | 0 | 12-period percent change in the 10-year government bond yield (months on the mon |
+| 12-1MTR | t2_raw | M | ? |  | 34 | 2001-02-01→2026-11-01 | 0 | 12-month total return minus the most recent 1-month total return (momentum exclu |
+| 120MA | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | 120-period moving average of the country equity index price (months on the month |
+| 120MA Signal | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | Country equity index price relative to its 120-period moving average (continuous |
+| 12MTR | t2_raw | M | ? |  | 34 | 2001-02-01→2026-11-01 | 0 | Trailing 12-month total return of the country equity index. |
+| 1MTR | t2_raw | M | ↓ |  | 34 | 2000-03-01→2026-11-01 | 0 | Trailing 1-month total return (dividends reinvested) of the country equity index |
+| 20 Day Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Realized volatility of daily index returns over the trailing 20 trading days. |
+| 360 Day Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Realized volatility of daily index returns over the trailing 360 trading days. |
+| 3MTR | t2_raw | M | ↓ |  | 34 | 2000-05-01→2026-11-01 | 0 | Trailing 3-month total return of the country equity index. |
+| Advance Decline | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | Net advancing minus declining issues in the country market (market breadth count |
+| Agriculture | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | Country-specific trailing beta to the agriculture price, from a rolling 120-mont |
+| Agriculture 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | The country's agriculture beta multiplied by agriculture's 12-month return. Sema |
+| BEST EPS | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Bloomberg BEst consensus forward earnings per share for the country index (index |
+| Best Cash Flow | t2_raw | M | ↓ |  | 34 | 2005-05-01→2026-11-01 | 0 | Bloomberg BEst consensus cash-flow-based valuation measure for the country index |
+| Best Div Yield | t2_raw | M | ? |  | 34 | 2005-05-01→2026-11-01 | 0 | Bloomberg BEst consensus forward dividend yield for the country index, in percen |
+| Best PBK | t2_raw | M | ↓ |  | 34 | 2005-04-01→2026-11-01 | 0 | Country index price divided by Bloomberg BEst consensus book value per share. |
+| Best PE | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | Country index price divided by Bloomberg BEst consensus forward earnings per sha |
+| Best Price Sales | t2_raw | M | ↓ |  | 34 | 2000-03-01→2026-11-01 | 0 | Country index price divided by Bloomberg BEst consensus sales per share. |
+| Best ROE | t2_raw | M | ? |  | 34 | 2005-09-01→2026-11-01 | 0 | Bloomberg BEst consensus forward return on equity for the country index, in perc |
 | Bloom Country Risk | t2_raw | M | ↓ |  | 34 | 2009-07-01→2025-10-01 | 396 ⚠STALE | Bloomberg composite country risk score (observed range 7-99; scale orientation u |
 | Budget Def | t2_raw | M | ? |  | 32 | 2001-01-01→2026-01-01 | 304 ⚠STALE | General government budget balance as a percent of GDP (negative = deficit). |
-| Copper | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | Country-specific trailing beta to the copper price, from a rolling 120-month reg |
-| Copper 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | The country's copper beta multiplied by copper's 12-month return. Semantic break |
-| Currency | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Spot exchange rate in local currency units per USD (U.S. = 1.0). |
-| Currency 12 | t2_raw | M | ? |  | 34 | 2001-02-01→2026-10-01 | 31 | 12-period percent change in the LCU/USD exchange rate (positive = depreciation v |
-| Currency Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Realized volatility of the LCU/USD exchange rate (0 for the USD-based sleeves). |
-| Current Account | t2_raw | M | ? |  | 33 | 2000-04-01→2026-07-01 | 123 ⚠STALE | Current account balance as a percent of GDP. |
-| Debt to EV | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Aggregate debt divided by enterprise value for the country index. |
+| Copper | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | Country-specific trailing beta to the copper price, from a rolling 120-month reg |
+| Copper 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | The country's copper beta multiplied by copper's 12-month return. Semantic break |
+| Currency | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Spot exchange rate in local currency units per USD (U.S. = 1.0). |
+| Currency 12 | t2_raw | M | ? |  | 34 | 2001-02-01→2026-11-01 | 0 | 12-period percent change in the LCU/USD exchange rate (positive = depreciation v |
+| Currency Vol | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Realized volatility of the LCU/USD exchange rate (0 for the USD-based sleeves). |
+| Current Account | t2_raw | M | ? |  | 33 | 2000-04-01→2026-10-01 | 31 | Current account balance as a percent of GDP. |
+| Debt to EV | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Aggregate debt divided by enterprise value for the country index. |
 | Debt to GDP | t2_raw | M | ↓ |  | 34 | 2001-01-01→2016-01-01 | 3957 ⚠STALE | Government debt as a percent of GDP. |
-| EV to EBITDA | t2_raw | M | ↓ |  | 34 | 2005-07-01→2026-10-01 | 31 | Aggregate enterprise value divided by EBITDA for the country index. |
-| Earnings Yield | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Trailing aggregate earnings divided by price for the country index (inverse of P |
+| EV to EBITDA | t2_raw | M | ↓ |  | 34 | 2005-07-01→2026-11-01 | 0 | Aggregate enterprise value divided by EBITDA for the country index. |
+| Earnings Yield | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Trailing aggregate earnings divided by price for the country index (inverse of P |
 | GDP | t2_raw | M | ? |  | 34 | 2001-01-01→2026-01-01 | 304 ⚠STALE | Real GDP growth rate, year over year, in percent. |
-| Gold | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | Country-specific trailing beta to the gold price, from a rolling 120-month regre |
-| Gold 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | The country's gold beta multiplied by gold's 12-month return. Semantic break 202 |
-| Inflation | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Consumer price inflation, year over year, in percent. |
-| LT Growth | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Bloomberg consensus long-term EPS growth estimate for the country index, in perc |
-| MCAP | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Total equity market capitalization of the country index, in USD millions. |
-| MCAP Adj | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Float/index-adjusted equity market capitalization of the country index, in USD m |
-| Mcap Weights | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Country share of total market capitalization across the 34-country universe (wei |
-| Oil | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | Country-specific trailing beta to the crude oil price, from a rolling 120-month  |
-| Oil 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | The country's crude oil beta multiplied by crude oil's 12-month return. Semantic |
-| Operating Margin | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Aggregate operating income as a percent of sales for the country index. |
-| P2P | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | ASADO monthly P2P v2: latest completed adjusted ETF close / trailing 12-close pe |
-| PX_LAST | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Country equity index price level in local currency (Bloomberg PX_LAST). |
-| Positive PE | t2_raw | M | ↓ |  | 34 | 2005-05-01→2026-10-01 | 31 | Country index P/E computed restricting to positive-earnings constituents (avoids |
-| REER | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-09-01 | 61 | Real effective exchange rate index (trade-weighted, inflation-adjusted; ~100 = b |
-| RSI14 | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | 14-period Relative Strength Index of the country equity index (bounded 0-100). |
-| Shiller PE | t2_raw | M | ↓ |  | 25 | 2000-02-01→2026-10-01 | 31 | Cyclically-adjusted price-to-earnings ratio — price divided by a multi-year aver |
-| Tot Return Index | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Country equity total return index level (price plus reinvested dividends) in loc |
-| Trailing EPS | t2_raw | M | ? |  | 34 | 2000-02-01→2026-10-01 | 31 | Trailing 12-month aggregate earnings per share for the country index (local curr |
-| Trailing EPS 36 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-10-01 | 31 | Change in trailing 12-month EPS over the trailing 36 periods (months on the mont |
-| Trailing PE | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Country index price divided by trailing 12-month aggregate earnings per share. |
+| Gold | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | Country-specific trailing beta to the gold price, from a rolling 120-month regre |
+| Gold 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | The country's gold beta multiplied by gold's 12-month return. Semantic break 202 |
+| Inflation | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Consumer price inflation, year over year, in percent. |
+| LT Growth | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Bloomberg consensus long-term EPS growth estimate for the country index, in perc |
+| MCAP | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Total equity market capitalization of the country index, in USD millions. |
+| MCAP Adj | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Float/index-adjusted equity market capitalization of the country index, in USD m |
+| Mcap Weights | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | Country share of total market capitalization across the 34-country universe (wei |
+| Oil | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | Country-specific trailing beta to the crude oil price, from a rolling 120-month  |
+| Oil 12 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | The country's crude oil beta multiplied by crude oil's 12-month return. Semantic |
+| Operating Margin | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Aggregate operating income as a percent of sales for the country index. |
+| P2P | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | ASADO monthly P2P v2: latest completed adjusted ETF close / trailing 12-close pe |
+| PX_LAST | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Country equity index price level in local currency (Bloomberg PX_LAST). |
+| Positive PE | t2_raw | M | ↓ |  | 34 | 2005-05-01→2026-11-01 | 0 | Country index P/E computed restricting to positive-earnings constituents (avoids |
+| REER | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-10-01 | 31 | Real effective exchange rate index (trade-weighted, inflation-adjusted; ~100 = b |
+| RSI14 | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | 14-period Relative Strength Index of the country equity index (bounded 0-100). |
+| Shiller PE | t2_raw | M | ↓ |  | 32 | 2000-02-01→2026-11-01 | 0 | Cyclically-adjusted price-to-earnings ratio — price divided by a multi-year aver |
+| Tot Return Index | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Country equity total return index level (price plus reinvested dividends) in loc |
+| Trailing EPS | t2_raw | M | ? |  | 34 | 2000-02-01→2026-11-01 | 0 | Trailing 12-month aggregate earnings per share for the country index (local curr |
+| Trailing EPS 36 | t2_raw | M | ? |  | 34 | 2003-02-01→2026-11-01 | 0 | Change in trailing 12-month EPS over the trailing 36 periods (months on the mont |
+| Trailing PE | t2_raw | M | ↓ |  | 34 | 2000-02-01→2026-11-01 | 0 | Country index price divided by trailing 12-month aggregate earnings per share. |
 | UNDP_GDI | undp_hdi | A | ? |  | 42 | 1990-12-01→2023-12-01 | 1066 ⚠STALE | Gender Development Index — ratio of female to male HDI (UNDP). |
 | UNDP_GDI_CS | undp_hdi | A | ? |  | 42 | 1990-12-01→2023-12-01 | 1066 ⚠STALE | Cross-sectional z-score (across the 34-country panel) of: Gender Development Ind |
 | UNDP_GDI_TS | undp_hdi | A | ? |  | 42 | 1994-12-01→2023-12-01 | 1066 ⚠STALE | Time-series z-score (vs own trailing history) of: Gender Development Index — rat |

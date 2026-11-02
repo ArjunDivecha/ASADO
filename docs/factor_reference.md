@@ -1,6 +1,6 @@
 # ASADO Factor Reference
 
-_Generated: 2026-11-01 20:48:31_
+_Generated: 2026-11-01 20:58:52_
 _Source of truth: `Data/cache/query_assistant/` — refreshed by `scripts/build_schema_registry.py` on every monthly update._
 
 This document is intended to be read end-to-end by an AI agent (or human) who needs to understand exactly what the ASADO warehouse contains, what each surface means, and how to compose queries against it. Keep prose minimal; lean on tables.
@@ -28,22 +28,22 @@ Every analytical surface in `Data/asado.duckdb`. The `t2_master`/`t2_raw` tables
 | `bilateral_portfolio_matrix` | BASE TABLE | 95,807 | 1997-12-01 → 2026-08-01 | Historical portfolio ownership matrix combining IMF PIP annual benchmarks and the U.S. TIC supplement. Common instrument_type values include equity_fund_shares, debt_long, debt_short, equity, debt_long_govt, and debt_… |
 | `bloomberg_factors` | BASE TABLE | 106,847 | 1975-12-01 → 2026-11-01 | Bloomberg market-implied, macro, and ETF passive-flow data collected via OpusBloomberg. |
 | `commodity_panel` | VIEW | 438,495 | 1960-01-01 → 2026-09-01 | GLOBAL commodity series (date x series, NOT country-keyed): level/MOM/YOY/3M/12M-return/vol/z per World Bank Pink Sheet commodity. Join to country returns on date as explanatory context. (Replaces the deprecated count… |
-| `country_factor_attribution` | VIEW | 705,411 | 2000-02-01 → 2026-09-01 | View joining factor_top20_membership ⨝ factor_returns on (date, factor, source). Columns: (date, country, factor, weight, factor_return, contribution, source). contribution = weight × factor_return is the country's mo… |
+| `country_factor_attribution` | VIEW | 708,052 | 2000-02-01 → 2026-10-01 | View joining factor_top20_membership ⨝ factor_returns on (date, factor, source). Columns: (date, country, factor, weight, factor_return, contribution, source). contribution = weight × factor_return is the country's mo… |
 | `country_reference` | BASE TABLE | 40 | — | Canonical ISO-to-ASADO country mapping surface. Use this to join bilateral tables that store reporter_iso3/counterpart_iso3 onto ASADO factor surfaces that use country names. |
 | `daily_calendar` | BASE TABLE | 333,200 | 2000-01-01 → 2026-10-30 |  |
 | `demographics_dip` | BASE TABLE | 20,026 | 1950-12-01 → 2100-12-01 |  |
 | `event_log` | BASE TABLE | 146 | — |  |
 | `extended_factors` | BASE TABLE | 115,746 | 1990-12-01 → 2026-11-01 | Extended country dataset built from additional free sources. |
 | `external_factors` | BASE TABLE | 131,693 | 1985-01-01 → 2026-09-01 | Free-source external macro, risk, and structural data. |
-| `factor_returns` | BASE TABLE | 102,475 | 2000-02-01 → 2026-09-01 | Monthly net returns of top-20%-of-countries portfolios per factor, sourced from the Econ / T2 Style / GDELT optimizer pipelines. Tidy long format with columns (date, factor, value, source). Factor names retain their _… |
+| `factor_returns` | BASE TABLE | 102,849 | 2000-02-01 → 2026-10-01 | Monthly net returns of top-20%-of-countries portfolios per factor, sourced from the Econ / T2 Style / GDELT optimizer pipelines. Tidy long format with columns (date, factor, value, source). Factor names retain their _… |
 | `factor_returns_daily` | BASE TABLE | 1,189,638 | 1999-12-31 → 2026-10-30 |  |
-| `factor_top20_membership` | BASE TABLE | 712,739 | 2000-02-01 → 2026-11-01 | Sparse country-level membership in each factor's top-20% bucket per month. Columns: (date, country, factor, weight, source). weight = 1/N within the bucket (equal-weight); rows are present only when the country is in … |
-| `feature_panel` | VIEW | 3,494,296 | 1950-12-01 → 2100-12-01 | Query-facing union of unified_panel (raw warehouse) plus normalized_panel for analytics, assistants, and feature discovery. |
-| `feature_panel_observed` | VIEW | 3,212,944 | 1975-12-01 → 2026-11-01 |  |
-| `feature_panel_t2` | VIEW | 3,283,793 | 1950-12-01 → 2100-12-01 |  |
+| `factor_top20_membership` | BASE TABLE | 714,494 | 2000-02-01 → 2026-11-01 | Sparse country-level membership in each factor's top-20% bucket per month. Columns: (date, country, factor, weight, source). weight = 1/N within the bucket (equal-weight); rows are present only when the country is in … |
+| `feature_panel` | VIEW | 3,501,291 | 1950-12-01 → 2100-12-01 | Query-facing union of unified_panel (raw warehouse) plus normalized_panel for analytics, assistants, and feature discovery. |
+| `feature_panel_observed` | VIEW | 3,219,939 | 1975-12-01 → 2026-11-01 |  |
+| `feature_panel_t2` | VIEW | 3,290,788 | 1950-12-01 → 2100-12-01 |  |
 | `ff_factors` | BASE TABLE | 545,513 | 1926-11-03 → 2026-09-30 |  |
 | `gdelt_factors_daily` | BASE TABLE | 5,264,696 | 2015-02-18 → 2026-10-29 |  |
-| `gdelt_panel` | BASE TABLE | 426,836 | 2015-09-01 → 2026-11-01 | Country-level GDELT-derived media, tone, and risk signals. |
+| `gdelt_panel` | BASE TABLE | 426,870 | 2015-09-01 → 2026-11-01 | Country-level GDELT-derived media, tone, and risk signals. |
 | `gdelt_raw_daily` | BASE TABLE | 984,346 | 2015-02-18T00:00:00 → 2026-10-29T00:00:00 |  |
 | `imf_factors` | BASE TABLE | 132,821 | 1980-12-01 → 2031-12-01 | IMF datasets normalized into the ASADO tidy panel shape. |
 | `jst_macrohistory` | BASE TABLE | 83,725 | 1870-12-01 → 2020-12-01 |  |
@@ -58,9 +58,9 @@ Every analytical surface in `Data/asado.duckdb`. The `t2_master`/`t2_raw` tables
 | `t2_factors_daily` | BASE TABLE | 36,134,316 | 2000-01-01 → 2026-10-30 |  |
 | `t2_factors_monthly_from_daily` | VIEW | 1,162,509 | 2000-01-01T00:00:00 → 2026-10-01T00:00:00 |  |
 | `t2_levels_daily` | BASE TABLE | 15,270,046 | 2000-01-01 → 2026-10-30 |  |
-| `t2_master` | BASE TABLE | 1,092,114 | 2000-02-01 → 2026-10-01 | Original T2 monthly factor panel. |
-| `t2_raw` | BASE TABLE | 472,456 | 2000-02-01 → 2026-10-01 | Raw T2 factor levels from the authoritative T2 Master workbook. |
-| `unified_panel` | VIEW | 2,572,353 | 1950-12-01 → 2100-12-01 | Unified analytic view across all ASADO factor tables. |
+| `t2_master` | BASE TABLE | 1,095,616 | 2000-02-01 → 2026-11-01 | Original T2 monthly factor panel. |
+| `t2_raw` | BASE TABLE | 475,915 | 2000-02-01 → 2026-11-01 | Raw T2 factor levels from the authoritative T2 Master workbook. |
+| `unified_panel` | VIEW | 2,579,348 | 1950-12-01 → 2100-12-01 | Unified analytic view across all ASADO factor tables. |
 | `variable_meta` | BASE TABLE | 242 | — |  |
 | `variable_registry` | BASE TABLE | 1,440 | — |  |
 | `variable_registry_facts` | BASE TABLE | 1,550 | — |  |
@@ -89,10 +89,10 @@ Variables in this section are listed at the *raw* level (no `_CS`/`_TS` suffix).
 
 | Variable | Source | Frequency | Countries | Date range | Norm | Sparse | Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `12MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `3MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `6MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `9MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `12MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `3MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `6MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `9MRet` | t2 | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 
 ### `t2_raw`
 
@@ -100,59 +100,59 @@ Variables in this section are listed at the *raw* level (no `_CS`/`_TS` suffix).
 
 | Variable | Source | Frequency | Countries | Date range | Norm | Sparse | Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `10Yr Bond` | t2_raw | monthly | 33 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `10Yr Bond 12` | t2_raw | monthly | 33 | 2001-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `12-1MTR` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `120MA` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `120MA Signal` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `12MTR` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `1MTR` | t2_raw | monthly | 34 | 2000-03-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `20 Day Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `360 Day Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `3MTR` | t2_raw | monthly | 34 | 2000-05-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Advance Decline` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Agriculture` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Agriculture 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `BEST EPS` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best Cash Flow` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best Div Yield` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best PBK` | t2_raw | monthly | 34 | 2005-04-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best PE` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best Price Sales` | t2_raw | monthly | 34 | 2000-03-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Best ROE` | t2_raw | monthly | 34 | 2005-09-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `10Yr Bond` | t2_raw | monthly | 33 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `10Yr Bond 12` | t2_raw | monthly | 33 | 2001-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `12-1MTR` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `120MA` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `120MA Signal` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `12MTR` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `1MTR` | t2_raw | monthly | 34 | 2000-03-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `20 Day Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `360 Day Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `3MTR` | t2_raw | monthly | 34 | 2000-05-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Advance Decline` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Agriculture` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Agriculture 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `BEST EPS` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best Cash Flow` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best Div Yield` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best PBK` | t2_raw | monthly | 34 | 2005-04-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best PE` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best Price Sales` | t2_raw | monthly | 34 | 2000-03-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Best ROE` | t2_raw | monthly | 34 | 2005-09-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 | `Bloom Country Risk` | t2_raw | monthly | 34 | 2009-07-01T00:00:00 → 2025-10-01T00:00:00 | raw |  |  |
 | `Budget Def` | t2_raw | monthly | 32 | 2001-01-01T00:00:00 → 2026-01-01T00:00:00 | raw |  |  |
-| `Copper` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Copper 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Currency` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Currency 12` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Currency Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Current Account` | t2_raw | monthly | 33 | 2000-04-01T00:00:00 → 2026-07-01T00:00:00 | raw |  |  |
-| `Debt to EV` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `Copper` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Copper 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Currency` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Currency 12` | t2_raw | monthly | 34 | 2001-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Currency Vol` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Current Account` | t2_raw | monthly | 33 | 2000-04-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `Debt to EV` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 | `Debt to GDP` | t2_raw | monthly | 34 | 2001-01-01T00:00:00 → 2016-01-01T00:00:00 | raw |  |  |
-| `EV to EBITDA` | t2_raw | monthly | 34 | 2005-07-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Earnings Yield` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `EV to EBITDA` | t2_raw | monthly | 34 | 2005-07-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Earnings Yield` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 | `GDP` | t2_raw | monthly | 34 | 2001-01-01T00:00:00 → 2026-01-01T00:00:00 | raw |  |  |
-| `Gold` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Gold 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Inflation` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `LT Growth` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `MCAP` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `MCAP Adj` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Mcap Weights` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Oil` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Oil 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Operating Margin` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `P2P` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `PX_LAST` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Positive PE` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `REER` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-09-01T00:00:00 | raw |  |  |
-| `RSI14` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Shiller PE` | t2_raw | monthly | 25 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Tot Return Index` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Trailing EPS` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Trailing EPS 36` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
-| `Trailing PE` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `Gold` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Gold 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Inflation` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `LT Growth` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `MCAP` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `MCAP Adj` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Mcap Weights` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Oil` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Oil 12` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Operating Margin` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `P2P` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `PX_LAST` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Positive PE` | t2_raw | monthly | 34 | 2005-05-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `REER` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `RSI14` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Shiller PE` | t2_raw | monthly | 32 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Tot Return Index` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Trailing EPS` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Trailing EPS 36` | t2_raw | monthly | 34 | 2003-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
+| `Trailing PE` | t2_raw | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 
 ### `epu`
 
@@ -541,7 +541,7 @@ Variables in this section are listed at the *raw* level (no `_CS`/`_TS` suffix).
 
 | Variable | Source | Frequency | Countries | Date range | Norm | Sparse | Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `1MRet` | gdelt | monthly | 34 | 2000-02-01T00:00:00 → 2026-10-01T00:00:00 | raw |  |  |
+| `1MRet` | gdelt | monthly | 34 | 2000-02-01T00:00:00 → 2026-11-01T00:00:00 | raw |  |  |
 
 ### `demographics_dip`
 
@@ -693,7 +693,7 @@ Properties:
 | `[:HAS_BANKING_EXPOSURE_TO]` | 933 | Country → Country | Directed bilateral banking claims relationship. |
 | `[:HAS_CENTRAL_BANK]` | 31 | Country → CentralBank | Country linked to its central bank node. |
 | `[:HAS_CRISIS_HISTORY]` | 378 | Country → CrisisEvent | Country linked to historical crisis events. |
-| `[:HAS_FACTOR_EXPOSURE]` | 13,351 | Country → Factor | Latest non-null factor exposure edge per country and variable, built from DuckDB. |
+| `[:HAS_FACTOR_EXPOSURE]` | 13,372 | Country → Factor | Latest non-null factor exposure edge per country and variable, built from DuckDB. |
 | `[:HOLDS_PORTFOLIO]` | 2,997 | Country → Country |  |
 | `[:SUBJECT_TO]` | 31 | Country → SanctionsProgram | Country linked to OFAC/SDN-associated sanctions exposure. This is not a clean sovereign sanctions-target registry. |
 | `[:TRADES_WITH]` | 1,540 | Country → Country | Directed bilateral trade relationship. |

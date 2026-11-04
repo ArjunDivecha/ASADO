@@ -433,13 +433,15 @@ def fetch_world_bank_json(path: str, params: Dict[str, Any], force: bool = False
         response = requests.get(url, params=params, timeout=60)
         time.sleep(RATE_LIMIT_SLEEP)
         if response.status_code != 200:
+            print(f"QPSD source failure: indicator={path.rsplit(chr(47), 1)[-1]} HTTP={response.status_code}")
             return None
         data = response.json()
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         with open(cache_path, "w", encoding="utf-8") as handle:
             json.dump(data, handle)
         return data
-    except Exception:
+    except Exception as exc:
+        print(f"QPSD source failure: indicator={path.rsplit(chr(47), 1)[-1]} exception={type(exc).__name__}")
         return None
 
 
@@ -588,8 +590,10 @@ def collect_qpsd(
                 {"format": "json", "per_page": 20000},
                 force=force,
             )
-            if not payload or len(payload) < 2 or not isinstance(payload[1], list):
+            if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[1], list):
+                print(f"QPSD source failure: indicator={indicator_code} scope={gov_scope} missing or malformed response")
                 continue
+            print(f"QPSD source response: indicator={indicator_code} scope={gov_scope} rows={len(payload[1])} nonnull={sum(row.get('value') is not None for row in payload[1])}")
 
             for row in payload[1]:
                 wb_code = row.get("countryiso3code")
@@ -1410,6 +1414,22 @@ def build_formula_catalog() -> Dict[str, Any]:
     }
 
 
+def validate_required_qpsd(df: pd.DataFrame) -> None:
+    """Refuse to publish a panel missing Triptych's declared QPSD input."""
+    required = "MS_Public_Debt_Total_Pct_GDP"
+    columns = {"source", "variable", "value", "date", "country"}
+    if not columns.issubset(df.columns):
+        raise RuntimeError("QPSD coverage failure: panel schema incomplete; outputs unchanged")
+    rows = df.loc[df["source"].eq("qpsd") & df["variable"].eq(required)]
+    values = pd.to_numeric(rows["value"], errors="coerce")
+    usable = rows["date"].notna() & rows["country"].notna() & values.notna() & values.abs().lt(float("inf"))
+    if not usable.any():
+        raise RuntimeError(
+            f"QPSD coverage failure: required {required} has no usable observations; "
+            "inspect QPSD source diagnostics; outputs unchanged"
+        )
+
+
 def save_outputs(
     df: pd.DataFrame,
     catalog: pd.DataFrame,
@@ -1417,6 +1437,7 @@ def save_outputs(
     dry_run: bool,
 ) -> None:
     """Persist the macrostructure panel, coverage catalog, and derived formulas."""
+    validate_required_qpsd(df)
     if dry_run:
         print("\nDRY RUN")
         print(f"  Rows collected: {len(df):,}")

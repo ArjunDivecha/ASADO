@@ -2719,3 +2719,49 @@ Arjun must log into Bloomberg Terminal in the VM, then run `scripts/run_asado_da
 ---
 SESSION END: 2026-10-28 16:01 EDT | Agent: Claude Code (auto, sessionend, session 88f13131)
 ---
+
+---
+SESSION START: 2026-11-01 21:30 PST | Agent: Claude Code (auto, idle, session 4708abcb)
+---
+
+### Session Summary
+Arjun asked for the November 2026 monthly update to be checked and run in full. It now has run cleanly end to end. Every step passed, including the QA source-alignment check. T2 data now runs through Nov 2026 (322 monthly dates, up from 321). The database, all three optimizers, Neo4j and the factor reference were rebuilt 20:53–20:58 PT. No code bug was involved. Four separate problems caused the earlier failed attempts.
+
+### Decisions Made
+- Stopped the Cursor-launched 19:11 run (PID 22576, Homebrew Python) with Arjun's OK. Relaunched detached with `nohup venv/bin/python -u scripts/monthly_update.py`, which took 3.6 h.
+- Arjun approved two extra Bloomberg approvals for ASADO, 2026-11: 70 names, then a 10-name top-up.
+- Collectors and the budget gate were not edited. Per the repo rule, all four causes were appended to `docs/USER_FIX_LIST.md` and committed (9f69688).
+
+### Constraints & Gotchas
+- **Budget ordering:** On the 1st every Bloomberg name is new. Step 6 (PMI/M2/CB) consumed ASADO's 150 free names plus the 100-name approval. That left nothing for 6a (`collect_t2_bloomberg.py`), so 6b (`build_t2_master.py`) refused to run on stale data. Fix used: approve, rerun 6a by hand, run 6b, then `monthly_update.py --db-only`.
+- **Gate accounting:** The 70-name approval showed "224/70" used after a request needing only 63 new names. The gate seems to charge every name not yet touched this month against the approval. This is OpusBloomberg code and was left alone.
+- ASADO has no November new-name room left. Daily runs are fine only if they pull names already used this month.
+- **Slow sites:** Step 1 took 105 min and step 2 took 78 min (normally minutes). The OFAC `sdn.csv` download alone took about 64 min; it normally takes 12 s. The downloader's 120 s timeout only catches silent connections, not slow ones. All sites responded normally afterwards.
+- **Cursor runs dying:** Earlier Cursor runs (16:16, which died at GDELT ingest, and 18:22) died with no error or summary. Likely cause is the agent tool-call timeout, since a full run takes more than 35 min. Launch detached.
+- Sources that came back empty or stale without stopping the run: GPR, ND-GAIN, ETF Passive (HTTP 502), one ILO series (403).
+- The Mac timezone switched from Central to Pacific mid-run, so log timestamps look odd.
+
+### What To Build Next
+- Run T2 Bloomberg (6a) before step 6, or reserve budget for it, on the 1st of the month.
+- Add a total wall-clock timeout to the `collect_extended.py` downloader.
+- Fix the budget gate's per-approval accounting in OpusBloomberg.
+
+### Open Questions
+- Will the GPR, ND-GAIN, ETF Passive and ILO sources recover on their own?
+- Should Arjun pre-create a monthly ASADO approval at the start of each month?
+
+### Context for Next Session
+Logs and outputs are in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/`:
+- `Data/logs/monthly_update_2026_11_01_191454.log`
+- `Data/logs/monthly_console_2026_11_01_191454.log`
+- `Data/logs/t2_bloomberg_manual_2026_11_01_203614.log`
+- `Data/logs/t2_master_manual_2026_11_01_204839.log`
+- `Data/logs/monthly_dbonly_console_2026_11_01_204839.log`
+- `Data/work/t2/T2 Master.xlsx`
+- `Data/work/t2/T2 Bloomberg Master.xlsx`
+- `Data/work/t2/T2_Optimizer.xlsx`
+- `docs/USER_FIX_LIST.md`
+
+---
+SESSION END: 2026-11-01 21:30 PST | Agent: Claude Code (auto, idle, session 4708abcb)
+---

@@ -2765,3 +2765,41 @@ Logs and outputs are in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/
 ---
 SESSION END: 2026-11-01 21:30 PST | Agent: Claude Code (auto, idle, session 4708abcb)
 ---
+
+---
+SESSION START: 2026-11-04 11:15 PST | Agent: Claude Code (auto, sessionend, session 40766d14)
+---
+
+### Session Summary
+Overseer's repair agent investigated the missed `asado-daily` run (critical, weekdays 07:30, launchd label `com.arjundivecha.asado-daily`). It found no fixable repo bug and edited nothing. The Nov 3 and Nov 4 runs never ran the pipeline. Bloomberg refuses the API handshake from the Mac. Nov 2 was the last day Bloomberg was reachable.
+
+### Constraints & Gotchas
+- **Current failure:** The Terminal in the Windows VM is running, and the VM, `bbcomm.exe`, port forward, firewall rule and TCP connection all check out. The failure is the final session negotiation with `bbcomm` (`result = 1`). That fits a logged-out Terminal, an expired login, or a stuck login prompt.
+- **Runner timing:** The runner retried every 20 min from 00:11 and gave up at its 11:00 deadline. After 11:00 it makes a single attempt only, so it won't retry on its own after Arjun logs in.
+- **Nov 2 failure (separate, not applied):**
+  - `build_triptych_scan` failed because the warehouse has no data for `macrostructure_factors/MS_Public_Debt_Total_Pct_GDP`. The cause is in the monthly collector, and the fix needs approval. `scripts/collect_macrostructure.py` has uncommitted working-tree edits, so it was left alone.
+  - `collect_sov_ratings_bql` was refused because ASADO has no free November Bloomberg names left (see the 2026-11-01 entry). This only produced a warning.
+
+### What To Build Next
+- Proposed, not applied: add an automated Terminal-login check or keepalive, as already suggested in `bloomberg-keepalive_2026-10-28.md` in the same directory.
+- Proposed, not applied: fix the macrostructure collector, or the data path for `MS_Public_Debt_Total_Pct_GDP`, once approved.
+
+### Open Questions
+- Who made the uncommitted edits to `scripts/collect_macrostructure.py`, and are they related to the missing `MS_Public_Debt_Total_Pct_GDP` data?
+- Does the Nov 2 triptych failure recur once Bloomberg is back?
+
+### Context for Next Session
+Arjun must log in to the Bloomberg Terminal in Parallels. Then he can re-run with `launchctl kickstart gui/$(id -u)/com.arjundivecha.asado-daily` or `scripts/run_asado_daily.sh`.
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-11-04.md`
+
+Logs in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
+- `asado_daily_launchd.log`
+- `asado_daily_runner.log`
+- `daily_update_2026_11_02_083101.log`
+- `daily_update_2026_11_02_073010.log`
+- `daily_update_progress_2026_11_02.json`
+
+---
+SESSION END: 2026-11-04 11:15 PST | Agent: Claude Code (auto, sessionend, session 40766d14)
+---

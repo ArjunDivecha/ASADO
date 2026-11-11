@@ -2803,3 +2803,47 @@ Logs in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
 ---
 SESSION END: 2026-11-04 11:15 PST | Agent: Claude Code (auto, sessionend, session 40766d14)
 ---
+
+---
+SESSION START: 2026-11-06 12:02 PST | Agent: Claude Code (auto, sessionend, session af144813)
+---
+
+### Session Summary
+Overseer's repair agent investigated the missed `asado-daily` run (critical, weekdays 07:30) on 2026-11-06. The pipeline never ran. It edited nothing in the repo. Every preflight attempt passed the VM, Terminal process, `bbcomm.exe`, port-forward, firewall and TCP checks, then failed at session negotiation (`result = 1`). That fits a logged-out or expired Bloomberg Terminal login in the Parallels VM. The runner retried every 20 min from 07:30 and gave up at its 11:00 deadline. A final single attempt at 11:31 failed the same way. The agent's own handshake probe needed approval and wasn't run, so the 11:31 failure is the latest evidence.
+
+### Decisions Made
+No repo edits. The Nov 6 report is marked "PROPOSED (not applied)".
+
+### Constraints & Gotchas
+- **Recurring login drop:** Bloomberg was reachable Nov 2, down Nov 3–4, restored Nov 5 (that run completed OK), and down again Nov 6.
+- **Keepalive job:** the `bloomberg-keepalive` job that should hold the Terminal session has been down since 2026-09-14. This is unconfirmed as the cause.
+- **Runner behaviour:** after 11:00 the runner makes one attempt only. It won't retry on its own once Arjun logs in, so it must be kicked manually.
+- **Nov 2 triptych failure:** it did not recur. `build_triptych_scan` completed on Nov 5, so the missing `MS_Public_Debt_Total_Pct_GDP` issue from the 2026-11-04 entry resolved itself.
+- **New non-fatal warning (Nov 5):** `build_fable_connections` hit its 12,000-token output cap (`scripts/loop/build_fable_connections.py:529`). It is out of scope for the Nov 6 miss. A fix was proposed, not applied.
+
+### What To Build Next
+- Proposed, not applied: raise or handle the 12,000-token output cap at `scripts/loop/build_fable_connections.py:529`.
+- Restore the `bloomberg-keepalive` job, or add an automated Terminal-login check. This repeats the earlier suggestion in `bloomberg-keepalive_2026-10-28.md`.
+
+### Open Questions
+- Is the dead `bloomberg-keepalive` job the actual cause of the repeated Terminal logouts?
+- Is a post-11:00 single-attempt runner acceptable, or should it keep retrying so it recovers after a late login?
+
+### Context for Next Session
+Arjun must log in to the Bloomberg Terminal inside the Parallels VM. Then he can re-run with `launchctl kickstart gui/$(id -u)/com.arjundivecha.asado-daily`.
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-11-06.md`
+
+Related reports in the same directory:
+- `asado-daily_2026-11-04.md`
+- `bloomberg-keepalive_2026-11-06.md`
+
+Logs in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
+- `asado_daily_runner.log`
+- `asado_daily_launchd.log`
+- `daily_update_2026_11_05_001924.log`
+- `daily_update_progress_2026_11_05.json`
+
+---
+SESSION END: 2026-11-06 12:02 PST | Agent: Claude Code (auto, sessionend, session af144813)
+---

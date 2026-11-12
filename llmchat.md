@@ -2847,3 +2847,41 @@ Logs in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
 ---
 SESSION END: 2026-11-06 12:02 PST | Agent: Claude Code (auto, sessionend, session af144813)
 ---
+
+---
+SESSION START: 2026-11-11 12:05 PST | Agent: Claude Code (auto, sessionend, session b148950f)
+---
+
+### Session Summary
+Overseer's repair agent investigated the missed `asado-daily` run (critical, weekdays 07:30) on 2026-11-11. The pipeline never started. No repo files were edited and only the report was written. Every attempt from 07:30 to 11:35 passed the VM, Terminal process, `bbcomm.exe`, port-forward, firewall and TCP checks. Each then failed at session negotiation (`result = 1`). That fits a logged-out or stuck Bloomberg Terminal login in the Parallels VM. This is the same signature as Nov 3–4 and Nov 6. Nov 9 and Nov 10 completed normally, so the login drop is intermittent. The 11:35 failure is the latest evidence.
+
+### Decisions Made
+No repo edits. The report records the action as "PROPOSED (not applied)", because the cause is outside the repo.
+
+### Constraints & Gotchas
+- **Blocked checks:** the session sandbox blocked reading `/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/outputs/BLOOMBERG_HARD_STOP.json`, `git log` on `scripts/run_asado_daily.sh` and `scripts/daily_update.py`, and `pgrep`/`launchctl`. The diagnosis rests on the runner and launchd logs only. A Bloomberg hard stop was therefore neither confirmed nor ruled out.
+- **Late-login recovery:** after the 11:00 deadline the runner makes one attempt only. It won't recover on its own after a late login, so it must be kicked manually.
+- **Related report:** a `bloomberg-keepalive` report for the same date exists. It is likely the same root issue as the keepalive job being down since 2026-09-14, which is still unconfirmed as the cause.
+
+### What To Build Next
+- Restore the `bloomberg-keepalive` job or add an automated Terminal-login check. This repeats the earlier proposals.
+- Consider letting the runner keep retrying past 11:00.
+
+### Open Questions
+- Is the dead keepalive job the real cause of the repeated Terminal logouts? The drops have now hit Nov 3–4, Nov 6 and Nov 11, with good days between.
+- Is a Bloomberg hard stop involved? Nobody has been able to read `BLOOMBERG_HARD_STOP.json` from the repair sandbox.
+
+### Context for Next Session
+Arjun must log in to the Bloomberg Terminal inside the Parallels VM. Then he can re-run with `launchctl kickstart gui/$(id -u)/com.arjundivecha.asado-daily`.
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-11-11.md`
+
+Related report in the same directory: `bloomberg-keepalive_2026-11-11.md`
+
+Logs read in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
+- `asado_daily_runner.log`
+- `asado_daily_launchd.log`
+
+---
+SESSION END: 2026-11-11 12:05 PST | Agent: Claude Code (auto, sessionend, session b148950f)
+---

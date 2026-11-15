@@ -53,7 +53,7 @@
     }
   ],
   "request_scope": {
-    "qualification": "Approved monthly worker:1270 planned historical security-field/currency hits + maximum10 setup/ping hits; no automatic retries. Local estimate only; original provider gates always active.",
+    "qualification": "Approved monthly worker:1268 planned historical security-field/currency hits + maximum10 setup/ping hits; no automatic retries. Local estimate only; original provider gates always active.",
     "securities": [
       "AAPL US Equity",
       "ACPMYOY Index",
@@ -442,7 +442,6 @@
       "TWD  Curncy",
       "UKBRBASE Index",
       "UKRPCJYR Index",
-      "USD  Curncy",
       "USGG10YR Index",
       "USGG2YR Index",
       "USGG5YR Index",
@@ -484,7 +483,7 @@
       "XAU Curncy",
       "ZAR  Curncy"
     ],
-    "estimated_hits": 1280
+    "estimated_hits": 1278
   },
   "consumer_source_hashes": {
     "production/run_monthly.py": "e4be32d8243b8d307550e2224dc90b2881014f3c8f72d62d9229d1b8a0bbec5b",

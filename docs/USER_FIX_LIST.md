@@ -53,6 +53,15 @@ Newest items at the top. When you fix one, delete the entry or mark it done.
   - Not pinned anywhere yet, and now part of the approved scope: `scripts/config/t2_nonbloomberg_series.json`
     (sha 452c55bc…) and the mart module `Global Data Mart/gdm/t2_nonbloomberg.py`; consider pinning both.
   - `t2_bbg_manifest.json` is unchanged (70378882…).
+  - **Round 2, 2026-11-15** (`USD  Curncy` frozen: constant 1.0 / vol 0.0; FX and policy rates
+    otherwise stay on Bloomberg, evidence `Global Data Mart/runs/20261114_bloomberg_name_audit/round2_equivalence/`):
+    `request_scope.securities` 428 → 427 in both `config/monthly_worker.json` and
+    `config/monthly_readiness.json`; `history_hits` 1270 → 1268 and `estimated_hits` 1280 → 1278
+    (USD Curncy was in two T2 groups, PX_LAST and VOLATILITY_360D); qualification text 1270 → 1268.
+    `scripts/config/t2_nonbloomberg_series.json` sha → a08f67c5… (94 tickers). New file shas for the
+    re-pin review: `monthly_readiness.json` e8a42626… (pinned in `monthly_worker.json`),
+    `monthly_worker.json` bad1df0b… (not pinned). No script changed in round 2
+    (`monthly_collect.py` e24cf004…, `monthly_stage.py` 09122127…, `collect_t2_bloomberg.py` cc9afa24…).
   (b) Settle November: adopt the manual run
   (`monthly_readiness.py --adopt-receipt`, if a parity receipt exists) or leave it
   unaccepted — December then stops on "Previous trade month is not accepted".

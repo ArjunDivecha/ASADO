@@ -74,6 +74,9 @@
    ],
    "Budget Def, Philippines only (last observation 2021-12-31)": [
     "EHBBPHY Index"
+   ],
+   "Currency and Currency Vol, U.S. column ('USD  Curncy' = USD per USD: PX_LAST 1.0 and VOLATILITY_360D 0.0 on every one of 9,812 stored days; frozen 2026-11-15)": [
+    "USD  Curncy"
    ]
   },
   "_terms": "served in the terms the sheet is pulled in (USD for all three sheets today: the recipe's FX=USD override)"

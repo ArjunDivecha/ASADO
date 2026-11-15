@@ -204,7 +204,7 @@ class Scope(unittest.TestCase):
   self.assertFalse(calls);run(['prlctl','list','-a']);self.assertEqual(len(calls),1)
  def test_real_static_scope_and_completed_month_dates(self):
   root=SCRIPTS.parent;cfg=read(root/'config/monthly_worker.json');plan=C.requests_for(dict(root=str(root),observation_month='2026-10'),cfg)
-  self.assertEqual(sum(len(r['securities'])*len(r['fields']) for r in plan if r['kind']!='t2_nonbloomberg'),1270)
+  self.assertEqual(sum(len(r['securities'])*len(r['fields']) for r in plan if r['kind']!='t2_nonbloomberg'),1268)
   self.assertTrue(all(r['start']=='20260901' and r['end']=='20261031' and r['periodicity']=='MONTHLY' for r in plan))
  def test_recovery_alias_cannot_receive_second_allowance(self):
   class Budget:
@@ -261,7 +261,7 @@ class NonBloombergT2(unittest.TestCase):
   return C.requests_for(dict(root=str(self.ROOT),observation_month='2026-10'),read(self.ROOT/'config/monthly_worker.json'))
  def test_scope_excludes_nonbloomberg_tickers_and_plans_them_separately(self):
   plan=self.plan();skip=C.nonbloomberg_tickers(self.ROOT)
-  self.assertEqual(len(skip),93)
+  self.assertEqual(len(skip),94)
   wire={s for r in plan if r['kind']!='t2_nonbloomberg' for s in r['securities']}
   side=[r for r in plan if r['kind']=='t2_nonbloomberg']
   self.assertFalse(wire&skip)

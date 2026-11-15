@@ -56,7 +56,7 @@
     }
   ],
   "request_scope": {
-    "qualification": "One automatic attempt per unaccepted trade month;1270 historical security-field/currency hits + at most10 setup/ping hits. Hard stop/budget refusal never retries. Exact planned replies required; no fallbacks.",
+    "qualification": "One automatic attempt per unaccepted trade month;1268 historical security-field/currency hits + at most10 setup/ping hits. Hard stop/budget refusal never retries. Exact planned replies required; no fallbacks.",
     "securities": [
       "AAPL US Equity",
       "ACPMYOY Index",
@@ -445,7 +445,6 @@
       "TWD  Curncy",
       "UKBRBASE Index",
       "UKRPCJYR Index",
-      "USD  Curncy",
       "USGG10YR Index",
       "USGG2YR Index",
       "USGG5YR Index",
@@ -487,9 +486,9 @@
       "XAU Curncy",
       "ZAR  Curncy"
     ],
-    "estimated_hits": 1280
+    "estimated_hits": 1278
   },
-  "history_hits": 1270,
+  "history_hits": 1268,
   "max_setup_hits": 10,
   "max_runtime_seconds": 7200,
   "bloomberg_requests": [

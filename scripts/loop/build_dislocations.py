@@ -103,6 +103,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
+from scripts.loop.bbg_budget import family_enabled
 from scripts.loop.ledgers import fold_theses
 from scripts.loop.loopdb import BASE_DIR, BRIEF_DIR, T2_UNIVERSE, loop_connection, returns_panel
 
@@ -147,6 +148,26 @@ NO_FX_OPTIONS = {"U.S.", "NASDAQ", "US SmallCap",   # USD numeraire, no pair
                  "Denmark", "Vietnam"}              # no liquid vol surface
 PEG_FX_OPTIONS = {"Hong Kong", "Saudi Arabia"}      # included: options price peg risk
 D10_MAX_AGE_D = 7         # surface silent > 7 calendar days = stale
+
+# Bloomberg families paused in config/bloomberg_budget.yaml (2026-11-14 name
+# budget cuts). Their stored history stops advancing, so the brief must not
+# present the last frozen value as a current reading. variable prefix ->
+# budget families that must ALL be ON for the variable to be shown.
+PAUSABLE_MARKET_IMPLIED_VARS: dict[str, tuple[str, ...]] = {
+    "FX_RR25_": ("fx_options_rr25",),
+    "FX_BF25_": ("fx_options_bf25",),
+    "FX_VOL_TERM_": ("fx_options_1w_vol", "fx_options_3m_vol"),
+    "FX_CARRY_": ("fx_forward_carry_3m",),
+    "CMD_": ("commodity_curves",),
+    "FX_IMPVOL_": ("fx_options_1m_vol",),
+    "RISK_": ("risk_gauges",),
+}
+
+
+def paused_variable_prefixes() -> list[str]:
+    """Market-implied variable prefixes whose Bloomberg family is paused."""
+    return [pref for pref, fams in PAUSABLE_MARKET_IMPLIED_VARS.items()
+            if not all(family_enabled(f) for f in fams)]
 D10_RR_Z_MIN = 2.0        # 25D risk-reversal z trigger (crash-protection bid)
 D10_IV_Z_MIN = 2.5        # 1M ATM implied-vol z trigger
 D10_EQ_QUIET_MAX = 0.75   # |21d equity z| below this = "price has not resolved"
@@ -804,6 +825,15 @@ def d10_fx_options_vs_equity(con, ret5: pd.DataFrame, ret21: pd.DataFrame,
     (no liquid surface) are structural skips."""
     rows: list[dict] = []
 
+    # 2026-11-14: D10 needs the 25D risk reversal, whose Bloomberg pull is
+    # paused in config/bloomberg_budget.yaml. Say so plainly (one degraded
+    # row) instead of scanning a frozen surface or listing 22 "stale" names.
+    if not family_enabled("fx_options_rr25"):
+        return [degraded_row("D10", "A10", "market_implied", {"ALL": "paused"},
+                             "PAUSED: FX 25D risk-reversal pull disabled in "
+                             "config/bloomberg_budget.yaml since 2026-11-14 "
+                             "(family fx_options_rr25); D10 is not scanning")]
+
     def piv(table: str, variable: str) -> pd.DataFrame:
         p = pivot_var(con, table, variable, qualified=False)
         return p[p.index <= run_date]
@@ -1382,6 +1412,17 @@ def _market_implied_section(con, run_date: pd.Timestamp) -> list[str]:
                 f"UNAVAILABLE ({exc}) — run scripts/loop/load_market_implied.py"]
 
     lines = ["", "## Market-implied stress (FX options, vol, credit, curves)", ""]
+    try:
+        paused = paused_variable_prefixes()
+    except Exception as exc:
+        return lines + [f"UNAVAILABLE (config/bloomberg_budget.yaml unreadable: {exc})"]
+    if paused:
+        # frozen since the pause — drop them rather than show stale readings
+        sig = sig[~sig["variable"].str.startswith(tuple(paused))]
+        raw = raw[~raw["variable"].str.startswith(tuple(paused))]
+        lines.append("Paused in config/bloomberg_budget.yaml (not refreshed since "
+                     f"2026-11-14, not shown): {', '.join(p.rstrip('_') for p in paused)}")
+        lines.append("")
     if sig.empty or raw.empty:
         lines.append("No market-implied data yet.")
         return lines
@@ -1484,8 +1525,14 @@ def _curves_ratings_surprises_section(con, run_date: pd.Timestamp) -> list[str]:
             [str(run_date.date())],
         ).fetchdf()
         cval = {(r.country, r.variable): r.value for r in cur.itertuples()}
+        # 1Y CDS paused 2026-11-14 (config/bloomberg_budget.yaml): the slope is
+        # frozen, so do not re-announce the last inversions as current.
+        cds1y_on = family_enabled("sovereign_cds_1y")
+        if not cds1y_on:
+            lines.append("CDS curve inversions: paused (1Y CDS pull disabled in "
+                         "config/bloomberg_budget.yaml since 2026-11-14).")
         inverted = [(c, v) for (c, var), v in cval.items()
-                    if var == "SOV_CDS_SLOPE_BP" and pd.notna(v) and v < 0]
+                    if cds1y_on and var == "SOV_CDS_SLOPE_BP" and pd.notna(v) and v < 0]
         stretched = [(c, cval.get((c, "SOV_2S10S_PCT")), z)
                      for (c, var), z in cval.items()
                      if var == "SOV_2S10S_Z252" and pd.notna(z) and abs(z) >= 2.0]
@@ -1499,7 +1546,8 @@ def _curves_ratings_surprises_section(con, run_date: pd.Timestamp) -> list[str]:
                 s_str = f"{slope:+.2f}" if slope is not None and pd.notna(slope) else "n/a"
                 lines.append(f"- **{c}**: 2s10s {s_str}pp (z={z:+.1f})")
         if not inverted and not stretched:
-            lines.append("No CDS curve inversions; no stretched 2s10s moves.")
+            lines.append("No CDS curve inversions; no stretched 2s10s moves." if cds1y_on
+                         else "No stretched 2s10s moves.")
     except Exception as exc:
         lines.append(f"Curve signals UNAVAILABLE ({exc}) — run scripts/loop/load_sovereign_daily.py")
 

@@ -26,8 +26,10 @@ OUTPUT FILES:
     DuckDB (no duckdb in the OpusBloomberg env) — see
     scripts/loop/load_sovereign_daily.py for the loop-DB table rebuild.
 
-VERSION: 1.1
-LAST UPDATED: 2026-06-12
+VERSION: 1.2
+LAST UPDATED: 2026-11-14 (v1.2: the derived 1Y CDS names are gated by
+              config/bloomberg_budget.yaml family 'sovereign_cds_1y' — OFF
+              since 2026-11-14, research-only. 5Y CDS, 10Y and 2Y always run.)
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop Phase 3)
 
 DESCRIPTION:
@@ -62,6 +64,12 @@ NOTES:
 - Sanity guards: CDS must be in (0, 10000] bp, yields in (-5, 100] pct.
   Isolated bad prints are dropped and logged; if >5% of a series is out of
   range the run aborts and the parquet is left untouched (FAIL-IS-FAIL).
+- Budget gate (2026-11-14): reads
+  /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+  via scripts/loop/bbg_budget.py. With 'sovereign_cds_1y' OFF no 1Y CDS is
+  requested; stored SOV_CDS_1Y_BP history stays in the parquet (merge keeps
+  old rows) and simply stops advancing. --list-tickers prints the request
+  list without touching Bloomberg.
 =============================================================================
 """
 
@@ -78,6 +86,10 @@ sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloombe
 from bbg import BBG, bloomberg_setup  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.loop.bbg_budget import family_enabled, skip_message  # noqa: E402
+
+CDS_1Y_FAMILY = "sovereign_cds_1y"
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "sovereign_daily.parquet"
 
 HISTORY_START = "20050101"
@@ -172,6 +184,23 @@ def cds_1y_ticker(cds_5y: str) -> str:
     return cds_5y.replace(" SR 5Y ", " SR 1Y ")
 
 
+def planned_tickers() -> list[str]:
+    """Distinct securities this collector requests under the current budget
+    config (5Y CDS + 10Y + 2Y always; 1Y CDS only if its family is ON).
+    Pure: no Bloomberg."""
+    out: set[str] = set()
+    cds1y_on = family_enabled(CDS_1Y_FAMILY)
+    for cds_t, y10_spec in TICKERS.values():
+        if cds_t:
+            out.add(cds_t)
+            if cds1y_on:
+                out.add(cds_1y_ticker(cds_t))
+        if y10_spec:
+            out.add(y10_spec[0])
+    out.update(t for t, _ in BOND_2Y.values())
+    return sorted(out)
+
+
 def hist_series(bbg: BBG, ticker: str, start: str, end: str, field: str = "PX_LAST") -> pd.Series:
     rows = bbg.hist(ticker, field, start, end)
     if not rows:
@@ -200,6 +229,9 @@ def sanity_filter(s: pd.Series, lo: float, hi: float, label: str) -> pd.Series:
 
 
 def collect(start: str, end: str) -> pd.DataFrame:
+    cds1y_on = family_enabled(CDS_1Y_FAMILY)
+    if not cds1y_on:
+        print(f"  1Y CDS {skip_message(CDS_1Y_FAMILY)}", flush=True)
     bloomberg_setup(verbose=False)
     records: list[pd.DataFrame] = []
     # tickers are shared across countries (CHINAG, USGG10YR) — fetch each once
@@ -229,14 +261,16 @@ def collect(start: str, end: str) -> pd.DataFrame:
                     n_cds += 1
                 else:
                     print(f"  WARNING {country}: CDS ticker {cds_t} returned no data")
-                # 1Y CDS — derived contract name, same per-ticker isolation
-                s1 = sanity_filter(get(cds_1y_ticker(cds_t)), 0, 10_000, f"{country} CDS 1Y (bp)")
-                if not s1.empty:
-                    frames.append(pd.DataFrame(
-                        {"date": s1.index, "value": s1.values, "variable": "SOV_CDS_1Y_BP"}))
-                    n_cds1 += 1
-                else:
-                    print(f"  WARNING {country}: 1Y CDS {cds_1y_ticker(cds_t)} returned no data")
+                # 1Y CDS — derived contract name, same per-ticker isolation.
+                # Paused by the budget config since 2026-11-14 (no request sent).
+                if cds1y_on:
+                    s1 = sanity_filter(get(cds_1y_ticker(cds_t)), 0, 10_000, f"{country} CDS 1Y (bp)")
+                    if not s1.empty:
+                        frames.append(pd.DataFrame(
+                            {"date": s1.index, "value": s1.values, "variable": "SOV_CDS_1Y_BP"}))
+                        n_cds1 += 1
+                    else:
+                        print(f"  WARNING {country}: 1Y CDS {cds_1y_ticker(cds_t)} returned no data")
             if y10_spec:
                 y10_t, y10_field = y10_spec
                 s = sanity_filter(get(y10_t, y10_field), -5, 100, f"{country} 10Y (pct)")
@@ -288,7 +322,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bloomberg daily sovereign CDS + 10Y (loop, PRD P8).")
     parser.add_argument("--backfill", action="store_true", help="full history from 2005")
     parser.add_argument("--start", default=None, metavar="YYYY-MM-DD")
+    parser.add_argument("--list-tickers", action="store_true",
+                        help="print the securities that would be requested (no Bloomberg) and exit")
     args = parser.parse_args()
+
+    if args.list_tickers:
+        tickers = planned_tickers()
+        print("\n".join(tickers))
+        print(f"{len(tickers)} securities planned (1Y CDS family "
+              f"{'ON' if family_enabled(CDS_1Y_FAMILY) else 'OFF'})")
+        return 0
 
     end = date.today().strftime("%Y%m%d")
     start = (HISTORY_START if args.backfill

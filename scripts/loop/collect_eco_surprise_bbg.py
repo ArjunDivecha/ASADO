@@ -36,8 +36,10 @@ OUTPUT FILES:
 - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/loop/bbg_quota_log.csv
     Append-only quota log per the bloomberg-skill mandatory pattern.
 
-VERSION: 1.0
-LAST UPDATED: 2026-06-12
+VERSION: 1.1
+LAST UPDATED: 2026-11-14 (v1.1: gated by config/bloomberg_budget.yaml family
+              'eco_surprise' — OFF since 2026-11-14, research-only; when OFF
+              the script sends no Bloomberg request and exits 0)
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop)
 
 DESCRIPTION:
@@ -71,6 +73,14 @@ NOTES:
   misses were ~5pts). Series failing >5% abort the run (FAIL-IS-FAIL).
 - 'United States' maps to U.S. + NASDAQ + US SmallCap; 'China' to
   ChinaA + ChinaH (house mapping rules).
+- Budget gate (2026-11-14): reads
+  /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+  via scripts/loop/bbg_budget.py. Family OFF => "skipped: disabled in
+  bloomberg_budget.yaml", exit 0, parquet untouched (history kept).
+  Fable Daily Trading's release_events_daily does NOT come from this
+  collector (it is the static ESL parquet Data/work/loop/release_events.parquet
+  loaded by load_release_events.py). --list-tickers prints the request list
+  without touching Bloomberg.
 =============================================================================
 """
 
@@ -89,6 +99,10 @@ sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloombe
 from bbg import BBG, bloomberg_setup  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.loop.bbg_budget import family_enabled, skip_message  # noqa: E402
+
+BUDGET_FAMILY = "eco_surprise"
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "eco_surprise_monthly.parquet"
 QUOTA_LOG = BASE_DIR / "Data" / "work" / "loop" / "bbg_quota_log.csv"
 
@@ -186,6 +200,14 @@ def log_quota(operation: str, est_hits: int, rows: int, elapsed: float, status: 
                     f"{elapsed:.1f}", status])
 
 
+def planned_tickers() -> list[str]:
+    """Distinct securities this collector requests, or [] when the budget
+    family is OFF. Pure: no Bloomberg."""
+    if not family_enabled(BUDGET_FAMILY):
+        return []
+    return sorted({t for m in ECO_TICKERS.values() for t in m.values()})
+
+
 def hist_series(bbg: BBG, ticker: str, field: str, start: str, end: str) -> pd.Series:
     rows = bbg.hist(ticker, field, start, end)
     if not rows:
@@ -276,7 +298,19 @@ def main() -> int:
         description="Bloomberg economic surprise layer (actual vs survey median, T2 universe).")
     parser.add_argument("--backfill", action="store_true", help="full history from 2000")
     parser.add_argument("--start", default=None, metavar="YYYY-MM-DD")
+    parser.add_argument("--list-tickers", action="store_true",
+                        help="print the securities that would be requested (no Bloomberg) and exit")
     args = parser.parse_args()
+
+    if args.list_tickers:
+        tickers = planned_tickers()
+        print("\n".join(tickers))
+        print(f"{len(tickers)} securities planned (family {BUDGET_FAMILY} "
+              f"{'ON' if tickers else 'OFF'})")
+        return 0
+    if not family_enabled(BUDGET_FAMILY):
+        print(skip_message(BUDGET_FAMILY), flush=True)
+        return 0
 
     end = date.today().strftime("%Y%m%d")
     start = (HISTORY_START if args.backfill

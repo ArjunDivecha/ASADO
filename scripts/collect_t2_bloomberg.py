@@ -22,21 +22,44 @@ DESCRIPTION:
       - Mcap Weights = MCAP Adj / rowsum(MCAP Adj)
       - Master     = static ETF->index map + split factors (sheet 1; build_t2_master skips it)
 
+    NON-BLOOMBERG SERIES (2026-11-14). Tickers listed in
+    scripts/config/t2_nonbloomberg_series.json are NOT requested from Bloomberg:
+      - frozen dead series: Debt to GDP (31 HPDD*, last value 2015-12), the old
+        Bloom Country Risk score (31 RSSC*OR, last value 2025-09) and Philippines
+        Budget Def (EHBBPHY, last value 2021), served from the Global Data Mart's
+        stored Bloomberg history;
+      - REER (30 BISB??R): BIS's broad real effective exchange rates, served from
+        BIS's own release through the mart (bis.eer_monthly, refreshed from the BIS
+        API when > 12h old); identical to Bloomberg on every stored value.
+    They come back as Bloomberg-shaped rows (gdm/t2_nonbloomberg.py) and go through
+    the same rows_to_monthly / rows_to_daily, so the workbook is unchanged cell for
+    cell. They are filled BEFORE any Bloomberg call; if one cannot be served the run
+    raises and nothing is spent or written. --dry-run prints the request plan.
+
 INPUT FILES:
-    - scripts/config/t2_bbg_manifest.json   (the frozen recipe)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/config/t2_bbg_manifest.json   (the frozen recipe)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/config/t2_bbg_manifest_daily.json  (--daily)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/config/t2_nonbloomberg_series.json  (tickers never sent to Bloomberg)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/t2/data/bbg_obs_monthly.parquet  (frozen series, via gdm)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/t2/data/bbg_obs_daily.parquet    (frozen series, --daily, via gdm)
+    - /Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/bis/data/eer_monthly.parquet     (REER, via gdm; the mart refreshes it from stats.bis.org)
     - Bloomberg live API (OpusBloomberg) — Terminal must be up on Parallels
 
 OUTPUT FILES:
-    - --out  (default: Data/work/t2/T2 Bloomberg Master.xlsx)
+    - --out  (default: /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/work/t2/T2 Bloomberg Master.xlsx,
+              --daily: .../Data/work/t2/T2 Bloomberg Master Daily.xlsx)
       Same sheet structure as the legacy dump; build_t2_master reads this.
+    - .../Data/work/t2/backups/<stem>.<YYYYMMDD_HHMMSS>.xlsx  (previous workbook, last 7 kept)
+    - may refresh the mart's bis.eer_monthly (see gdm/t2_nonbloomberg.py)
 
-VERSION: 1.1
-LAST UPDATED: 2026-06-11
+VERSION: 1.2
+LAST UPDATED: 2026-11-14 (1.2: frozen + BIS-sourced series filled without Bloomberg; --dry-run)
 AUTHOR: Arjun Divecha (built by Claude Code)
 
 DEPENDENCIES:
     - OpusBloomberg (bbg.BBG, bloomberg_setup) — run in the OpusBloomberg conda env
-    - pandas, numpy, openpyxl
+    - pandas, numpy, openpyxl, pyarrow
+    - Global Data Mart package gdm (gdm.t2_nonbloomberg) for the non-Bloomberg series
 
 USAGE (per bloomberg-skill — OpusBloomberg conda env, NOT the ASADO venv):
     conda run -p "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/.venv" \
@@ -66,6 +89,9 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
 MANIFEST = BASE_DIR / "scripts" / "config" / "t2_bbg_manifest.json"
 MANIFEST_DAILY = BASE_DIR / "scripts" / "config" / "t2_bbg_manifest_daily.json"
+# T2 series filled WITHOUT a Bloomberg request (2026-11-14): frozen dead series and BIS REER.
+NONBBG_CONFIG = BASE_DIR / "scripts" / "config" / "t2_nonbloomberg_series.json"
+GDM_ROOT = Path("/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart")
 DEFAULT_OUT = BASE_DIR / "Data" / "work" / "t2" / "T2 Bloomberg Master.xlsx"
 DEFAULT_OUT_DAILY = BASE_DIR / "Data" / "work" / "t2" / "T2 Bloomberg Master Daily.xlsx"
 CALC_SHEETS = ["MCAP Adj", "Mcap Weights"]   # computed; Master is written as sheet 1
@@ -101,6 +127,22 @@ def rows_to_daily(rows, field):
     return s[~s.index.duplicated(keep="last")]   # one value per day
 
 
+def load_nonbloomberg(config_path=NONBBG_CONFIG):
+    """(gdm.t2_nonbloomberg module, spec) for the T2 series never sent to Bloomberg.
+
+    2026-11-14 (Arjun: "get rid of the unused garbage, pull what we can from other
+    sources"): the dead Debt to GDP (HPDD*), old country-risk score (RSSC*OR) and
+    Philippines budget (EHBBPHY) series are served from the Global Data Mart's stored
+    Bloomberg history, and REER (BISB??R) from BIS's own WS_EER release via the mart
+    (bis.eer_monthly; identical values). nb.rows_for() returns rows shaped exactly like
+    bbg.hist_batch output for the same request window, so they go through the same
+    rows_to_monthly / rows_to_daily below and the sheet is what a live pull would give."""
+    if str(GDM_ROOT) not in sys.path:
+        sys.path.insert(0, str(GDM_ROOT))
+    from gdm import t2_nonbloomberg as nb
+    return nb, nb.load_spec(config_path)
+
+
 def minimum_history_rows(is_daily: bool, previous_rows: int = 0) -> int:
     """Keep daily outage protection and require prior monthly coverage.
 
@@ -119,6 +161,9 @@ def main() -> int:
     ap.add_argument("--sheets", default="", help="Comma-separated subset of direct sheets (testing).")
     ap.add_argument("--start", default="", help="Override history start (YYYYMMDD).")
     ap.add_argument("--end", default="", help="Override history end (YYYYMMDD); default today.")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="Print the Bloomberg request plan and the non-Bloomberg fill plan as JSON; "
+                         "no Bloomberg import, no data read, nothing written.")
     args = ap.parse_args()
 
     manifest_path = Path(args.manifest) if args.manifest else (MANIFEST_DAILY if args.daily else MANIFEST)
@@ -151,21 +196,55 @@ def main() -> int:
     # t2_store.DEFAULT_LOCAL_SHEETS.
     NO_OVERRIDE_SHEETS = {"10Yr Bond", "Shiller PE"}
 
+    # Tickers in scripts/config/t2_nonbloomberg_series.json are never requested (2026-11-14).
+    nb, nb_spec = load_nonbloomberg()
+    skip = nb.nonbloomberg_tickers(nb_spec)
     by_field = defaultdict(set)
+    by_field_local = defaultdict(set)
+    nonbbg = defaultdict(set)     # (field, local terms?) -> tickers filled without Bloomberg
     for s in sheets:
+        local = s["sheet"] in NO_OVERRIDE_SHEETS
         for c in s["columns"]:
-            if s["sheet"] not in NO_OVERRIDE_SHEETS:
+            if c["ticker"] in skip:
+                nonbbg[(c["field"], local)].add(c["ticker"])
+            elif local:
+                by_field_local[c["field"]].add(c["ticker"])
+            else:
                 by_field[c["field"]].add(c["ticker"])
     npairs = sum(len(v) for v in by_field.values())
     print(f"== {npairs} ticker-field series in {len(by_field)} batched requests (by field), "
           f"{start}->{end}, {currency}, {freq} ==", flush=True)
     collapse = rows_to_daily if is_daily else rows_to_monthly
+    if args.dry_run:
+        plan = {"manifest": str(manifest_path), "start": start, "end": end, "periodicity": freq,
+                "requests": [{"field": f, "currency": currency, "securities": sorted(t)}
+                             for f, t in sorted(by_field.items())]
+                            + [{"field": f, "currency": None, "securities": sorted(t)}
+                               for f, t in sorted(by_field_local.items())],
+                "nonbloomberg": {f"{f}{' LOCAL' if loc else ''}": {
+                    "frozen": sorted(t for t in tks if nb.source_of(nb_spec, t) == "frozen"),
+                    "bis": sorted(t for t in tks if nb.source_of(nb_spec, t) == "bis")}
+                    for (f, loc), tks in sorted(nonbbg.items())}}
+        plan["bloomberg_securities"] = sorted({s for r in plan["requests"] for s in r["securities"]})
+        print(json.dumps(plan, indent=1))
+        return 0
+
+    # Fill the non-Bloomberg series BEFORE any Bloomberg call: a frozen series missing from the
+    # mart's store or an unreachable/stale BIS table raises here, so nothing is spent or written.
+    series = {}
+    freq_name = "daily" if is_daily else "monthly"
+    for (fld, local), tks in sorted(nonbbg.items()):
+        rows = nb.rows_for(nb_spec, tks, fld, freq_name, start, end, terms="LOCAL" if local else "USD")
+        for tk in sorted(tks):
+            series[(tk, fld, "_LOCAL") if local else (tk, fld)] = collapse(rows[tk], fld)
+        print(f"    non-Bloomberg {fld}{' LOCAL' if local else ''}: {len(tks)} tickers "
+              f"({sum(nb.source_of(nb_spec, t) == 'frozen' for t in tks)} frozen, "
+              f"{sum(nb.source_of(nb_spec, t) == 'bis' for t in tks)} BIS)", flush=True)
 
     from bbg import BBG, BloombergQuotaError
     from budget_gate import BloombergBudgetRefused
     from quota_guard import BloombergHardStop
     _setup_with_retry()
-    series = {}
     t0 = _time.time()
     with BBG() as bbg:
         print("  probe:", bbg.ref("AAPL US Equity", "PX_LAST"), flush=True)
@@ -189,11 +268,7 @@ def main() -> int:
     # securities — e.g. GTBRL10YR Corp 14.46 → 2.81 via USDBRL divide,
     # GGVB10YR Index 4.35 → 0.0002 via USDVND divide. Pulling without the
     # override keeps yields in their natural local-currency units.
-    by_field_local = defaultdict(set)
-    for s in sheets:
-        if s["sheet"] in NO_OVERRIDE_SHEETS:
-            for c in s["columns"]:
-                by_field_local[c["field"]].add(c["ticker"])
+    # (by_field_local is built above, without the non-Bloomberg tickers.)
     if by_field_local:
         nlocal = sum(len(v) for v in by_field_local.values())
         print(f"== {nlocal} no-override series pulling in LOCAL terms ==", flush=True)

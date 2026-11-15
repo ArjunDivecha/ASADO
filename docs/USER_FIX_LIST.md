@@ -9,6 +9,61 @@ Newest items at the top. When you fix one, delete the entry or mark it done.
 
 ## Open
 
+### 9. 2026-11-14 Bloomberg name cuts: paused families + monthly worker blocked on pin drift — decisions for Arjun
+- **Done (approved 2026-11-14, "get rid of the unused garbage"):** research-only loop
+  Bloomberg families paused via `config/bloomberg_budget.yaml` (ECFC year consensus,
+  eco surprise, foreign flows, 1Y CDS, FX 1W/3M vol, 25D RR, 25D BF, 3M forwards +
+  spot legs, commodity generics). Kept ON: FX 1M vol + VIX/VIX3M/MOVE/OAS/DXY gauges
+  (Fable Daily Trading S5 dial and `decide.py` dial-staleness gate). Re-enable =
+  flip `enabled: true` after `budget_gate.py status`. Legacy `collect_bloomberg.py`
+  now requests only `config/monthly_worker.json` blueprint names, and its merge keeps
+  unrefreshed series instead of dropping them. Expected names:
+  `Global Data Mart/runs/20261114_bloomberg_name_audit/asado_expected_names_after_cuts.json`.
+- **Why the bounded monthly worker stopped on 2026-11-01:** not coverage. It died 18 ms
+  after claiming on `Pinned source changed: .../T2 NN/production/run_monthly.py`
+  (`Data/monthly/attempts/2026-11.json`; check at `scripts/monthly_worker.py` preflight).
+  `run_monthly.py` changed in T2 NN on 10-19/10-20 and again 11-01; OpusBloomberg
+  `bbg.py` and `budget_gate.py` also drifted (uncommitted BQL edits of 10-30). The
+  `full_coverage=False` line is printed every hour and was False in accepted October too.
+- **Decision needed:** (a) review the diffs and re-pin `run_monthly.py`, `bbg.py`,
+  `budget_gate.py` in `config/monthly_worker.json` and `consumer_source_hashes` in
+  `config/monthly_readiness.json` (then re-pin `monthly_readiness.json` itself); the
+  2026-11-14 edits also changed two pinned ASADO files, `scripts/collect_bloomberg.py`
+  and `scripts/monthly_worker.py` (now names every drifted pin, not just the first),
+  so those need re-pinning too. The same day the T2-trim change edited a third pinned
+  ASADO file, `scripts/collect_t2_bloomberg.py` (sha 38cba82a… → cc9afa24…; pinned in
+  `monthly_worker.json` and `monthly_readiness.json` source_hashes), and added
+  `scripts/config/t2_nonbloomberg_series.json` (93 frozen/BIS tickers: HPDD*, RSSC*,
+  EHBBPHY, BISB*). **Worker side, done later on 2026-11-14 (team-lead scope extension):**
+  the bounded worker now skips those 93 names too. `monthly_collect.requests_for()` plans
+  them as one `kind: "t2_nonbloomberg"` entry (never on the wire, not in `request_scope`);
+  `monthly_collect.main()` fetches their rows from the Global Data Mart via
+  `gdm.t2_nonbloomberg` BEFORE Bloomberg setup and writes them as immutable receipts;
+  `monthly_stage.py` validates and merges those receipts exactly like `kind: "t2"`. Tests:
+  `tests/test_monthly_worker.py` 40 pass (3 new in `NonBloombergT2`, scope test 1363 → 1270).
+  **What changed, for the re-pin review (file hashes NOT re-pinned):**
+  - `scripts/monthly_collect.py` sha acbea35f… → e24cf004…, pinned in `config/monthly_worker.json` pinned_sources.
+  - `scripts/monthly_stage.py` sha f65f91b5… → 09122127…, pinned in `config/monthly_worker.json` pinned_sources.
+  - `scripts/collect_t2_bloomberg.py` 38cba82a… → cc9afa24… (pinned in both files, above).
+  - `config/monthly_worker.json`: `request_scope.securities` 521 → 428 (the 93 removed, order kept),
+    `request_scope.estimated_hits` 1373 → 1280, `history_hits` 1363 → 1270, qualification text 1363 → 1270.
+  - `config/monthly_readiness.json`: the same `request_scope.securities` 521 → 428, `estimated_hits`
+    1373 → 1280, qualification 1363 → 1270; its own sha changed to 5f99e2a5… (pinned in
+    `monthly_worker.json` pinned_sources).
+  - Not pinned anywhere yet, and now part of the approved scope: `scripts/config/t2_nonbloomberg_series.json`
+    (sha 452c55bc…) and the mart module `Global Data Mart/gdm/t2_nonbloomberg.py`; consider pinning both.
+  - `t2_bbg_manifest.json` is unchanged (70378882…).
+  (b) Settle November: adopt the manual run
+  (`monthly_readiness.py --adopt-receipt`, if a parity receipt exists) or leave it
+  unaccepted — December then stops on "Previous trade month is not accepted".
+  (c) Whether pinning shared OpusBloomberg files is wanted at all: any Bloomberg
+  infrastructure edit silently disables the worker until someone re-pins.
+- **Smaller calls:** Denmark 5Y (`GDGB5YR Index`) was refreshed by the legacy run but is
+  not in the blueprint, so `BBG_Govt_Bond_5Y` for Denmark now stops advancing (history
+  kept) — add it to the blueprint if the NN should keep it. The cockpit's `cpi_rev`
+  column (`config/family_ranks.yaml`, `count_in_agreement: true`) now freezes at the
+  last consensus date; consider excluding it from agreement votes.
+
 ### 8. collect_t2_bloomberg.py: batched PX_LAST field request (248 tickers) intermittently times out after 90s, tripping the write-guard and aborting the daily pull
 - **Observed 2026-09-28 10:48 run** (`Data/logs/daily_update_2026_09_28_104858.log`):
   step `T2: daily Bloomberg pull (live blpapi)` failed after 295.7s. Of the 24

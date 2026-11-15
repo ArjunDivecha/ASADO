@@ -110,6 +110,16 @@ class Worker(unittest.TestCase):
   cfg=dict(self.cfg,enabled=True,pinned_sources={},asado_python=str(self.root/'missing-python'))
   with self.assertRaisesRegex(W.StopAttempt,'interpreter unavailable'):
    W.preflight(dict(root=str(self.root),nn_root=str(self.nn),month='2026-11'),cfg)
+ def test_pin_mismatch_names_every_drifted_source(self):
+  a=self.root/'pinned_a.py';b=self.root/'pinned_b.py';ok=self.root/'pinned_ok.py'
+  for p in (a,b,ok):p.write_text(p.name)
+  cfg=dict(self.cfg,enabled=True,pinned_sources={str(a):'0'*64,str(ok):sha(ok),str(b):'1'*64,str(self.root/'gone.py'):'2'*64})
+  with self.assertRaises(W.StopAttempt) as ctx:
+   W.preflight(dict(root=str(self.root),nn_root=str(self.nn),month='2026-11'),cfg)
+  msg=str(ctx.exception)
+  self.assertTrue(msg.startswith('Pinned source changed: '))
+  for p in (a,b,self.root/'gone.py'):self.assertIn(str(p),msg)
+  self.assertNotIn(str(ok),msg)
  def test_missing_raw_cache_stops_before_database_or_collection(self):
   cfg=dict(self.cfg,enabled=True,pinned_sources={},factor_set_sha256='fixture',required_inputs=['Data/raw/bloomberg/missing.parquet'],**{k:sys.executable for k in ('asado_python','bbg_python','nn_python')})
   atomic(self.root/'Data/monthly/accepted/2026-10.json',{'fixture':True})
@@ -194,7 +204,7 @@ class Scope(unittest.TestCase):
   self.assertFalse(calls);run(['prlctl','list','-a']);self.assertEqual(len(calls),1)
  def test_real_static_scope_and_completed_month_dates(self):
   root=SCRIPTS.parent;cfg=read(root/'config/monthly_worker.json');plan=C.requests_for(dict(root=str(root),observation_month='2026-10'),cfg)
-  self.assertEqual(sum(len(r['securities'])*len(r['fields']) for r in plan),1363)
+  self.assertEqual(sum(len(r['securities'])*len(r['fields']) for r in plan if r['kind']!='t2_nonbloomberg'),1270)
   self.assertTrue(all(r['start']=='20260901' and r['end']=='20261031' and r['periodicity']=='MONTHLY' for r in plan))
  def test_recovery_alias_cannot_receive_second_allowance(self):
   class Budget:
@@ -242,6 +252,72 @@ class Owner(unittest.TestCase):
  def test_daily_and_loop_outputs_are_outside_profile(self):
   cfg=read(SCRIPTS.parent/'config/monthly_worker.json')
   self.assertFalse(any('/loop/' in p or 'daily' in Path(p).name.lower() for p in cfg['data_targets']))
+
+
+class NonBloombergT2(unittest.TestCase):
+ """2026-11-14: frozen dead series + BIS REER leave the wire scope but still reach the stage."""
+ ROOT=SCRIPTS.parent
+ def plan(self):
+  return C.requests_for(dict(root=str(self.ROOT),observation_month='2026-10'),read(self.ROOT/'config/monthly_worker.json'))
+ def test_scope_excludes_nonbloomberg_tickers_and_plans_them_separately(self):
+  plan=self.plan();skip=C.nonbloomberg_tickers(self.ROOT)
+  self.assertEqual(len(skip),93)
+  wire={s for r in plan if r['kind']!='t2_nonbloomberg' for s in r['securities']}
+  side=[r for r in plan if r['kind']=='t2_nonbloomberg']
+  self.assertFalse(wire&skip)
+  self.assertEqual({s for r in side for s in r['securities']},skip)
+  self.assertTrue(all(r['start']=='20260901' and r['end']=='20261031' and r['currency']=='USD' for r in side))
+  scope=set(read(self.ROOT/'config/monthly_worker.json')['request_scope']['securities'])
+  self.assertFalse(scope&skip)
+  self.assertEqual(scope,set(read(self.ROOT/'config/monthly_readiness.json')['request_scope']['securities']))
+ def test_fetch_runs_before_setup_and_refuses_incomplete_series(self):
+  import types
+  plan=[dict(id='009',kind='t2_nonbloomberg',securities=['BISBAUR Index','HPDDJAPA Index'],fields=['PX_LAST'],currency='USD',start='20260901',end='20261031')]
+  def rows_for(spec,tks,fld,freq,start,end,terms='USD'):
+   self.assertEqual((fld,freq,start,end,terms),('PX_LAST','monthly','20260901','20261031','USD'))
+   return {'BISBAUR Index':[{'date':'2026-09-30','PX_LAST':116.13}],'HPDDJAPA Index':[]}
+  nb=types.SimpleNamespace(load_spec=lambda p:{},rows_for=rows_for)
+  gdm=types.ModuleType('gdm');gdm.t2_nonbloomberg=nb
+  with patch.dict(sys.modules,{'gdm':gdm,'gdm.t2_nonbloomberg':nb}):
+   out=C.fetch_nonbloomberg(dict(root=str(self.ROOT)),plan)
+   self.assertEqual(out['009']['HPDDJAPA Index'],[])
+   nb.rows_for=lambda *a,**k:{'BISBAUR Index':[]}
+   with self.assertRaises(C.ScopeStop):C.fetch_nonbloomberg(dict(root=str(self.ROOT)),plan)
+ def test_stage_validates_and_merges_nonbloomberg_receipts_like_t2(self):
+  from openpyxl import Workbook
+  man=read(self.ROOT/'scripts/config/t2_bbg_manifest.json');skip=C.nonbloomberg_tickers(self.ROOT)
+  with tempfile.TemporaryDirectory() as d:
+   run=Path(d);stage=run/'stage';path=stage/'Data/work/t2/T2 Bloomberg Master.xlsx';path.parent.mkdir(parents=True)
+   wb=Workbook();wb.remove(wb.active)
+   for sh in man['sheets']+[dict(sheet=n,columns=man['sheets'][0]['columns']) for n in ('MCAP Adj','Mcap Weights')]:
+    ws=wb.create_sheet(sh['sheet'])
+    for j,col in enumerate(sh['columns'],2):
+     ws.cell(1,j,col['ticker']);ws.cell(2,j,col['field']);ws.cell(3,j,1.0)
+    ws.cell(3,1,datetime(2026,9,30))
+   wb.save(path)
+   wire,side={},{}
+   for sh in man['sheets']:
+    cur=None if sh['sheet'] in ('10Yr Bond','Shiller PE') else 'USD'
+    for col in sh['columns']:
+     tgt=side if col['ticker'] in skip else wire
+     rows=[] if col['ticker'].startswith(('HPDD','RSSC','EHBBPHY')) else [{'date':'2026-10-31',col['field']:7.0}]
+     tgt.setdefault((col['field'],cur),{})[col['ticker']]=rows
+   plan,raw=[],[]
+   for kind,grp in (('t2',wire),('t2_nonbloomberg',side)):
+    for (fld,cur),rows in grp.items():
+     req=dict(id=f'{len(plan):03d}',kind=kind,securities=sorted(rows),fields=[fld],currency=cur,start='20260901',end='20261031',periodicity='MONTHLY')
+     plan.append(req);f=run/'raw'/(req['id']+'.json');atomic(f,{'request':req,'rows':rows});raw.append(dict(id=req['id'],file=str(f),sha256=sha(f)))
+   atomic(run/'provider_manifest.json',plan);atomic(run/'collection_receipts.json',raw)
+   c=dict(root=str(self.ROOT),run=str(run),observation_month='2026-10')
+   S.t2_workbook(c,stage,S.replies(c))
+   from openpyxl import load_workbook
+   wb=load_workbook(path)
+   self.assertEqual(wb['REER'].max_row,4);self.assertEqual(wb['REER'].cell(4,2).value,7.0)   # BIS value merged
+   self.assertEqual(wb['Debt to GDP'].max_row,3)        # dead series: no row manufactured, as live
+   self.assertEqual(wb['Bloom Country Risk'].max_row,3)
+   item=read(raw[-1]['file']);next(iter(item['rows'].values())).append({'date':'2019-12-31','PX_LAST':1.0})
+   atomic(raw[-1]['file'],item);raw[-1]['sha256']=sha(raw[-1]['file']);atomic(run/'collection_receipts.json',raw)
+   with self.assertRaisesRegex(RuntimeError,'outside approved range'):S.replies(c)
 
 
 if __name__=='__main__':unittest.main()

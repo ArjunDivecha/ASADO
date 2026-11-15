@@ -63,9 +63,12 @@ def preflight(c, cfg):
     root, nn = Path(c["root"]), Path(c["nn_root"])
     if not cfg.get("enabled"):
         raise StopAttempt("Monthly worker disabled")
-    for absolute, expected in cfg["pinned_sources"].items():
-        if not Path(absolute).exists() or sha(absolute) != expected:
-            raise StopAttempt("Pinned source changed: " + absolute)
+    # Report EVERY drifted pin, not just the first (2026-11-01 stopped on
+    # run_monthly.py and hid that bbg.py and budget_gate.py had drifted too).
+    changed = [absolute for absolute, expected in cfg["pinned_sources"].items()
+               if not Path(absolute).exists() or sha(absolute) != expected]
+    if changed:
+        raise StopAttempt("Pinned source changed: " + "; ".join(changed))
     for key in ("asado_python", "bbg_python", "nn_python"):
         if not Path(cfg[key]).is_file() or not os.access(cfg[key], os.X_OK):
             raise StopAttempt("Required approved interpreter unavailable: " + cfg[key])

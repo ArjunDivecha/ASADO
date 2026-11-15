@@ -22,8 +22,10 @@ OUTPUT FILES:
     (no duckdb in the OpusBloomberg env) — scripts/loop/load_consensus.py
     rebuilds the loop-DB table.
 
-VERSION: 1.0
-LAST UPDATED: 2026-06-11
+VERSION: 1.1
+LAST UPDATED: 2026-11-14 (v1.1: gated by config/bloomberg_budget.yaml family
+              'consensus_ecfc_year' — OFF since 2026-11-14, research-only;
+              when OFF the script sends no Bloomberg request and exits 0)
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop Phase 3)
 
 DESCRIPTION:
@@ -50,6 +52,11 @@ NOTES:
 - Per-ticker isolation: a missing (country, year) combination is logged and
   skipped — old target years legitimately don't exist for some EMs.
 - Backfill is ~1,200 hist calls (~7 min). Nightly incremental is ~120.
+- Budget gate (2026-11-14): reads
+  /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+  via scripts/loop/bbg_budget.py. Family OFF => "skipped: disabled in
+  bloomberg_budget.yaml", exit 0, parquet untouched (history kept).
+  --list-tickers prints the request list without touching Bloomberg.
 =============================================================================
 """
 
@@ -66,6 +73,10 @@ sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloombe
 from bbg import BBG, bloomberg_setup  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.loop.bbg_budget import family_enabled, skip_message  # noqa: E402
+
+BUDGET_FAMILY = "consensus_ecfc_year"
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "consensus_daily.parquet"
 
 BACKFILL_FIRST_TARGET_YEAR = 2008
@@ -88,6 +99,15 @@ METRICS = {"ECGD": "CONS_GDP_PCT", "ECPI": "CONS_CPI_PCT"}
 
 def log(msg: str) -> None:
     print(f"[consensus] {msg}", flush=True)
+
+
+def planned_tickers(target_years: list[int]) -> list[str]:
+    """Every security this collector requests for these target years, or []
+    when the budget family is OFF. Pure: no Bloomberg."""
+    if not family_enabled(BUDGET_FAMILY):
+        return []
+    return [f"{prefix}{cc} {yr % 100:02d} Index"
+            for cc in sorted(set(ISO2.values())) for prefix in METRICS for yr in target_years]
 
 
 def collect(target_years: list[int], start: str, end: str) -> pd.DataFrame:
@@ -148,6 +168,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bloomberg ECFC consensus forecast history (loop, PRD P9 stretch).")
     parser.add_argument("--backfill", action="store_true",
                         help=f"target years {BACKFILL_FIRST_TARGET_YEAR}..next, full history")
+    parser.add_argument("--list-tickers", action="store_true",
+                        help="print the securities that would be requested (no Bloomberg) and exit")
     args = parser.parse_args()
 
     this_year = date.today().year
@@ -158,6 +180,16 @@ def main() -> int:
         target_years = [this_year, this_year + 1]
         start = (date.today() - timedelta(days=15)).strftime("%Y%m%d")
     end = date.today().strftime("%Y%m%d")
+
+    if args.list_tickers:
+        tickers = planned_tickers(target_years)
+        print("\n".join(tickers))
+        log(f"{len(tickers)} securities planned (family {BUDGET_FAMILY} "
+            f"{'ON' if tickers else 'OFF'})")
+        return 0
+    if not family_enabled(BUDGET_FAMILY):
+        log(skip_message(BUDGET_FAMILY))
+        return 0
 
     log(f"target years {target_years[0]}..{target_years[-1]}, window {start} -> {end}")
     try:

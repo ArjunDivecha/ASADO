@@ -1,0 +1,122 @@
+# =============================================================================
+# FILE: config/bloomberg_budget.yaml
+# =============================================================================
+#
+# CONSUMED BY (read via scripts/loop/bbg_budget.py, which fails loudly if this
+# file is missing, malformed, or a family key is unknown):
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/collect_consensus_bbg.py
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/collect_market_implied_bbg.py
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/collect_eco_surprise_bbg.py
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/collect_foreign_flows_bbg.py
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/collect_sovereign_daily_bbg.py
+#   - /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/loop/build_dislocations.py
+#     and build_price_state.py (they hide paused families from the brief and
+#     the price-state surfaces instead of presenting frozen values as current)
+#
+# WHY THIS FILE EXISTS (2026-11-14, Arjun: "get rid of the unused garbage"):
+# Bloomberg bills by DISTINCT SECURITY per month, account-wide. The 2026-11-14
+# name audit (Global Data Mart/runs/20261114_bloomberg_name_audit/) found
+# ~630 names a month with no live (real-money) consumer. The nightly loop
+# collectors below were the biggest recurring block. Every family that feeds
+# only research, the brief, or a non-binding context dial is OFF by default.
+#
+# WHAT "OFF" DOES: the collector sends no Bloomberg request for that family,
+# prints "skipped: disabled in bloomberg_budget.yaml", and exits 0, so the
+# nightly loop stays green. Stored history is NEVER deleted: the parquet and
+# its loop-DB table keep everything collected so far; they simply stop
+# advancing past 2026-11-14.
+#
+# HOW TO RE-ENABLE A FAMILY:
+#   1. Check headroom first:
+#        "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/.venv/bin/python" \
+#        "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/budget_gate.py" status
+#   2. Set `enabled: true` below. `names` is the distinct-security cost per
+#      month (before overlap with other jobs).
+#   3. Optionally run the collector with --backfill (refdata history is one
+#      hit per security x field regardless of date range) to close the gap.
+#   Turning a family on is a budget decision for Arjun, not an agent.
+#
+# Families NOT listed here are not governed by this file and always run:
+# collect_etf_flows_bbg.py (live: Fable Daily Trading S1 combiner input) and
+# collect_sov_ratings_bql.py (live: Fable Daily Trading S3 rating veto).
+# The monthly legacy collector (scripts/collect_bloomberg.py) is restricted
+# separately, to the config/monthly_worker.json blueprint.
+#
+# VERSION: 1.0
+# LAST UPDATED: 2026-11-14
+# =============================================================================
+
+schema_version: 1
+
+families:
+  # ── collect_consensus_bbg.py ────────────────────────────────────────────
+  consensus_ecfc_year:
+    enabled: false
+    collector: collect_consensus_bbg.py
+    names: 124        # ECGD{ISO2} {YY} / ECPI{ISO2} {YY} Index, 31 economies x 2 metrics x 2 target years
+    feeds: "consensus_daily -> consensus_signals (CONS_*). Research only: monthly combiner (DEAD), cockpit cpi_rev column, price-state macro surface."
+
+  # ── collect_market_implied_bbg.py ───────────────────────────────────────
+  fx_options_1m_vol:
+    enabled: true     # KEEP: Fable Daily Trading S5 dial reads FX_IMPVOL_Z252 (fx breadth)
+    collector: collect_market_implied_bbg.py
+    names: 24         # [PAIR]V1M Curncy, 24 pairs
+    feeds: "market_implied_signals FX_IMPVOL_Z252 (FDT S5 dial, non-binding), D10 detector, brief."
+  risk_gauges:
+    enabled: true     # KEEP: FDT S5 dial reads RISK_VIX_TERM_RATIO (also FDT's dial staleness health gate), RISK_HY_OAS_Z252, RISK_MOVE_Z252
+    collector: collect_market_implied_bbg.py
+    names: 7          # VIX, VIX3M, MOVE, LF98OAS, LUACOAS Index; DXY Curncy; BBDXY Index
+    feeds: "market_implied_signals RISK_* (FDT S5 dial + decide.py dial staleness gate), brief global line."
+  fx_options_1w_vol:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 24         # [PAIR]V1W Curncy
+    feeds: "FX_VOL_TERM_PCT/_Z252 (with 3M). Research/brief only."
+  fx_options_3m_vol:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 24         # [PAIR]V3M Curncy
+    feeds: "FX_VOL_TERM_PCT/_Z252 (with 1W). Research/brief only."
+  fx_options_rr25:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 24         # [PAIR]25R1M Curncy
+    feeds: "FX_RR25_1M_PCT/FX_RR25_Z252: D10 detector (paused with it), brief, price-state fx surface. Research only."
+  fx_options_bf25:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 24         # [PAIR]25B1M Curncy
+    feeds: "FX_BF25_Z252. Research/brief only."
+  fx_forward_carry_3m:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 50         # 25 outright 3M forwards ([ROOT]3M Curncy) + their 25 spot legs ([PAIR] Curncy)
+    feeds: "FX_CARRY_3M_PCT/FX_CARRY_Z252. Research/brief only. The spot legs are used ONLY for this carry calculation."
+  commodity_curves:
+    enabled: false
+    collector: collect_market_implied_bbg.py
+    names: 10         # CL/CO/HG/GC/NG 1st+2nd generics (CL2/GC2/NG2/HG2 also pulled by the GDM micro-futures refresh; CO1 by T2)
+    feeds: "CMD_*_CURVE_PCT/_Z252. Brief context only."
+
+  # ── collect_eco_surprise_bbg.py ─────────────────────────────────────────
+  eco_surprise:
+    enabled: false
+    collector: collect_eco_surprise_bbg.py
+    names: 95         # ECO release tickers (CPI 31, UNEMP 27, GDP 17, PMI 20); 46 of them also pulled live elsewhere
+    feeds: "eco_surprise_monthly -> eco_surprise_signals. Research only: monthly combiner (DEAD), family-IC monitor eco_surprise roster, brief. NOT release_events_daily (that is a static ESL parquet)."
+
+  # ── collect_foreign_flows_bbg.py ────────────────────────────────────────
+  foreign_flows:
+    enabled: false
+    collector: collect_foreign_flows_bbg.py
+    names: 12         # KPCPNTFR, KQCPNTFR, TAFINET, TAFIBUY, TAFISELL, THIVNET$, VUPHBNET, JASXFIBA, JASXFISA Index + USDKRW/USDTWD/USDIDR Curncy
+    feeds: "foreign_flows_daily (KR/TW/TH/PH/ID rows; India continues from NSDL, no Bloomberg). Brief context only."
+
+  # ── collect_sovereign_daily_bbg.py ──────────────────────────────────────
+  sovereign_cds_1y:
+    enabled: false
+    collector: collect_sovereign_daily_bbg.py
+    names: 19         # "[ISSUER] CDS USD SR 1Y [D14] Corp", derived by tenor substitution from the 5Y names
+    feeds: "SOV_CDS_1Y_BP -> SOV_CDS_SLOPE_BP(_Z252): brief CDS-inversion block, event-study preset. Research only."
+  # The 5Y CDS and the 10Y / 2Y yields in the same collector are NOT governed
+  # here and always run (D4, valuation block, cross-source sentinels).

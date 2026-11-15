@@ -61,8 +61,13 @@ OUTPUT FILES:
     Append-only quota log (timestamp, script, operation, est_hits, rows,
     elapsed_s, status) per the bloomberg-skill mandatory pattern.
 
-VERSION: 1.2
-LAST UPDATED: 2026-06-12
+VERSION: 1.3
+LAST UPDATED: 2026-11-14 (v1.3: every ticker family is gated by
+              config/bloomberg_budget.yaml. Since 2026-11-14 only the 1M ATM
+              vol (24 names) and the RISK_TICKERS gauges (7) are ON — those
+              feed Fable Daily Trading's S5 dial and its dial staleness gate.
+              1W/3M vol, 25D RR, 25D BF, 3M forwards + spot legs and the
+              commodity generics are OFF: research/brief only.)
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop)
 
 DESCRIPTION:
@@ -97,6 +102,14 @@ NOTES:
   (0, 50], VIX/MOVE in (0, 400], commodity prices > 0. Isolated bad prints
   are dropped and logged; if >5% of a series is out of range the run aborts
   and the parquet is left untouched (FAIL-IS-FAIL).
+- Budget gate (2026-11-14): families and their tickers are listed in
+  TICKER_FAMILIES below; each maps to a key in
+  /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+  (read via scripts/loop/bbg_budget.py). OFF families send no request and
+  emit no rows; their stored history stays in the parquet (the merge keeps
+  old rows) and simply stops advancing. If EVERY family is OFF the script
+  prints "skipped: disabled in bloomberg_budget.yaml" and exits 0.
+  --list-tickers prints the request list without touching Bloomberg.
 - Denmark (DKK pegged to EUR, no liquid surface) and Vietnam (managed VND,
   no reliable surface) have no FX vol coverage — structural, not a bug.
   U.S./NASDAQ/US SmallCap are the USD numeraire — dollar stress lives in
@@ -119,6 +132,9 @@ sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloombe
 from bbg import BBG, bloomberg_setup  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.loop.bbg_budget import family_enabled, skip_message  # noqa: E402
+
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "market_implied_daily.parquet"
 QUOTA_LOG = BASE_DIR / "Data" / "work" / "loop" / "bbg_quota_log.csv"
 
@@ -256,19 +272,47 @@ def batch_to_series(raw: dict[str, list[dict]], field: str = "PX_LAST") -> dict[
     return out
 
 
-def collect(start: str, end: str) -> pd.DataFrame:
-    bloomberg_setup(verbose=False)
+def ticker_families() -> dict[str, list[str]]:
+    """bloomberg_budget.yaml family key -> the securities that family pulls.
+    Pure: no Bloomberg."""
+    return {
+        "fx_options_1m_vol": [f"{pair}V1M Curncy" for pair in FX_PAIRS],
+        "fx_options_1w_vol": [f"{pair}V1W Curncy" for pair in FX_PAIRS],
+        "fx_options_3m_vol": [f"{pair}V3M Curncy" for pair in FX_PAIRS],
+        "fx_options_rr25": [f"{pair}25R1M Curncy" for pair in FX_PAIRS],
+        "fx_options_bf25": [f"{pair}25B1M Curncy" for pair in FX_PAIRS],
+        # 3M outright forward + its spot leg; the spot leg is used ONLY for carry
+        "fx_forward_carry_3m": [t for pair, root in FWD_3M_ROOTS.items()
+                                for t in (f"{root}3M Curncy", f"{pair} Curncy")],
+        "risk_gauges": list(RISK_TICKERS),
+        "commodity_curves": [f"{root}{n} Comdty" for root in COMMODITY_ROOTS for n in (1, 2)],
+    }
 
-    fx_tickers = []
-    for pair in FX_PAIRS:
-        fx_tickers += [f"{pair}V1M Curncy", f"{pair}25R1M Curncy",
-                       f"{pair}V1W Curncy", f"{pair}V3M Curncy",
-                       f"{pair}25B1M Curncy"]
-    fwd_tickers = []
-    for pair, root in FWD_3M_ROOTS.items():
-        fwd_tickers += [f"{root}3M Curncy", f"{pair} Curncy"]
-    cmd_tickers = [f"{root}{n} Comdty" for root in COMMODITY_ROOTS for n in (1, 2)]
-    all_tickers = fx_tickers + fwd_tickers + list(RISK_TICKERS) + cmd_tickers
+
+def enabled_families() -> set[str]:
+    return {fam for fam in ticker_families() if family_enabled(fam)}
+
+
+def planned_tickers() -> list[str]:
+    """Securities requested under the current budget config, in request order."""
+    on = enabled_families()
+    out: list[str] = []
+    for fam, tickers in ticker_families().items():
+        if fam in on:
+            out += [t for t in tickers if t not in out]
+    return out
+
+
+def collect(start: str, end: str) -> pd.DataFrame:
+    on = enabled_families()
+    for fam in ticker_families():
+        if fam not in on:
+            print(f"  {fam}: {skip_message(fam)}")
+    all_tickers = planned_tickers()
+    if not all_tickers:
+        raise RuntimeError("collect() called with every family disabled")
+
+    bloomberg_setup(verbose=False)
 
     t0 = time.time()
     with BBG() as bbg:
@@ -292,23 +336,24 @@ def collect(start: str, end: str) -> pd.DataFrame:
             {"date": s.index, "country": country, "value": s.values, "variable": variable}))
         n_ok += 1
 
+    # (family, ticker suffix, output variable, label) — only ON families emit
+    fx_specs = [("fx_options_1m_vol", "V1M", "FX_IMPVOL_1M_PCT", "vol"),
+                ("fx_options_1w_vol", "V1W", "FX_IMPVOL_1W_PCT", "1W vol"),
+                ("fx_options_3m_vol", "V3M", "FX_IMPVOL_3M_PCT", "3M vol"),
+                ("fx_options_rr25", "25R1M", "FX_RR25_1M_PCT", "RR"),
+                ("fx_options_bf25", "25B1M", "FX_BF25_1M_PCT", "BF")]
     for pair, (countries, flip_rr) in FX_PAIRS.items():
-        vol = series.get(f"{pair}V1M Curncy", pd.Series(dtype=float))
-        vol1w = series.get(f"{pair}V1W Curncy", pd.Series(dtype=float))
-        vol3m = series.get(f"{pair}V3M Curncy", pd.Series(dtype=float))
-        rr = series.get(f"{pair}25R1M Curncy", pd.Series(dtype=float))
-        bf = series.get(f"{pair}25B1M Curncy", pd.Series(dtype=float))
-        if flip_rr and not rr.empty:
-            rr = -rr   # butterflies are symmetric — never flipped
-        for c in countries:
-            emit(vol, c, "FX_IMPVOL_1M_PCT", f"{pair} vol -> {c}")
-            emit(vol1w, c, "FX_IMPVOL_1W_PCT", f"{pair} 1W vol -> {c}")
-            emit(vol3m, c, "FX_IMPVOL_3M_PCT", f"{pair} 3M vol -> {c}")
-            emit(rr, c, "FX_RR25_1M_PCT", f"{pair} RR -> {c}")
-            emit(bf, c, "FX_BF25_1M_PCT", f"{pair} BF -> {c}")
+        for fam, suffix, variable, label in fx_specs:
+            if fam not in on:
+                continue
+            s = series.get(f"{pair}{suffix} Curncy", pd.Series(dtype=float))
+            if fam == "fx_options_rr25" and flip_rr and not s.empty:
+                s = -s   # butterflies are symmetric — never flipped
+            for c in countries:
+                emit(s, c, variable, f"{pair} {label} -> {c}")
 
     # ---- forward-implied carry (annualized %, local-minus-USD sign) ---------
-    for pair, root in FWD_3M_ROOTS.items():
+    for pair, root in (FWD_3M_ROOTS.items() if "fx_forward_carry_3m" in on else []):
         countries, flip = (FX_PAIRS.get(pair) or FWD_EXTRA_PAIRS[pair])
         fwd = series.get(f"{root}3M Curncy", pd.Series(dtype=float))
         spot = series.get(f"{pair} Curncy", pd.Series(dtype=float))
@@ -327,10 +372,10 @@ def collect(start: str, end: str) -> pd.DataFrame:
         for c in countries:
             emit(carry, c, "FX_CARRY_3M_PCT", f"{pair} carry -> {c}")
 
-    for ticker, variable in RISK_TICKERS.items():
+    for ticker, variable in (RISK_TICKERS.items() if "risk_gauges" in on else []):
         emit(series.get(ticker, pd.Series(dtype=float)), "GLOBAL", variable, ticker)
 
-    for root in COMMODITY_ROOTS:
+    for root in (COMMODITY_ROOTS if "commodity_curves" in on else []):
         for n in (1, 2):
             emit(series.get(f"{root}{n} Comdty", pd.Series(dtype=float)),
                  "GLOBAL", f"CMD_{root}{n}", f"{root}{n} Comdty")
@@ -366,7 +411,19 @@ def main() -> int:
         description="Bloomberg daily market-implied stress layer (FX vol/RR, risk dashboard, commodity curve).")
     parser.add_argument("--backfill", action="store_true", help="full history from 2006")
     parser.add_argument("--start", default=None, metavar="YYYY-MM-DD")
+    parser.add_argument("--list-tickers", action="store_true",
+                        help="print the securities that would be requested (no Bloomberg) and exit")
     args = parser.parse_args()
+
+    if args.list_tickers:
+        tickers = planned_tickers()
+        print("\n".join(tickers))
+        print(f"{len(tickers)} securities planned; families ON: {sorted(enabled_families())}")
+        return 0
+    if not planned_tickers():
+        print("skipped: disabled in bloomberg_budget.yaml — every market-implied "
+              "family is OFF; no Bloomberg request sent", flush=True)
+        return 0
 
     end = date.today().strftime("%Y%m%d")
     start = (HISTORY_START if args.backfill

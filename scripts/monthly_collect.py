@@ -2,10 +2,21 @@
 """Bounded monthly Bloomberg collection through the original OpusBloomberg gate.
 
 Inputs: ASADO/Data/monthly/runs/<run>/context.json and pinned request blueprint;
-/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/{bbg,budget_gate}.py.
+/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/{bbg,budget_gate}.py;
+/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/scripts/config/t2_nonbloomberg_series.json
+(T2 tickers never sent to Bloomberg, 2026-11-14) and, for those, the Global Data Mart's
+stored Bloomberg history and BIS table via gdm.t2_nonbloomberg
+(/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/t2/data/bbg_obs_monthly.parquet,
+/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart/sources/bis/data/eer_monthly.parquet).
 Outputs: immutable raw replies, wire journal, collection manifest in that run only.
 Runtime: OpusBloomberg/.venv/bin/python. One setup, one request per plan entry;
 no retry, new ticker discovery, VM startup/login or access configuration.
+
+Non-Bloomberg T2 series (2026-11-14): the frozen dead series (HPDD*, RSSC*OR, EHBBPHY)
+and REER (BISB??R, from BIS) listed in t2_nonbloomberg_series.json are planned as
+kind "t2_nonbloomberg" entries. They are fetched BEFORE Bloomberg setup (gdm returns
+Bloomberg-shaped rows for the same window; a missing series raises here) and written as
+immutable receipts like any reply, but never go on the wire and are not in request_scope.
 """
 import argparse
 from collections import defaultdict
@@ -17,18 +28,50 @@ import sys
 from monthly_readiness import read, sha, atomic, append, shift, quota, PACIFIC
 
 
+GDM_ROOT = "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Global Data Mart"
+NONBBG = "scripts/config/t2_nonbloomberg_series.json"
+
+
+def nonbloomberg_tickers(root):
+    """Tickers the T2 recipe fills without Bloomberg (pure JSON read; no gdm import)."""
+    spec = read(Path(root) / NONBBG, {})
+    frozen = {t for v in spec.get("frozen", {}).get("groups", {}).values() for t in v}
+    return frozen | set(spec.get("bis_reer", {}).get("tickers", {}))
+
+
+def fetch_nonbloomberg(c, planned):
+    """{plan id: {ticker: rows}} for the t2_nonbloomberg entries, before any provider setup."""
+    entries = [r for r in planned if r["kind"] == "t2_nonbloomberg"]
+    if not entries:
+        return {}
+    if GDM_ROOT not in sys.path:
+        sys.path.insert(0, GDM_ROOT)
+    from gdm import t2_nonbloomberg as nb
+    spec = nb.load_spec(Path(c["root"]) / NONBBG)
+    out = {}
+    for r in entries:
+        rows = nb.rows_for(spec, r["securities"], r["fields"][0], "monthly", r["start"], r["end"],
+                           terms="USD" if r["currency"] else "LOCAL")
+        if set(rows) != set(r["securities"]):
+            raise ScopeStop("Non-Bloomberg T2 series incomplete: " + str(sorted(set(r["securities"]) - set(rows))))
+        out[r["id"]] = rows
+    return out
+
+
 class ScopeStop(BaseException):
     """Not catchable as an ordinary provider/setup retry."""
 
 
 def requests_for(c, cfg):
     manifest = read(Path(c["root"]) / "scripts/config/t2_bbg_manifest.json")
+    skip = nonbloomberg_tickers(c["root"])
     groups = defaultdict(set)
+    nonbbg = defaultdict(set)
     for sheet in manifest["sheets"]:
         # Local terms (no USD override) for the same sheets as collect_t2_bloomberg.NO_OVERRIDE_SHEETS
         currency = None if sheet["sheet"] in ("10Yr Bond", "Shiller PE") else manifest["bdh_params"]["currency"]
         for col in sheet["columns"]:
-            groups[(col["field"], currency)].add(col["ticker"])
+            (nonbbg if col["ticker"] in skip else groups)[(col["field"], currency)].add(col["ticker"])
     start = shift(c["observation_month"], -1).replace("-", "") + "01"
     import calendar
     y, m = map(int, c["observation_month"].split("-"))
@@ -38,10 +81,13 @@ def requests_for(c, cfg):
         result.append(dict(kind="t2", securities=sorted(secs), fields=[field], currency=currency))
     for req in cfg["bloomberg_requests"]:
         result.append(dict(kind="bloomberg", securities=[req["security"]], fields=req["fields"], currency=None, roles=req))
+    for (field, currency), secs in sorted(nonbbg.items(), key=lambda x: str(x[0])):
+        result.append(dict(kind="t2_nonbloomberg", securities=sorted(secs), fields=[field], currency=currency))
     for i, req in enumerate(result):
         req.update(id=f"{i:03d}", start=start, end=end, periodicity="MONTHLY")
-    names = {s for r in result for s in r["securities"]} | {"AAPL US Equity"}
-    hits = sum(len(r["securities"]) * len(r["fields"]) for r in result)
+    wire = [r for r in result if r["kind"] != "t2_nonbloomberg"]
+    names = {s for r in wire for s in r["securities"]} | {"AAPL US Equity"}
+    hits = sum(len(r["securities"]) * len(r["fields"]) for r in wire)
     if names != set(cfg["request_scope"]["securities"]) or hits != cfg["history_hits"]:
         raise ScopeStop("Derived request scope differs from approved blueprint")
     return result
@@ -126,6 +172,7 @@ def main():
     if not q["passed"]:
         raise ScopeStop("Quota preflight refused; no setup/probe permitted: " + str(q["reasons"]))
     planned = requests_for(c, cfg)
+    nonbbg = fetch_nonbloomberg(c, planned)   # before setup: a missing series spends nothing
     atomic(run / "provider_manifest.json", planned)
     sys.path.insert(0, str(bbgroot))
     import budget_gate, master_ledger, quota_guard, bbg, bloomberg_connect
@@ -160,10 +207,18 @@ def main():
     host = bbg.bloomberg_setup(verbose=False)
     raw = run / "raw"; raw.mkdir(exist_ok=False)
     receipts = []
+    for req in planned:
+        if req["kind"] == "t2_nonbloomberg":
+            path = raw / (req["id"] + ".json")
+            atomic(path, {"request": req, "rows": nonbbg[req["id"]]})
+            receipts.append(dict(id=req["id"], file=str(path), sha256=sha(path)))
+    atomic(run / "collection_receipts.json", receipts)
     with bbg.BBG(host=host) as client:
         if not client.ping():
             raise ScopeStop("Existing Bloomberg session ping failed; no retries")
         for req in planned:
+            if req["kind"] == "t2_nonbloomberg":
+                continue
             if req["kind"] == "t2":
                 values = client.hist_batch(req["securities"], req["fields"][0], req["start"], req["end"], periodicity="MONTHLY", currency=req["currency"])
                 if not any(rows for rows in values.values()):
@@ -178,7 +233,7 @@ def main():
             atomic(run / "collection_receipts.json", receipts)
             print(f"Collected {len(receipts)}/{len(planned)}; receipt {req['id']}", flush=True)
     quota_guard.assert_bloomberg_calls_allowed("refdata")
-    if guard.sent != {r["id"] for r in planned}:
+    if guard.sent != {r["id"] for r in planned if r["kind"] != "t2_nonbloomberg"}:
         raise ScopeStop("Wire requests and immutable receipts differ; reconcile before any publication")
     atomic(run / "COLLECTED.json", dict(history_hits=cfg["history_hits"], setup_hits=guard.setup_hits,
                                       requests=len(planned), independent_receipts=len(receipts), caller="ASADO"))

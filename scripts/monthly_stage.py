@@ -5,6 +5,9 @@ Input: ASADO/Data/monthly/runs/<run>/{context,backup,raw}; canonical raw inputs
 are read only while the parent holds producer/loop/repair/NN locks.
 Output: that run's stage/ASADO/Data/, frozen feature snapshot, per-input/source
 and exact table-preservation receipts. No canonical writes or provider retries.
+T2 raw replies include kind "t2_nonbloomberg" receipts (2026-11-14): frozen dead series and
+BIS REER written by monthly_collect from the Global Data Mart in Bloomberg's row shape; they
+are validated and merged exactly like kind "t2" replies.
 """
 import argparse
 import ast
@@ -135,7 +138,7 @@ def replies(c):
         req = item["request"]
         if req != next(p for p in plan if p["id"] == r["id"]):
             raise RuntimeError("Raw request differs from manifest")
-        batches = item["rows"].values() if req["kind"] == "t2" else [item["rows"]]
+        batches = item["rows"].values() if req["kind"] in ("t2", "t2_nonbloomberg") else [item["rows"]]
         for rows in batches:
             for row in rows:
                 d = pd.Timestamp(row["date"])
@@ -153,7 +156,7 @@ def t2_workbook(c, stage, raw):
     series = {}
     for item in raw:
         r = item["request"]
-        if r["kind"] == "t2":
+        if r["kind"] in ("t2", "t2_nonbloomberg"):   # t2_nonbloomberg: frozen/BIS series, 2026-11-14
             for sec in r["securities"]:
                 series[(sec, r["fields"][0], r["currency"])] = ns["rows_to_monthly"](item["rows"].get(sec, []), r["fields"][0])
     path = stage / "Data/work/t2/T2 Bloomberg Master.xlsx"

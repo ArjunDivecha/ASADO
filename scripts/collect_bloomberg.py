@@ -6,14 +6,24 @@ SCRIPT NAME: collect_bloomberg.py
 
 INPUT FILES:
 - config/country_mapping.json: Maps 34 T2 countries to source-specific codes
+- /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/monthly_worker.json
+    `bloomberg_requests` = the approved monthly Bloomberg blueprint. Since
+    v1.2 this collector may only request securities listed there (plus the
+    AAPL connectivity ping); every other ticker in the dictionaries below is
+    skipped before any request is sent and logged as
+    "SKIP (not in monthly_worker.json blueprint)".
 
 OUTPUT FILES:
 - Data/processed/bloomberg_factors_panel.parquet  (primary — tidy panel)
 - Data/processed/bloomberg_factors_panel.csv      (secondary — CSV copy)
 - Data/processed/bloomberg_variable_catalog.csv   (metadata per variable)
 
-VERSION: 1.1
-LAST UPDATED: 2026-04-19
+VERSION: 1.2
+LAST UPDATED: 2026-11-14 (v1.2: blueprint guard + history-preserving merge.
+              Arjun 2026-11-14: stop spending Bloomberg names on series with
+              no live consumer. The 2026-11-01 run of this script touched 206
+              names beyond the worker blueprint — 195 with no live use, 53
+              invalid tickers.)
 AUTHOR: Arjun Divecha
 
 DESCRIPTION:
@@ -73,6 +83,23 @@ NOTES:
 - Timestamped backup before every overwrite
 - Bloomberg data is precious — always backed up before overwriting
 - Designed to run as part of monthly_update.py pipeline
+- BLUEPRINT GUARD (v1.2): BlueprintGuardedBBG wraps the BBG session and
+  drops every security not in config/monthly_worker.json bloomberg_requests
+  (single source of truth; 186 names as of 2026-11-14). Dropped: M2
+  candidates, rolling ECFC GDP + EHGD fallbacks, alternate CPI/PMI/policy
+  tickers, xxDEGDP debt tickers, OIS swaps, 30Y yields, breakevens, services
+  PMI, the GT***10Y Govt rating-anchor generics (except the 4 that are also
+  blueprint 10Y yields), Denmark 5Y. To restore a series, add it to the
+  blueprint (which the monthly worker pins and Arjun approves) — there is
+  deliberately no override flag. A missing/empty blueprint aborts the run
+  before the Bloomberg connection is opened.
+- HISTORY-PRESERVING MERGE (v1.2): merge_panels keeps every existing
+  (variable, country) series that this run did not refresh, so skipped or
+  failed series keep their stored history instead of vanishing from the
+  panel (previously a SUCCESS category replaced all of its variables, and a
+  derived category absent from this run was dropped entirely).
+- NOTE: --dry-run still SENDS Bloomberg requests (it only skips file
+  writes). It is not an offline mode.
 =============================================================================
 """
 
@@ -109,6 +136,9 @@ CATALOG_CSV = PROCESSED_DIR / "bloomberg_variable_catalog.csv"
 HISTORY_JSON = PROCESSED_DIR / "bloomberg_run_history.json"
 WORLD_BANK_API_BASE = "https://api.worldbank.org/v2"
 WORLD_BANK_MARKET_CAP_USD_INDICATOR = "CM.MKT.LCAP.CD"
+
+WORKER_BLUEPRINT_JSON = CONFIG_DIR / "monthly_worker.json"
+PING_SECURITY = "AAPL US Equity"   # OpusBloomberg connectivity ping (bbg.ping)
 
 CACHE_HOURS = 24
 HIST_START = "20000101"
@@ -538,6 +568,65 @@ COUNTRY_M2_TICKERS = {
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────
+
+# =============================================================================
+# BLUEPRINT GUARD (v1.2, 2026-11-14)
+# =============================================================================
+
+def load_blueprint_securities(path: Path = WORKER_BLUEPRINT_JSON) -> set:
+    """Securities this collector may request: config/monthly_worker.json
+    bloomberg_requests[].security plus the connectivity ping. Raises if the
+    blueprint is missing or empty — never falls back to the full ticker maps."""
+    cfg = json.loads(Path(path).read_text())
+    requests = cfg.get("bloomberg_requests") or []
+    names = {r["security"] for r in requests if r.get("security")}
+    if not names:
+        raise RuntimeError(f"{path}: no bloomberg_requests — refusing to run unrestricted")
+    return names | {PING_SECURITY}
+
+
+class BlueprintGuardedBBG:
+    """Wraps an open BBG session so only blueprint securities reach Bloomberg.
+
+    A non-blueprint security is answered locally with an empty result
+    (hist -> [], ref -> {}), exactly what the collectors already handle for a
+    ticker with no data, and is logged once. Only the methods this collector
+    uses are exposed (hist, ref, ping); any other BBG method raises so a
+    future edit cannot bypass the guard unnoticed."""
+
+    def __init__(self, bbg: BBG, allowed: set):
+        self._bbg = bbg
+        self.allowed = set(allowed)
+        self.skipped: Dict[str, int] = {}
+        self.sent: set = set()
+
+    def _permit(self, security: str) -> bool:
+        if security in self.allowed:
+            self.sent.add(security)
+            return True
+        if security not in self.skipped:
+            logger.info(f"  SKIP (not in monthly_worker.json blueprint): {security}")
+        self.skipped[security] = self.skipped.get(security, 0) + 1
+        return False
+
+    def hist(self, security: str, fields, start_date: str, end_date: str, **kwargs):
+        if not self._permit(security):
+            return []
+        return self._bbg.hist(security, fields, start_date, end_date, **kwargs)
+
+    def ref(self, security: str, fields):
+        if not self._permit(security):
+            return {}
+        return self._bbg.ref(security, fields)
+
+    def ping(self) -> bool:
+        return self._bbg.ping()
+
+    def __getattr__(self, name):
+        raise AttributeError(
+            f"BBG.{name} is not permitted through BlueprintGuardedBBG "
+            f"(collect_bloomberg.py only uses hist/ref/ping)")
+
 
 def load_country_mapping() -> Dict[str, Dict]:
     """Load country_mapping.json."""
@@ -1990,6 +2079,22 @@ def merge_panels(existing: Optional[pd.DataFrame],
 
     merged = pd.concat(parts, ignore_index=True)
 
+    # v1.2: never drop stored history. Any existing (variable, country)
+    # series this run did not refresh — skipped by the blueprint guard, a
+    # ticker that returned nothing, or a derived category that was not
+    # recomputed — is carried forward unchanged (and logged).
+    if existing is not None and not existing.empty:
+        fresh_keys = set(zip(merged["variable"], merged["country"]))
+        keys = pd.Series(list(zip(existing["variable"], existing["country"])),
+                         index=existing.index)
+        carried = existing[~keys.isin(fresh_keys)]
+        if not carried.empty:
+            n_series = carried.groupby(["variable", "country"]).ngroups
+            logger.info(f"  Preserving {len(carried):,} existing rows in {n_series} "
+                        f"(variable, country) series not refreshed this run "
+                        f"({carried['variable'].nunique()} variables)")
+            merged = pd.concat([merged, carried], ignore_index=True)
+
     # Architecture rule: the panel carries exact T2 names ONLY. The ETF
     # passive-flow collector can emit non-T2 index constituents (Austria,
     # Greece, ...) via MSCI weights — drop them loudly, never silently.
@@ -2075,6 +2180,16 @@ def main():
     logger.info(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     logger.info("=" * 60)
 
+    # ── Step 0: blueprint guard (before any Bloomberg contact) ────────
+    try:
+        allowed = load_blueprint_securities()
+    except Exception as e:
+        logger.error(f"  Blueprint unavailable ({WORKER_BLUEPRINT_JSON}): {e}")
+        logger.error("  Refusing to run without the blueprint guard.")
+        sys.exit(1)
+    logger.info(f"Blueprint guard: {len(allowed)} securities permitted "
+                f"(config/monthly_worker.json bloomberg_requests + ping)")
+
     # ── Step 1: Bloomberg connection setup ────────────────────────────
     logger.info("\nSetting up Bloomberg connection ...")
     try:
@@ -2096,7 +2211,8 @@ def main():
     fresh_frames: Dict[str, pd.DataFrame] = {}
     status: Dict[str, str] = {}
 
-    with BBG() as bbg:
+    with BBG() as raw_bbg:
+        bbg = BlueprintGuardedBBG(raw_bbg, allowed)
         # Test connection first
         if not bbg.ping():
             logger.error("Bloomberg ping failed — cannot proceed")
@@ -2132,6 +2248,13 @@ def main():
                 status[name] = f"FAILED: {e}"
                 logger.error(f"  {name}: FAILED — {e}")
             logger.info("")
+
+    logger.info(f"Blueprint guard: {len(bbg.sent)} blueprint securities requested, "
+                f"{len(bbg.skipped)} non-blueprint securities skipped (no request sent)")
+    if bbg.skipped:
+        logger.info("  Skipped: " + ", ".join(sorted(bbg.skipped)))
+    status["Blueprint guard"] = (f"{len(bbg.skipped)} non-blueprint securities skipped; "
+                                 f"{len(bbg.sent)} requested")
 
     # ── Step 4: Compute derived signals ──────────────────────────────
     bond_df = fresh_frames.get("Bond Yields", pd.DataFrame())

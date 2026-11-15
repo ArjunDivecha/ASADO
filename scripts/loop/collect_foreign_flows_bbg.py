@@ -30,8 +30,10 @@ OUTPUT FILES:
     duckdb). scripts/loop/collect_foreign_flows.py — which runs right after
     it in loop_daily_job.py — rebuilds the loop-DB table from this parquet.
 
-VERSION: 1.0
-LAST UPDATED: 2026-06-10
+VERSION: 1.1
+LAST UPDATED: 2026-11-14 (v1.1: gated by config/bloomberg_budget.yaml family
+              'foreign_flows' — OFF since 2026-11-14, brief-context only;
+              when OFF the script sends no Bloomberg request and exits 0)
 AUTHOR: Arjun Divecha (built by agent session, Alpha-Hunting Loop Phase 3)
 
 DESCRIPTION:
@@ -66,6 +68,13 @@ NOTES:
 - Bloomberg Terminal must be logged in on the Parallels VM.
 - FAIL-IS-FAIL: connection or pull errors abort with a clear message; the
   existing parquet is never touched on failure.
+- Budget gate (2026-11-14): reads
+  /Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+  via scripts/loop/bbg_budget.py. Family OFF => "skipped: disabled in
+  bloomberg_budget.yaml", exit 0, parquet untouched (history kept). The
+  NSDL India step (collect_foreign_flows.py) is unaffected and still
+  rebuilds foreign_flows_daily from the parquet. --list-tickers prints the
+  request list without touching Bloomberg.
 =============================================================================
 """
 
@@ -82,6 +91,10 @@ sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloombe
 from bbg import BBG, bloomberg_setup  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.loop.bbg_budget import family_enabled, skip_message  # noqa: E402
+
+BUDGET_FAMILY = "foreign_flows"
 PANEL_PATH = BASE_DIR / "Data" / "work" / "loop" / "foreign_flows.parquet"
 
 HISTORY_START = "20050101"
@@ -110,6 +123,18 @@ MARKETS = {
         "buy": "JASXFIBA Index", "sell": "JASXFISA Index", "fx": "USDIDR Curncy",
     },
 }
+
+
+def planned_tickers() -> list[str]:
+    """Distinct securities this collector requests, or [] when the budget
+    family is OFF. Pure: no Bloomberg."""
+    if not family_enabled(BUDGET_FAMILY):
+        return []
+    out: set[str] = set()
+    for spec in MARKETS.values():
+        out.update(spec["net"] or [])
+        out.update(t for t in (spec["buy"], spec["sell"], spec["fx"]) if t)
+    return sorted(out)
 
 
 def hist_series(bbg: BBG, ticker: str, start: str, end: str) -> pd.Series:
@@ -200,7 +225,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bloomberg foreign investor flows (KR/TW/TH/PH/ID).")
     parser.add_argument("--backfill", action="store_true", help="full history from 2005")
     parser.add_argument("--start", default=None, metavar="YYYY-MM-DD", help="custom start date")
+    parser.add_argument("--list-tickers", action="store_true",
+                        help="print the securities that would be requested (no Bloomberg) and exit")
     args = parser.parse_args()
+
+    if args.list_tickers:
+        tickers = planned_tickers()
+        print("\n".join(tickers))
+        print(f"{len(tickers)} securities planned (family {BUDGET_FAMILY} "
+              f"{'ON' if tickers else 'OFF'})")
+        return 0
+    if not family_enabled(BUDGET_FAMILY):
+        print(skip_message(BUDGET_FAMILY), flush=True)
+        return 0
 
     end = date.today().strftime("%Y%m%d")
     if args.backfill:

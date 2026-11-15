@@ -2,6 +2,13 @@
 """
 Build ASADO Price-Discovery Gap Engine price-state surfaces.
 
+Inputs: loop DB tables (returns, etf_prices_daily, etf_flow_signals,
+market_implied_signals, sovereign_signals, valuation_monthly,
+consensus_signals, eco_surprise_signals, combiner_scores_daily) and
+/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/config/bloomberg_budget.yaml
+(2026-11-14: variables whose Bloomberg family is paused there are left out of
+the state blobs/surfaces, so frozen values are never scored as current).
+
 Outputs:
 - loop DB table price_state_daily
 - loop DB table price_state_surface
@@ -32,6 +39,29 @@ from scripts.loop.gap_engine_common import (  # noqa: E402
     load_gap_config,
 )
 from scripts.loop.loopdb import T2_UNIVERSE, loop_connection, returns_panel  # noqa: E402
+from scripts.loop.bbg_budget import family_enabled  # noqa: E402
+
+# variable -> Bloomberg budget families that must ALL be ON for it to be read
+# (config/bloomberg_budget.yaml; paused families stop advancing 2026-11-14).
+BUDGET_GATED_VARS: dict[str, tuple[str, ...]] = {
+    "FX_IMPVOL_Z252": ("fx_options_1m_vol",),
+    "FX_RR25_Z252": ("fx_options_rr25",),
+    "FX_BF25_Z252": ("fx_options_bf25",),
+    "FX_VOL_TERM_Z252": ("fx_options_1w_vol", "fx_options_3m_vol"),
+    "FX_CARRY_Z252": ("fx_forward_carry_3m",),
+    "SOV_CDS_SLOPE_BP_Z252": ("sovereign_cds_1y",),
+    "SOV_CDS_SLOPE_BP": ("sovereign_cds_1y",),
+    "CONS_GDP_REV3M_12M": ("consensus_ecfc_year",),
+    "CONS_CPI_REV3M_12M": ("consensus_ecfc_year",),
+    "ECO_GROWTH_SURPRISE_Z": ("eco_surprise",),
+    "ECO_INFL_SURPRISE_Z": ("eco_surprise",),
+}
+
+
+def budget_active(variables: list[str]) -> list[str]:
+    """Drop variables whose Bloomberg family is paused in bloomberg_budget.yaml."""
+    return [v for v in variables
+            if all(family_enabled(f) for f in BUDGET_GATED_VARS.get(v, ()))]
 
 
 def log(msg: str) -> None:
@@ -125,6 +155,13 @@ def build(as_of: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
         ).fetchdf()
         etf_prices["date"] = pd.to_datetime(etf_prices["date"])
 
+        fx_vars = budget_active(["FX_IMPVOL_Z252", "FX_RR25_Z252", "FX_BF25_Z252",
+                                 "FX_VOL_TERM_Z252", "FX_CARRY_Z252"])
+        sov_vars = budget_active(["SOV_CDS_SLOPE_BP_Z252", "SOV_2S10S_Z252",
+                                  "SOV_CDS_SLOPE_BP", "SOV_2S10S_PCT"])
+        cons_vars = budget_active(["CONS_GDP_REV3M_12M", "CONS_CPI_REV3M_12M"])
+        eco_vars = budget_active(["ECO_GROWTH_SURPRISE_Z", "ECO_INFL_SURPRISE_Z"])
+
         price_rows: list[dict[str, Any]] = []
         surface_rows: list[dict[str, Any]] = []
         for country in T2_UNIVERSE:
@@ -166,19 +203,16 @@ def build(as_of: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
             liq = liquidity_tier(adv, cfg)
             flow = latest_signal(con, "etf_flow_signals", country,
                                  ["ETF_FLOW_21D_Z", "ETF_FLOW_PCT_AUM_21D", "ETF_SHORT_PCT_Z"], as_ts)
-            fx = latest_signal(con, "market_implied_signals", country,
-                               ["FX_IMPVOL_Z252", "FX_RR25_Z252", "FX_BF25_Z252",
-                                "FX_VOL_TERM_Z252", "FX_CARRY_3M_Z252"], as_ts)
-            sov = latest_signal(con, "sovereign_signals", country,
-                                ["SOV_CDS_SLOPE_BP_Z252", "SOV_2S10S_Z252",
-                                 "SOV_CDS_SLOPE_BP", "SOV_2S10S_PCT"], as_ts)
+            # FX_CARRY_Z252: was requested as "FX_CARRY_3M_Z252", a name the
+            # loader never writes, so carry never reached this blob (fixed
+            # 2026-11-14; carry is paused in the budget config anyway).
+            fx = latest_signal(con, "market_implied_signals", country, fx_vars, as_ts) if fx_vars else {}
+            sov = latest_signal(con, "sovereign_signals", country, sov_vars, as_ts) if sov_vars else {}
             val = latest_signal(con, "valuation_monthly", country,
                                 ["VAL_CAPE_PCTILE_10Y", "VAL_PB_PCTILE_10Y",
                                  "VAL_DY_PCTILE_10Y", "VAL_ERP_PCTILE_10Y"], as_ts)
-            cons = latest_signal(con, "consensus_signals", country,
-                                 ["CONS_GDP_REV3M_12M", "CONS_CPI_REV3M_12M"], as_ts)
-            eco = latest_signal(con, "eco_surprise_signals", country,
-                                ["ECO_GROWTH_SURPRISE_Z", "ECO_INFL_SURPRISE_Z"], as_ts)
+            cons = latest_signal(con, "consensus_signals", country, cons_vars, as_ts) if cons_vars else {}
+            eco = latest_signal(con, "eco_surprise_signals", country, eco_vars, as_ts) if eco_vars else {}
             # combiner_scores_daily (COMBINER_RIDGE_DAILY_V1) is a Ridge fit on FORWARD
             # returns. It is still computed here for the price_state_surface 'live_signal'
             # row (a NON-allowlisted table the outcome-blind Discovery Lab cannot read —

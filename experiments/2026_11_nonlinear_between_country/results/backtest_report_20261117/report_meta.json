@@ -1,0 +1,14 @@
+{
+ "name": "Days Won: top-7 country book",
+ "short_name": "Days won top 7",
+ "description": "Each month the book holds, in equal weights, the seven country markets with the highest 'days won' score. Over the trailing 250 business days the score counts how often a market beat that day's median country return, and keeps the part of that count which the market's cumulative margin over the median does not explain. A market that wins most days by a little scores high; one that earned the same margin from a few big days scores low.\n\nThe idea is that steady relative strength is under-noticed and under-priced, while strength that arrives in jumps is salient and fully priced. The rule was chosen on 2001-2014 and frozen in a committed pre-registration before 2015-2026 was looked at, so only the period from January 2015 is out of sample. Out of sample the ranking skill held (rank IC +0.044, t 2.6, the same as in design), but most of the spread came from the bottom seven lagging, not from this top-seven book leading.",
+ "universe": "34 T2 country buckets, MSCI-style USD total-return indices",
+ "rebalance": "monthly",
+ "benchmark_name": "Equal weight, same 34 markets",
+ "source": "ASADO t2_levels_daily; experiment 2026_11_nonlinear_between_country (M_20261117_001)",
+ "series_type": "returns",
+ "notes": [
+  "Design window: return months 2001-02 to 2014-12. Lockbox (out of sample): 2015-01 to 2026-10.",
+  "Signal ends one business day before each month-end; returns run month-end to month-end. Gross, index returns."
+ ]
+}

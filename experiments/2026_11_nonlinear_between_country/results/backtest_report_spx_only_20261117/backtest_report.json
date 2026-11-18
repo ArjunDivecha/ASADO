@@ -1,0 +1,500 @@
+{
+  "version": "2.4",
+  "generated": "2026-11-17T16:33:54",
+  "meta": {
+    "name": "Days Won: top-7 country book, one US market (S&P 500)",
+    "short_name": "Days won top 7",
+    "description": "Each month the book holds, in equal weights, the seven country markets with the highest 'days won' score, out of 32 markets. The United States appears once, as the S&P 500; the NASDAQ and US small-cap buckets are removed, so three overlapping US series no longer shape the daily median every market is scored against. Over the trailing 250 business days the score counts how often a market beat that day's median country return, and keeps the part of that count its cumulative margin over the median does not explain. Steady winners score high; markets that earned the same margin from a few big days score low.\n\nThe 250-day recipe was chosen on 2001-2014 and frozen before 2015-2026 was examined, but this one-US-market version was specified afterwards at the owner's request, so no part of this run is a clean out-of-sample test. Read it as a description of how the rule behaves with the US counted once.",
+    "universe": "32 markets: T2 country buckets with one US market (S&P 500)",
+    "rebalance": "monthly",
+    "benchmark_name": "Equal weight, same 32 markets",
+    "source": "ASADO t2_levels_daily; experiment 2026_11_nonlinear_between_country, run_spx_only.py",
+    "series_type": "returns",
+    "notes": [
+      "Signal ends one business day before each month-end; returns run month-end to month-end. Gross, index returns.",
+      "Rule chosen on 2001-2014. The one-US-market variant was specified after 2015-2026 had been seen."
+    ]
+  },
+  "detection": {
+    "data_start": "2001-01-31",
+    "data_end": "2026-10-30",
+    "series_type": "returns",
+    "data_frequency": "monthly",
+    "stats_frequency": "monthly",
+    "rows_dropped_missing": 0,
+    "dropped_partial_month": null,
+    "has_rf": false,
+    "has_turnover": true,
+    "turnover_source": "weights_drift"
+  },
+  "table": [
+    {
+      "start": "2001-01-31",
+      "end": "2026-10-30",
+      "periods": 309,
+      "years": 25.744,
+      "annualized": true,
+      "strategy_return": 0.09633015511156917,
+      "benchmark_return": 0.08000759779481936,
+      "excess_return": 0.01632255731674981,
+      "volatility": 0.1924015017491355,
+      "sharpe": 0.5781053118314384,
+      "information_ratio": 0.3372956815539869,
+      "tracking_error": 0.05355926394168389,
+      "max_drawdown": -0.6137216382773837,
+      "turnover": 7.5980083011773285,
+      "label": "Full period",
+      "available": true
+    },
+    {
+      "start": "2021-10-29",
+      "end": "2026-10-30",
+      "periods": 60,
+      "years": 5.002,
+      "annualized": true,
+      "strategy_return": 0.0781215814209073,
+      "benchmark_return": 0.0832608321232251,
+      "excess_return": -0.005139250702317799,
+      "volatility": 0.16129437408374378,
+      "sharpe": 0.5482252875638977,
+      "information_ratio": -0.06116515136911047,
+      "tracking_error": 0.04676394826323216,
+      "max_drawdown": -0.23165942040425525,
+      "turnover": 7.723637611826833,
+      "label": "Last 5 years",
+      "available": true
+    },
+    {
+      "start": "2023-09-29",
+      "end": "2026-10-30",
+      "periods": 37,
+      "years": 3.086,
+      "annualized": true,
+      "strategy_return": 0.16340488281746945,
+      "benchmark_return": 0.16253391855917854,
+      "excess_return": 0.0008709642582909183,
+      "volatility": 0.14279610795118627,
+      "sharpe": 1.1370873581695786,
+      "information_ratio": 0.07264653231654242,
+      "tracking_error": 0.04311346204998903,
+      "max_drawdown": -0.10420912870841437,
+      "turnover": 6.900677225460507,
+      "label": "Last 3 years",
+      "available": true
+    },
+    {
+      "start": "2025-09-30",
+      "end": "2026-10-30",
+      "periods": 13,
+      "years": 1.081,
+      "annualized": true,
+      "strategy_return": 0.15432954168441926,
+      "benchmark_return": 0.1059049997519248,
+      "excess_return": 0.04842454193249446,
+      "volatility": 0.16290275907892005,
+      "sharpe": 0.96123320215373,
+      "information_ratio": 0.9312035339977681,
+      "tracking_error": 0.04785452785121465,
+      "max_drawdown": -0.09909598440700151,
+      "turnover": 6.590258837141386,
+      "label": "Last 1 year",
+      "available": true
+    }
+  ],
+  "analytics": {
+    "drawdowns": [
+      {
+        "depth": -0.6137216382773837,
+        "peak": "2007-10-31",
+        "trough": "2009-02-27",
+        "recovered": "2011-04-29",
+        "days_down": 485,
+        "days_back": 791
+      },
+      {
+        "depth": -0.3361784364043825,
+        "peak": "2001-01-31",
+        "trough": "2001-09-28",
+        "recovered": "2003-06-30",
+        "days_down": 240,
+        "days_back": 640
+      },
+      {
+        "depth": -0.28685288976919654,
+        "peak": "2018-01-31",
+        "trough": "2020-03-31",
+        "recovered": "2020-12-31",
+        "days_down": 790,
+        "days_back": 275
+      },
+      {
+        "depth": -0.2612588456600593,
+        "peak": "2021-08-31",
+        "trough": "2022-09-30",
+        "recovered": "2024-09-30",
+        "days_down": 395,
+        "days_back": 731
+      },
+      {
+        "depth": -0.25967723717182845,
+        "peak": "2014-08-29",
+        "trough": "2016-02-29",
+        "recovered": "2017-10-31",
+        "days_down": 549,
+        "days_back": 610
+      }
+    ],
+    "calendar_years": [
+      {
+        "year": 2001,
+        "strategy": -0.2244291704946041,
+        "benchmark": -0.18935186208672372,
+        "partial": true
+      },
+      {
+        "year": 2002,
+        "strategy": 0.02297184645395811,
+        "benchmark": -0.09815021365298493,
+        "partial": false
+      },
+      {
+        "year": 2003,
+        "strategy": 0.9035445071977983,
+        "benchmark": 0.5626787500638661,
+        "partial": false
+      },
+      {
+        "year": 2004,
+        "strategy": 0.2959673583587825,
+        "benchmark": 0.24535437317328812,
+        "partial": false
+      },
+      {
+        "year": 2005,
+        "strategy": 0.18899394401015068,
+        "benchmark": 0.20645500090665858,
+        "partial": false
+      },
+      {
+        "year": 2006,
+        "strategy": 0.3388881805706312,
+        "benchmark": 0.3501021050771076,
+        "partial": false
+      },
+      {
+        "year": 2007,
+        "strategy": 0.4278606452886562,
+        "benchmark": 0.2983123810442938,
+        "partial": false
+      },
+      {
+        "year": 2008,
+        "strategy": -0.5280021609530496,
+        "benchmark": -0.4732347129153889,
+        "partial": false
+      },
+      {
+        "year": 2009,
+        "strategy": 0.6594525408300798,
+        "benchmark": 0.5913802726091437,
+        "partial": false
+      },
+      {
+        "year": 2010,
+        "strategy": 0.3181324636693439,
+        "benchmark": 0.17937013543971858,
+        "partial": false
+      },
+      {
+        "year": 2011,
+        "strategy": -0.1547371870676022,
+        "benchmark": -0.1517739483705669,
+        "partial": false
+      },
+      {
+        "year": 2012,
+        "strategy": 0.2345411317186401,
+        "benchmark": 0.2145994010661474,
+        "partial": false
+      },
+      {
+        "year": 2013,
+        "strategy": 0.07934620014137406,
+        "benchmark": 0.06901647256875032,
+        "partial": false
+      },
+      {
+        "year": 2014,
+        "strategy": 0.05510252844334529,
+        "benchmark": 0.013223842016778065,
+        "partial": false
+      },
+      {
+        "year": 2015,
+        "strategy": -0.1485784035898845,
+        "benchmark": -0.10627408825906859,
+        "partial": false
+      },
+      {
+        "year": 2016,
+        "strategy": -0.05173010225914254,
+        "benchmark": 0.054083813904749256,
+        "partial": false
+      },
+      {
+        "year": 2017,
+        "strategy": 0.4088277589545559,
+        "benchmark": 0.3101507870385529,
+        "partial": false
+      },
+      {
+        "year": 2018,
+        "strategy": -0.08296091844000819,
+        "benchmark": -0.12688627432109678,
+        "partial": false
+      },
+      {
+        "year": 2019,
+        "strategy": 0.16290677033567458,
+        "benchmark": 0.16192715013999992,
+        "partial": false
+      },
+      {
+        "year": 2020,
+        "strategy": 0.03239822696018879,
+        "benchmark": 0.08290022348903703,
+        "partial": false
+      },
+      {
+        "year": 2021,
+        "strategy": 0.047353172577831115,
+        "benchmark": 0.06974460677807093,
+        "partial": false
+      },
+      {
+        "year": 2022,
+        "strategy": -0.0968246860553652,
+        "benchmark": -0.09394448302286518,
+        "partial": false
+      },
+      {
+        "year": 2023,
+        "strategy": 0.1350011655978003,
+        "benchmark": 0.14765102360718507,
+        "partial": false
+      },
+      {
+        "year": 2024,
+        "strategy": -0.05047572511768894,
+        "benchmark": 0.032557431697796124,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "strategy": 0.409162808933474,
+        "benchmark": 0.3317645698447129,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "strategy": 0.08677299658853421,
+        "benchmark": 0.0535445495011464,
+        "partial": true
+      }
+    ],
+    "subperiods": [
+      {
+        "label": "2001\u201304",
+        "start": "2001-01-31",
+        "end": "2004-12-31",
+        "years": 3.92,
+        "annualized": true,
+        "partial": true,
+        "strategy": 0.18711048321318535,
+        "benchmark": 0.09423905040997638,
+        "excess": 0.09287143280320898
+      },
+      {
+        "label": "2005\u201309",
+        "start": "2004-12-31",
+        "end": "2009-12-31",
+        "years": 5.0,
+        "annualized": true,
+        "partial": false,
+        "strategy": 0.12230212133660534,
+        "benchmark": 0.1213376915901434,
+        "excess": 0.0009644297464619367
+      },
+      {
+        "label": "2010\u201314",
+        "start": "2009-12-31",
+        "end": "2014-12-31",
+        "years": 5.0,
+        "annualized": true,
+        "partial": false,
+        "strategy": 0.09392538357522029,
+        "benchmark": 0.05647733641968955,
+        "excess": 0.03744804715553074
+      },
+      {
+        "label": "2015\u201319",
+        "start": "2014-12-31",
+        "end": "2019-12-31",
+        "years": 5.0,
+        "annualized": true,
+        "partial": false,
+        "strategy": 0.039383337837455956,
+        "benchmark": 0.04600261963432328,
+        "excess": -0.006619281796867327
+      },
+      {
+        "label": "2020\u201324",
+        "start": "2019-12-31",
+        "end": "2024-12-31",
+        "years": 5.0,
+        "annualized": true,
+        "partial": false,
+        "strategy": 0.010278578058042331,
+        "benchmark": 0.04457999841499305,
+        "excess": -0.03430142035695072
+      },
+      {
+        "label": "2025\u201326",
+        "start": "2024-12-31",
+        "end": "2026-10-30",
+        "years": 1.83,
+        "annualized": true,
+        "partial": true,
+        "strategy": 0.2624356504700769,
+        "benchmark": 0.20342993813330512,
+        "excess": 0.059005712336771765
+      }
+    ],
+    "episodes": [
+      {
+        "label": "GFC",
+        "start": "2007-09-28",
+        "end": "2009-03-31",
+        "partial": false,
+        "strategy": -0.5352021876129283,
+        "benchmark": -0.5024005937981033,
+        "excess": -0.03280159381482495
+      },
+      {
+        "label": "Euro debt crisis",
+        "start": "2011-04-29",
+        "end": "2011-10-31",
+        "partial": false,
+        "strategy": -0.17476053970308691,
+        "benchmark": -0.1589000549849835,
+        "excess": -0.015860484718103418
+      },
+      {
+        "label": "Taper tantrum",
+        "start": "2013-04-30",
+        "end": "2013-06-28",
+        "partial": false,
+        "strategy": -0.0714230032065385,
+        "benchmark": -0.07743533931971458,
+        "excess": 0.006012336113176087
+      },
+      {
+        "label": "China / oil selloff",
+        "start": "2015-06-30",
+        "end": "2016-02-29",
+        "partial": false,
+        "strategy": -0.17525451989519347,
+        "benchmark": -0.17200691848260885,
+        "excess": -0.003247601412584622
+      },
+      {
+        "label": "Q4 2018 selloff",
+        "start": "2018-08-31",
+        "end": "2018-12-31",
+        "partial": false,
+        "strategy": -0.024549124810064216,
+        "benchmark": -0.07181648959753617,
+        "excess": 0.047267364787471955
+      },
+      {
+        "label": "COVID crash",
+        "start": "2020-01-31",
+        "end": "2020-03-31",
+        "partial": false,
+        "strategy": -0.24869776226519802,
+        "benchmark": -0.20735693030690372,
+        "excess": -0.0413408319582943
+      },
+      {
+        "label": "2022 bear market",
+        "start": "2021-12-31",
+        "end": "2022-10-31",
+        "partial": false,
+        "strategy": -0.182536147043996,
+        "benchmark": -0.18524389021042775,
+        "excess": 0.002707743166431742
+      },
+      {
+        "label": "2025 tariff shock",
+        "start": "2025-01-31",
+        "end": "2025-04-30",
+        "partial": false,
+        "strategy": 0.06340809321801699,
+        "benchmark": 0.04642163601178617,
+        "excess": 0.01698645720623082
+      }
+    ],
+    "consistency": {
+      "months": 309,
+      "months_up": 0.5954692556634305,
+      "months_ahead": 0.5372168284789643,
+      "best_month": 0.16955495718523017,
+      "best_month_date": "2009-04-30",
+      "worst_month": -0.2726979710096835,
+      "worst_month_date": "2008-10-31",
+      "years": 24,
+      "years_up": 17,
+      "years_ahead": 13
+    },
+    "book": {
+      "as_of": "2026-09-30",
+      "count": 7,
+      "positions": [
+        {
+          "asset": "Canada",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "Italy",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "Philippines",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "Singapore",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "South Africa",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "Sweden",
+          "weight": 0.1428571428571428
+        },
+        {
+          "asset": "Vietnam",
+          "weight": 0.1428571428571428
+        }
+      ]
+    },
+    "current_drawdown": -0.05840933368253598,
+    "growth": {
+      "strategy": 10.672122535422737,
+      "benchmark": 7.253375844350593
+    }
+  },
+  "html": "/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/experiments/2026_11_nonlinear_between_country/results/backtest_report_spx_only_20261117/backtest_report.html"
+}

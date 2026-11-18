@@ -1,0 +1,148 @@
+{
+ "universe": 32,
+ "dropped": [
+  "NASDAQ",
+  "US SmallCap"
+ ],
+ "full_2001_2026": {
+  "ic": {
+   "periods": 309,
+   "mean_ic": 0.0352,
+   "nw_t": 3.35,
+   "pct_pos": 0.579,
+   "first_half_ic": 0.0456,
+   "second_half_ic": 0.0248,
+   "first_date": "2001-01-31",
+   "last_date": "2026-09-30"
+  },
+  "ic_em_dm_neutral": {
+   "periods": 309,
+   "mean_ic": 0.0268,
+   "nw_t": 2.76,
+   "pct_pos": 0.563,
+   "first_half_ic": 0.0257,
+   "second_half_ic": 0.0279,
+   "first_date": "2001-01-31",
+   "last_date": "2026-09-30"
+  },
+  "book_index": {
+   "months": 309,
+   "top_cagr": 0.0963,
+   "ew_cagr": 0.08,
+   "bottom_cagr": 0.0562,
+   "top_minus_ew_ann": 0.0181,
+   "top_minus_ew_nw_t": 1.63,
+   "top_minus_bottom_ann": 0.0398,
+   "top_minus_bottom_nw_t": 2.27,
+   "pct_months_top_beats_ew": 0.537
+  },
+  "book_etf": {
+   "months": 273,
+   "top_cagr": 0.0757,
+   "ew_cagr": 0.0763,
+   "bottom_cagr": 0.0644,
+   "top_minus_ew_ann": 0.0012,
+   "top_minus_ew_nw_t": 0.12,
+   "top_minus_bottom_ann": 0.0115,
+   "top_minus_bottom_nw_t": 0.72,
+   "pct_months_top_beats_ew": 0.52
+  },
+  "bottom_minus_ew_ann": -0.0217,
+  "bottom_minus_ew_nw_t": -2.04,
+  "ew_ex_bottom7_cagr": 0.0866
+ },
+ "design_2001_2014": {
+  "ic": {
+   "periods": 167,
+   "mean_ic": 0.0445,
+   "nw_t": 3.43,
+   "pct_pos": 0.557,
+   "first_half_ic": 0.0598,
+   "second_half_ic": 0.0293,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "ic_em_dm_neutral": {
+   "periods": 167,
+   "mean_ic": 0.0261,
+   "nw_t": 2.15,
+   "pct_pos": 0.497,
+   "first_half_ic": 0.0239,
+   "second_half_ic": 0.0282,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "book_index": {
+   "months": 167,
+   "top_cagr": 0.1297,
+   "ew_cagr": 0.09,
+   "bottom_cagr": 0.0639,
+   "top_minus_ew_ann": 0.0399,
+   "top_minus_ew_nw_t": 2.6,
+   "top_minus_bottom_ann": 0.0644,
+   "top_minus_bottom_nw_t": 2.65,
+   "pct_months_top_beats_ew": 0.575
+  },
+  "book_etf": {
+   "months": 131,
+   "top_cagr": 0.1002,
+   "ew_cagr": 0.0895,
+   "bottom_cagr": 0.0854,
+   "top_minus_ew_ann": 0.0119,
+   "top_minus_ew_nw_t": 0.91,
+   "top_minus_bottom_ann": 0.0151,
+   "top_minus_bottom_nw_t": 0.68,
+   "pct_months_top_beats_ew": 0.534
+  },
+  "bottom_minus_ew_ann": -0.0245,
+  "bottom_minus_ew_nw_t": -1.72,
+  "ew_ex_bottom7_cagr": 0.0978
+ },
+ "after_2015": {
+  "ic": {
+   "periods": 142,
+   "mean_ic": 0.0243,
+   "nw_t": 1.45,
+   "pct_pos": 0.606,
+   "first_half_ic": 0.024,
+   "second_half_ic": 0.0246,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "ic_em_dm_neutral": {
+   "periods": 142,
+   "mean_ic": 0.0277,
+   "nw_t": 1.79,
+   "pct_pos": 0.641,
+   "first_half_ic": 0.0211,
+   "second_half_ic": 0.0342,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "book_index": {
+   "months": 142,
+   "top_cagr": 0.0583,
+   "ew_cagr": 0.0683,
+   "bottom_cagr": 0.0472,
+   "top_minus_ew_ann": -0.0076,
+   "top_minus_ew_nw_t": -0.51,
+   "top_minus_bottom_ann": 0.0109,
+   "top_minus_bottom_nw_t": 0.44,
+   "pct_months_top_beats_ew": 0.493
+  },
+  "book_etf": {
+   "months": 142,
+   "top_cagr": 0.0536,
+   "ew_cagr": 0.0644,
+   "bottom_cagr": 0.0454,
+   "top_minus_ew_ann": -0.0087,
+   "top_minus_ew_nw_t": -0.6,
+   "top_minus_bottom_ann": 0.0081,
+   "top_minus_bottom_nw_t": 0.36,
+   "pct_months_top_beats_ew": 0.507
+  },
+  "bottom_minus_ew_ann": -0.0185,
+  "bottom_minus_ew_nw_t": -1.16,
+  "ew_ex_bottom7_cagr": 0.0737
+ }
+}

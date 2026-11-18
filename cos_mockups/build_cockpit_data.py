@@ -119,6 +119,7 @@ from scripts.discovery_triage.paths import (  # noqa: E402
     PROSPECTIVE_QUEUE_PATH,
 )
 from scripts.discovery_triage.surface_loader import sanitize_json_blob  # noqa: E402
+from scripts.triptych_tool_link import normalize_triptych_url  # noqa: E402
 
 # The 34 T2 universe, grouped by region (must match DESIGN_BRIEF / cockpit.html)
 REGIONS = [
@@ -1156,6 +1157,7 @@ def _triptych_row(rec: dict) -> dict:
             else:
                 v = round(v, 4)
         out[k] = v
+    out["triptych_url"] = normalize_triptych_url(out.get("triptych_url"))
     out["epistemic_tag"] = "PRIOR"   # PIT conditional history: a prior, not evidence
     return out
 

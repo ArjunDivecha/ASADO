@@ -355,3 +355,22 @@ def test_chat_validates_edge_layer_action():
     ])
     assert [(a.type, a.layer or a.view) for a in acts] == [
         ("set_layer", "edge"), ("focus_view", "fable")]
+
+
+def test_triptych_mount_and_cockpit_urls():
+    """The mounted /triptych workbench and /api/status respond, and live payload has no retired Vercel links."""
+    from fastapi.testclient import TestClient
+
+    mod = _chat()
+    client = TestClient(mod.app)
+    r_html = client.get("/triptych/triptych.html")
+    assert r_html.status_code == 200
+    assert "<title>Triptych</title>" in r_html.text
+
+    r_status = client.get("/api/status")
+    assert r_status.status_code == 200
+    assert "stale" in r_status.json()
+
+    payload_path = BASE / "cos_mockups" / "cockpit_data.json"
+    if payload_path.exists():
+        assert "triptych-one.vercel.app" not in payload_path.read_text()

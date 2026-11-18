@@ -166,7 +166,10 @@ const _consFresh=()=>CONS.status==="fresh"||CONS.status==="stale";
 const EDGEB=D.edge_board||{as_of:null,slots:[]};
 const FABLE=D.fable||{status:"missing",as_of:null,model:null,connections:[]};
 // Triptych Prediction Prior Layer (2026-07-02): PIT conditional-history priors
-const TRIP=D.triptych||{status:"missing",as_of:null,queue:[],by_country:{}};
+function tripUrl(u){if(!u)return u;const s=String(u).replace(/^https?:\/\/(?:triptych-one\.vercel\.app|127\.0\.0\.1:\d+|localhost:\d+)\/(?:triptych\/)?triptych\.html/,"/triptych/triptych.html");return (location.protocol==="file:"&&s.startsWith("/"))?"http://127.0.0.1:8800"+s:s}
+const _tripRaw=D.triptych||{status:"missing",as_of:null,queue:[],by_country:{}};
+const _tripFix=r=>r&&r.triptych_url?{...r,triptych_url:tripUrl(r.triptych_url)}:r;
+const TRIP={..._tripRaw,queue:(_tripRaw.queue||[]).map(_tripFix),by_country:Object.fromEntries(Object.entries(_tripRaw.by_country||{}).map(([k,v])=>[k,(v||[]).map(_tripFix)]))};
 '''
 html = html[:start] + adapter + html[end:]
 
@@ -499,7 +502,7 @@ function tripRow(r,showC){const label=`${r.factor} · ${r.country} · ${r.horizo
 /* Triptych popup (2026-07-11): in-page modal hosting the actual Triptych visual
    tool in an iframe (triptych-one.vercel.app now sends frame-ancestors *).
    Falls back to the anchor's target=_blank navigation if JS is disabled. */
-function tripOpen(ev,url,label){ev.preventDefault();ev.stopPropagation();
+function tripOpen(ev,url,label){ev.preventDefault();ev.stopPropagation();url=tripUrl(url);
   let m=document.getElementById("tripmodal");
   if(!m){m=document.createElement("div");m.id="tripmodal";document.body.appendChild(m)}
   m.innerHTML=`<div onclick="tripClose()" style="position:fixed;inset:0;background:rgba(24,22,18,.55);z-index:200"></div>
@@ -660,6 +663,7 @@ REQUIRED = [
     "FVIEWS.fable=",               # Fable's Desk view
     "FVIEWS.triptych=",            # Triptych PIT priors view (2026-07-02)
     "function tripRow(",           # Triptych row renderer (queue + country letter)
+    "function tripUrl(",           # Triptych URL normalizer (local /triptych mount)
     "function tripOpen(",          # Triptych popup modal opener (2026-07-11)
     "function tripClose(",         # Triptych popup modal closer
     "function edgeColor(",         # Edge map layer coloring

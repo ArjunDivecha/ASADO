@@ -1775,6 +1775,7 @@ def triptych_prior_snapshot(
     import duckdb as _duckdb
 
     from scripts.loop.loopdb import LOOP_DB
+    from scripts.triptych_tool_link import normalize_triptych_url
 
     con = _duckdb.connect(str(LOOP_DB), read_only=True)
     try:
@@ -1798,6 +1799,8 @@ def triptych_prior_snapshot(
         df = con.execute(sql, params).fetchdf()
     finally:
         con.close()
+    if not df.empty and "triptych_url" in df.columns:
+        df["triptych_url"] = df["triptych_url"].map(normalize_triptych_url)
     return {
         "country": country,
         "epistemic_tag": "PRIOR",
@@ -1819,6 +1822,7 @@ def triptych_queue(max_rows: int = 25) -> dict[str, Any]:
     import duckdb as _duckdb
 
     from scripts.loop.loopdb import LOOP_DB
+    from scripts.triptych_tool_link import normalize_triptych_url
 
     con = _duckdb.connect(str(LOOP_DB), read_only=True)
     try:
@@ -1836,6 +1840,8 @@ def triptych_queue(max_rows: int = 25) -> dict[str, Any]:
         """).fetchdf()
     finally:
         con.close()
+    if not df.empty and "triptych_url" in df.columns:
+        df["triptych_url"] = df["triptych_url"].map(normalize_triptych_url)
     return {
         "epistemic_tag": "PRIOR",
         "note": "PIT conditional-history priors, queue-gated (records >= 60, "

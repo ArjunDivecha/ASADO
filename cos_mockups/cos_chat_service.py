@@ -13,6 +13,7 @@ with only bounded, read-only evidence passed into the prompt.
 from __future__ import annotations
 
 import html
+import importlib.util
 import json
 import os
 import re
@@ -25,6 +26,7 @@ from typing import Any, Literal
 
 import requests
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -36,6 +38,9 @@ from orkit import ANTHROPIC_BASE_URL, OrkitError, api_key as _or_api_key, model 
 BASE_DIR = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
 DATA_PATH = HERE / "cockpit_data.json"
+TRIPTYCH_APP_DIR = Path(
+    os.environ.get("ASADO_TRIPTYCH_APP_DIR", str(BASE_DIR.parent / "Triptych" / "app"))
+).expanduser().resolve()
 
 
 class ChatContext(BaseModel):
@@ -655,4 +660,57 @@ def chat(request: ChatRequest) -> ChatResponse:
         )
 
 
+@lru_cache(maxsize=1)
+def _load_serve_triptych():
+    script = TRIPTYCH_APP_DIR / "scripts" / "serve_triptych.py"
+    if not script.is_file():
+        return None
+    scripts_dir = str(script.parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    mod_name = "triptych_serve_triptych"
+    spec = importlib.util.spec_from_file_location(mod_name, script)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        sys.modules[mod_name] = mod
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:
+        sys.modules.pop(mod_name, None)
+        return None
+
+
+@app.get("/api/status")
+def triptych_status() -> JSONResponse:
+    mod = _load_serve_triptych()
+    if mod is not None:
+        return JSONResponse(mod.get_status(), headers={"Cache-Control": "no-store"})
+    status_file = TRIPTYCH_APP_DIR / "api" / "status.json"
+    if status_file.is_file():
+        return JSONResponse(json.loads(status_file.read_text()), headers={"Cache-Control": "no-store"})
+    return JSONResponse({"refresh_running": False, "stale": False}, headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/refresh")
+def triptych_refresh() -> JSONResponse:
+    mod = _load_serve_triptych()
+    if mod is None:
+        return JSONResponse(
+            {"started": False, "reason": "Triptych refresh unavailable"},
+            status_code=503,
+            headers={"Cache-Control": "no-store"},
+        )
+    if mod.start_refresh_async():
+        return JSONResponse({"started": True}, status_code=202, headers={"Cache-Control": "no-store"})
+    return JSONResponse(
+        {"started": False, "reason": "refresh already running"},
+        status_code=409,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+if TRIPTYCH_APP_DIR.is_dir():
+    app.mount("/triptych", StaticFiles(directory=TRIPTYCH_APP_DIR, html=True), name="triptych")
 app.mount("/", StaticFiles(directory=HERE, html=True), name="static")

@@ -2924,3 +2924,46 @@ Logs read in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`
 ---
 SESSION END: 2026-11-12 11:13 PST | Agent: Claude Code (auto, sessionend, session 8cecc6dc)
 ---
+
+---
+SESSION START: 2026-11-13 11:11 PST | Agent: Claude Code (auto, sessionend, session 90fb3f3d)
+---
+
+### Session Summary
+Overseer's repair agent investigated the missed `asado-daily` run (critical, weekdays 07:30) on 2026-11-13. The pipeline never started. No repo files were edited and only the report was written. The runner retried every 20 minutes from 00:09 and gave up at 11:08:16. Every attempt passed the VM, Terminal process, `bbcomm.exe`, port-forward, firewall and TCP checks. Each then failed at the API handshake: `Session negotiation failed ... result = 1`. No `daily_update_2026_11_13_*` log exists. This is the third consecutive failed day (Nov 11, 12, 13), with the same signature as Nov 3–4 and Nov 6.
+
+New detail: at 00:07 the runner found the `Windows 11` VM stopped and started it. The logs don't say why it stopped. The Terminal processes came back on their own, so it most likely booted to its login screen and has been waiting for a login since.
+
+### Decisions Made
+No repo edits. The report records "PROPOSED (not applied)", because the cause is outside the repo: a Bloomberg Terminal login inside the Parallels VM. No Bloomberg call was made.
+
+### Constraints & Gotchas
+- **Blocked check:** the sandbox blocks reading `/Users/arjundivecha/Dropbox/AAA Backup/A Working/OpusBloomberg/outputs/BLOOMBERG_HARD_STOP.json`, so a hard stop is neither confirmed nor ruled out. The error is a session-negotiation failure, not a hard-stop refusal, so the login is the likelier cause.
+- **Late-login recovery:** after the 11:00 deadline the runner makes one attempt only. A late login does not trigger a re-run, so it must be kicked manually.
+- A `bloomberg-keepalive_2026-11-13.md` report exists alongside (keepalive job stopped since 2026-09-14).
+
+### What To Build Next
+- Restore `bloomberg-keepalive` or add an automated Terminal-login check. This is now the fourth consecutive proposal and nothing has been applied.
+- Consider letting the runner keep retrying past 11:00.
+- Investigate why the VM was stopped at 00:07 on Nov 13 (host sleep, Parallels restart or crash).
+- Let the repair-agent sandbox read `BLOOMBERG_HARD_STOP.json`.
+
+### Open Questions
+- Does the dead keepalive job cause the repeated Terminal logouts? Failures so far: Nov 3–4, Nov 6, Nov 11–13.
+- What stopped the VM overnight, and is that why the Terminal is logged out?
+- Is a Bloomberg hard stop involved?
+
+### Context for Next Session
+Arjun must log in to the Bloomberg Terminal inside the Windows 11 VM in Parallels. Then he can re-run with `launchctl kickstart gui/$(id -u)/com.arjundivecha.asado-daily`.
+
+Report: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/NightWatch/overseer/state/fixer_reports/asado-daily_2026-11-13.md`
+
+Related report in the same directory: `bloomberg-keepalive_2026-11-13.md`
+
+Logs read in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`:
+- `asado_daily_runner.log`
+- `asado_daily_launchd.log`
+
+---
+SESSION END: 2026-11-13 11:11 PST | Agent: Claude Code (auto, sessionend, session 90fb3f3d)
+---

@@ -35,9 +35,17 @@ USAGE:
 from __future__ import annotations
 
 import argparse
+import os
 from urllib.parse import urlencode
 
-DEFAULT_BASE_URL = "https://triptych-one.vercel.app/triptych.html"
+LEGACY_BASE_URLS = (
+    "https://triptych-one.vercel.app/triptych.html",
+    "http://triptych-one.vercel.app/triptych.html",
+)
+DEFAULT_BASE_URL = os.environ.get(
+    "ASADO_TRIPTYCH_BASE_URL",
+    "http://127.0.0.1:8800/triptych/triptych.html",
+)
 
 NORMALIZATIONS = {
     "raw",
@@ -100,6 +108,19 @@ def build_triptych_url(
         "tb": str(buckets),
     }
     return f"{base_url}?{urlencode(params)}"
+
+
+def normalize_triptych_url(
+    url: str | None,
+    base_url: str = DEFAULT_BASE_URL,
+) -> str | None:
+    """Rewrite retired Vercel Triptych URLs to the current local Triptych base URL."""
+    if not url or not isinstance(url, str):
+        return url
+    for legacy in LEGACY_BASE_URLS:
+        if url.startswith(legacy):
+            return base_url + url[len(legacy):]
+    return url
 
 
 def parse_args() -> argparse.Namespace:

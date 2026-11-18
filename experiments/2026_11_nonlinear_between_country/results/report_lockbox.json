@@ -1,0 +1,169 @@
+{
+ "window": "lockbox",
+ "start": "2014-12-01",
+ "end": "2026-09-30",
+ "primary_WR_RES_N250_monthly": {
+  "ic": {
+   "periods": 142,
+   "mean_ic": 0.0436,
+   "nw_t": 2.63,
+   "pct_pos": 0.613,
+   "first_half_ic": 0.0455,
+   "second_half_ic": 0.0417,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "ic_em_dm_neutral": {
+   "periods": 142,
+   "mean_ic": 0.0455,
+   "nw_t": 2.98,
+   "pct_pos": 0.613,
+   "first_half_ic": 0.0413,
+   "second_half_ic": 0.0498,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "book_index": {
+   "months": 142,
+   "top_cagr": 0.0763,
+   "ew_cagr": 0.0721,
+   "bottom_cagr": 0.0358,
+   "top_minus_ew_ann": 0.0053,
+   "top_minus_ew_nw_t": 0.4,
+   "top_minus_bottom_ann": 0.0386,
+   "top_minus_bottom_nw_t": 1.76,
+   "pct_months_top_beats_ew": 0.521
+  },
+  "ic_etf_marked": {
+   "periods": 142,
+   "mean_ic": 0.0398,
+   "nw_t": 2.59,
+   "pct_pos": 0.627,
+   "first_half_ic": 0.0375,
+   "second_half_ic": 0.0422,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "book_etf": {
+   "months": 142,
+   "top_cagr": 0.0743,
+   "ew_cagr": 0.069,
+   "bottom_cagr": 0.0353,
+   "top_minus_ew_ann": 0.006,
+   "top_minus_ew_nw_t": 0.48,
+   "top_minus_bottom_ann": 0.0362,
+   "top_minus_bottom_nw_t": 1.78,
+   "pct_months_top_beats_ew": 0.514
+  }
+ },
+ "gates": {
+  "G1_ic_positive_t_ge_2": true,
+  "G2_top7_beats_ew_index": true,
+  "G3_both_halves_positive": true,
+  "G4_em_dm_neutral_positive": true,
+  "G5_top7_beats_ew_on_etfs": true
+ },
+ "verdict": "WATCH",
+ "secondary": {
+  "NEG_SKEW_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0278,
+   "nw_t": 1.62,
+   "pct_pos": 0.535,
+   "first_half_ic": 0.036,
+   "second_half_ic": 0.0196,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "WR_RES_exSKEW_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.037,
+   "nw_t": 2.34,
+   "pct_pos": 0.613,
+   "first_half_ic": 0.0378,
+   "second_half_ic": 0.0362,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "CONSIST_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0311,
+   "nw_t": 1.87,
+   "pct_pos": 0.528,
+   "first_half_ic": 0.0121,
+   "second_half_ic": 0.0501,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "JUMP_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0128,
+   "nw_t": 0.76,
+   "pct_pos": 0.486,
+   "first_half_ic": 0.0291,
+   "second_half_ic": -0.0036,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "R_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0166,
+   "nw_t": 0.78,
+   "pct_pos": 0.556,
+   "first_half_ic": -0.0261,
+   "second_half_ic": 0.0593,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "WR_N250_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0415,
+   "nw_t": 2.2,
+   "pct_pos": 0.606,
+   "first_half_ic": 0.0182,
+   "second_half_ic": 0.0649,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "WR_RES_N120_monthly": {
+   "periods": 142,
+   "mean_ic": 0.0313,
+   "nw_t": 2.46,
+   "pct_pos": 0.627,
+   "first_half_ic": 0.0333,
+   "second_half_ic": 0.0293,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "WR_RES_N250_weekly_5d": {
+   "periods": 618,
+   "mean_ic": 0.0218,
+   "nw_t": 3.18,
+   "pct_pos": 0.537,
+   "first_half_ic": 0.0192,
+   "second_half_ic": 0.0244,
+   "first_date": "2014-12-03",
+   "last_date": "2026-09-30"
+  },
+  "AGREE_FX_K52_monthly": {
+   "periods": 142,
+   "mean_ic": -0.0254,
+   "nw_t": -1.16,
+   "pct_pos": 0.451,
+   "first_half_ic": -0.018,
+   "second_half_ic": -0.0328,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  },
+  "AGREE_FX_K52_monthly_em_dm_neutral": {
+   "periods": 142,
+   "mean_ic": -0.0021,
+   "nw_t": -0.11,
+   "pct_pos": 0.472,
+   "first_half_ic": 0.0137,
+   "second_half_ic": -0.018,
+   "first_date": "2014-12-31",
+   "last_date": "2026-09-30"
+  }
+ }
+}

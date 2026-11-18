@@ -1,0 +1,14 @@
+{
+ "name": "Days Won: top-7 country book, one US market (S&P 500)",
+ "short_name": "Days won top 7",
+ "description": "Each month the book holds, in equal weights, the seven country markets with the highest 'days won' score, out of 32 markets. The United States appears once, as the S&P 500; the NASDAQ and US small-cap buckets are removed, so three overlapping US series no longer shape the daily median every market is scored against. Over the trailing 250 business days the score counts how often a market beat that day's median country return, and keeps the part of that count its cumulative margin over the median does not explain. Steady winners score high; markets that earned the same margin from a few big days score low.\n\nThe 250-day recipe was chosen on 2001-2014 and frozen before 2015-2026 was examined, but this one-US-market version was specified afterwards at the owner's request, so no part of this run is a clean out-of-sample test. Read it as a description of how the rule behaves with the US counted once.",
+ "universe": "32 markets: T2 country buckets with one US market (S&P 500)",
+ "rebalance": "monthly",
+ "benchmark_name": "Equal weight, same 32 markets",
+ "source": "ASADO t2_levels_daily; experiment 2026_11_nonlinear_between_country, run_spx_only.py",
+ "series_type": "returns",
+ "notes": [
+  "Signal ends one business day before each month-end; returns run month-end to month-end. Gross, index returns.",
+  "Rule chosen on 2001-2014. The one-US-market variant was specified after 2015-2026 had been seen."
+ ]
+}

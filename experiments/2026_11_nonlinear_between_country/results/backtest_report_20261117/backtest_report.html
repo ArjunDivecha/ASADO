@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Days Won: top-7 country book backtest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F5F7;--panel:#FFFFFF;--line:#E3E6EB;--rule:#ECEEF1;--grid:#EEF0F3;
+--zero:#A3ABB5;--ink:#14181F;--ink2:#3A424D;--muted:#566170;--label:#6A7380;--bench:#8A93A0;
+--pos:#0A7D68;--neg:#B4500A;--hl:#EFF6F4;--chip:#F6F7F9;--chipline:#DCE0E6;
+--sans:"Inter Tight","Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+--mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1440px;margin:0 auto;padding:24px 32px 20px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+.hgroup{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.kicker{display:flex;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.kicker i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--pos)}
+.kicker .sep{color:var(--zero)}
+h1{margin:0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.desc{max-width:780px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.desc p{margin:2px 0 0}
+.facts{flex:0 1 560px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;font-size:12px}
+.facts div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.facts dt,.k-label{font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpi{padding:12px 16px 13px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.kpi:last-child{border-right:0}
+.k-value{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.unit{font-size:15px;color:var(--muted);font-weight:500}
+.k-sub{font-size:11.5px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.colmain{flex:1.9 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.colside{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;margin-bottom:6px}
+h2{margin:0;font-size:14px;font-weight:600}
+.ph .note{font-size:11.5px;color:var(--label)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:16px;height:2px;border-radius:1px}
+.legend b.sw{width:12px;height:10px;border-radius:2px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+svg{display:block;width:100%;height:auto;font-family:var(--mono)}
+svg .grid line{stroke:var(--grid);stroke-width:1}
+svg .zero{stroke:var(--axis,#DCE0E5);stroke-width:1}
+svg.cal .zero{stroke:var(--zero)}
+svg .parity{stroke:var(--zero);stroke-width:1;stroke-dasharray:3 3}
+svg .hz-shade{fill:var(--pos);fill-opacity:.035}
+svg .hz-line{stroke:var(--zero);stroke-width:1;stroke-dasharray:2 3}
+svg .lab{font-size:10.5px;fill:var(--label)}
+svg.cal .lab{font-size:9.5px}
+svg.per .lab{font-size:10.5px}svg.per .lab.sub{font-size:9px}svg.per .lab.ex{font-weight:600}svg.per .lab.ex.pos{fill:var(--pos)}
+svg .caps{letter-spacing:.06em}
+svg .lab.neg,svg .neg{fill:var(--neg)}
+svg .lab.strong{fill:var(--ink2)}
+svg .ln-bench{fill:none;stroke:var(--bench);stroke-width:1.4;stroke-linejoin:round}
+svg .ln-strat{fill:none;stroke:var(--pos);stroke-width:1.8;stroke-linejoin:round}
+svg .ln-rel{fill:none;stroke:var(--pos);stroke-width:1.5;stroke-linejoin:round}
+svg .fill-up{fill:var(--pos);fill-opacity:.13}
+svg .fill-dn{fill:var(--neg);fill-opacity:.16}
+svg .dd{fill:var(--neg);fill-opacity:.16;stroke:var(--neg);stroke-width:1;stroke-linejoin:round}
+svg .pt-strat{fill:var(--pos)}svg .pt-bench{fill:var(--bench)}svg .pt-neg{fill:var(--neg)}
+svg .endlab text{font-size:11.5px;font-weight:600}
+svg .endlab .pos{fill:var(--pos)}svg .endlab .bench{fill:var(--bench)}
+svg .bar-pos{fill:var(--pos)}svg .bar-neg{fill:var(--neg)}
+svg .tick-bench{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--mono)}
+.hz{font-size:12.5px}
+.hz th,.hz td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.hz th{font-weight:500;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;vertical-align:bottom}
+.hz th .sub{display:block;font-size:9.5px;color:var(--label);letter-spacing:0;text-transform:none;white-space:normal}
+.hz th:first-child,.hz td:first-child{text-align:left;padding-left:0}
+.hz tr:last-child td{border-bottom:0}
+.hz td.rl{font-family:var(--sans);color:var(--muted)}
+.hz tr.hl td{background:var(--hl);font-weight:600}
+.hz tr.hl td.rl{color:var(--ink);padding-left:8px}
+.hz td.na{color:var(--zero)}
+.r{text-align:right}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mute{color:var(--muted)}.ink2{color:var(--ink2)}.dim{color:var(--label);font-weight:500}
+.strong{font-weight:600}
+.stats6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.stat{display:flex;flex-direction:column;gap:1px}
+.s-val{font-size:18px;font-weight:600}
+.s-lab{font-size:11px;color:var(--muted)}
+.book{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.book .k-label{margin-right:4px}
+.chip{font:11.5px var(--mono);padding:3px 8px;border:1px solid var(--chipline);border-radius:6px;background:var(--chip)}
+.calnote{font-size:11px;color:var(--label);margin-top:4px}
+.empty{color:var(--muted);margin:6px 0}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 6px}
+.ranges{display:flex;gap:4px}
+.ranges button{font:11px var(--mono);color:var(--ink2);background:var(--chip);border:1px solid var(--chipline);border-radius:6px;padding:3px 9px;cursor:pointer}
+.ranges button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wstat{font-size:11.5px;color:var(--muted)}.wstat b{color:var(--ink);font-weight:600}
+.perfhost{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.perfhost svg.perf{cursor:grab}.perfhost.dragging svg.perf{cursor:grabbing}
+svg.perf:focus{outline:none}svg.perf:focus-visible{outline:2px solid var(--pos);outline-offset:2px;border-radius:4px}
+svg.perf .rel-main{stroke-width:2.1}svg.perf .endlab .big{font-size:13px}
+svg.perf .xh line{stroke:var(--ink2);stroke-width:1}
+.ptip{display:none;position:absolute;z-index:2;pointer-events:none;grid-template-columns:auto auto;gap:1px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(20,24,31,.1);padding:7px 10px;font:11.5px var(--mono);white-space:nowrap}
+.ptip b{grid-column:1/-1;font-weight:600;margin-bottom:2px}.ptip span:nth-child(odd){color:var(--muted)}
+.hint{font-size:11px;color:var(--label);margin-top:4px}
+svg.per *,svg.cal *{pointer-events:none}svg.per .jump,svg.cal .jump{pointer-events:all}
+svg .jump{fill:transparent;cursor:pointer}svg .jump:hover{fill:var(--ink);fill-opacity:.045}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;line-height:1.5;color:var(--label)}
+footer p{margin:0;flex:1 1 760px;max-width:1080px}
+footer .stamp{flex:0 0 auto;font-family:var(--mono);white-space:nowrap}
+@media (max-width:640px){.wrap{padding:16px 16px 20px}h1{font-size:24px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k-value{font-size:22px}.kpi{border-bottom:1px solid var(--line)}.stats6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hz th,.hz td{padding:5px 6px;font-size:11.5px}}
+@media print{html,body{background:#fff}.panel,.kpis{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="hgroup">
+<div class="kicker"><i></i><span>Backtest report</span><span class="sep">/</span><span>Days won top 7</span></div>
+<h1>Days Won: top-7 country book</h1>
+<div class="desc"><p>Each month the book holds, in equal weights, the seven country markets with the highest &#x27;days won&#x27; score. Over the trailing 250 business days the score counts how often a market beat that day&#x27;s median country return, and keeps the part of that count which the market&#x27;s cumulative margin over the median does not explain. A market that wins most days by a little scores high; one that earned the same margin from a few big days scores low.</p><p>The idea is that steady relative strength is under-noticed and under-priced, while strength that arrives in jumps is salient and fully priced. The rule was chosen on 2001-2014 and frozen in a committed pre-registration before 2015-2026 was looked at, so only the period from January 2015 is out of sample. Out of sample the ranking skill held (rank IC +0.044, t 2.6, the same as in design), but most of the spread came from the bottom seven lagging, not from this top-seven book leading.</p></div>
+</div>
+<dl class="facts"><div><dt>Universe</dt><dd>34 T2 country buckets, MSCI-style USD total-return indices</dd></div><div><dt>Rebalance</dt><dd>Monthly</dd></div><div><dt>Benchmark</dt><dd>Equal weight, same 34 markets</dd></div><div><dt>Period</dt><dd>Jan 2001 – Oct 2026 · 25.7y</dd></div><div><dt>Basis</dt><dd>Monthly returns, gross</dd></div><div><dt>Source</dt><dd>ASADO t2_levels_daily; experiment 2026_11_nonlinear_between_country (M_20261117_001)</dd></div></dl>
+</header>
+<section class="kpis" aria-label="Headline statistics, full period"><div class="kpi"><div class="k-label">Ann. return</div><div class="k-value pos">10.2%</div><div class="k-sub">EW 8.1%</div></div><div class="kpi"><div class="k-label">Excess</div><div class="k-value ">+2.1<span class="unit"> pp</span></div><div class="k-sub">IR 0.42 · TE 5.2%</div></div><div class="kpi"><div class="k-label">Sharpe</div><div class="k-value ">0.61</div><div class="k-sub">risk-free = 0</div></div><div class="kpi"><div class="k-label">Volatility</div><div class="k-value ">18.8%</div><div class="k-sub">annualized, monthly</div></div><div class="kpi"><div class="k-label">Max drawdown</div><div class="k-value neg">−61.3%</div><div class="k-sub">Oct 07–Feb 09 · 791d back</div></div><div class="kpi"><div class="k-label">Now vs peak</div><div class="k-value neg">−3.1%</div><div class="k-sub">peak 31 Aug 2026</div></div><div class="kpi"><div class="k-label">$1 became</div><div class="k-value ">$12.20</div><div class="k-sub">EW $7.45</div></div><div class="kpi"><div class="k-label">Turnover</div><div class="k-value ">7×<span class="unit"> /yr</span></div><div class="k-sub">two-sided, of NAV</div></div></section>
+<div class="cols">
+<div class="colmain">
+<section class="panel" aria-label="Performance charts">
+<div class="ph"><h2>Performance</h2><div class="legend"><span><b class="sw" style="background:var(--pos);opacity:.3"></b>Days won top 7 vs EW</span><span><b style="background:var(--pos)"></b>Days won top 7</span><span><b style="background:var(--bench)"></b>Equal weight, same 34 markets</span><span><b class="sw" style="background:var(--neg);opacity:.55"></b>Drawdown</span><span><b class="sw" style="background:var(--pos);opacity:.18"></b>Last 5 / 3 / 1 yrs</span></div></div>
+<div class="pbar"><div class="ranges" id="perf-ranges" role="group" aria-label="Chart window"></div><div class="wstat" id="perf-window" aria-live="polite"></div></div>
+<div class="perfhost" id="perf"><noscript><p class="empty">The interactive chart needs JavaScript.</p></noscript></div>
+<div class="hint">Scroll or pinch to zoom, drag to slide, double-click to reset. Click a subperiod, episode or calendar year to jump to it. Each view is rebased to its first date.</div>
+<script id="perf-data" type="application/json">{"t":[11353,11381,11411,11442,11473,11502,11534,11565,11593,11626,11656,11687,11718,11746,11775,11807,11838,11866,11899,11929,11960,11991,12020,12052,12083,12111,12142,12172,12202,12233,12264,12293,12325,12356,12384,12417,12447,12475,12508,12538,12569,12599,12629,12661,12691,12720,12752,12783,12814,12842,12873,12902,12934,12964,12993,13026,13056,13087,13117,13147,13179,13207,13238,13266,13299,13329,13360,13391,13420,13452,13482,13511,13544,13572,13602,13633,13664,13693,13725,13756,13784,13817,13847,13878,13909,13938,13969,13999,14029,14060,14091,14120,14152,14183,14211,14244,14274,14302,14334,14364,14393,14425,14456,14487,14517,14547,14578,14609,14638,14666,14699,14729,14760,14790,14820,14852,14882,14911,14943,14974,15005,15033,15064,15093,15125,15155,15184,15217,15247,15278,15308,15338,15370,15399,15429,15460,15491,15520,15552,15583,15611,15644,15674,15705,15736,15764,15793,15825,15856,15884,15917,15947,15978,16009,16038,16070,16101,16129,16160,16190,16220,16251,16282,16311,16343,16374,16402,16435,16465,16493,16525,16555,16584,16616,16647,16678,16708,16738,16769,16800,16829,16860,16891,16920,16952,16982,17011,17044,17074,17105,17135,17165,17197,17225,17256,17284,17317,17347,17378,17409,17438,17470,17500,17529,17562,17590,17620,17651,17682,17711,17743,17774,17802,17835,17865,17896,17927,17955,17984,18016,18047,18075,18108,18138,18169,18200,18229,18261,18292,18320,18352,18382,18411,18443,18474,18505,18535,18565,18596,18627,18656,18684,18717,18747,18778,18808,18838,18870,18900,18929,18961,18992,19023,19051,19082,19111,19143,19173,19202,19235,19265,19296,19326,19356,19388,19416,19447,19475,19508,19538,19569,19600,19629,19661,19691,19720,19753,19782,19811,19843,19874,19902,19935,19965,19996,20027,20056,20088,20119,20147,20178,20208,20238,20269,20300,20329,20361,20392,20420,20453,20483,20511,20543,20573,20602,20634,20665,20696,20726,20756],"s":[1.0,0.91448903,0.82214705,0.88831758,0.88868768,0.87693097,0.81377811,0.74962371,0.65285601,0.67533233,0.72547799,0.75176811,0.74591107,0.74767751,0.78875043,0.82363507,0.82855943,0.80232431,0.7593533,0.77742542,0.70057467,0.77062287,0.82063959,0.80190638,0.79288465,0.79372499,0.77611672,0.87040489,0.93056993,0.98314891,1.0074963,1.0494274,1.1230009,1.2061278,1.2347658,1.366997,1.390043,1.4287284,1.4160076,1.3558242,1.3791099,1.3958974,1.3690169,1.3742274,1.4397532,1.4972024,1.6242905,1.6893414,1.6594832,1.7711188,1.6721166,1.6222283,1.6405377,1.6789084,1.7851259,1.7753513,1.8602102,1.7430629,1.848245,1.9212998,2.0654489,2.0804324,2.1195144,2.2184546,2.0825325,2.0670723,2.1522874,2.2456966,2.2475935,2.3926655,2.5117332,2.6072716,2.6617529,2.6679814,2.7982788,3.0164654,3.1423565,3.2688997,3.3757565,3.2842296,3.6025856,3.9004164,3.7038157,3.6762242,3.2997531,3.3798536,3.1590664,3.3528583,3.3614542,3.0130625,3.0150826,2.8948877,2.4191813,1.7576168,1.609024,1.6948928,1.5978309,1.5106248,1.7045161,2.0149572,2.3257579,2.37918,2.6504376,2.7438886,2.9196495,2.8258259,2.8608891,2.961941,2.8165836,2.8700512,3.0666707,3.0883589,2.9026484,2.9819202,3.2244522,3.1311882,3.5052624,3.6117489,3.5674047,3.8771766,3.7195965,3.687799,3.8847994,4.1289121,3.9799554,3.9282192,3.8512342,3.4604868,3.0571997,3.3872174,3.2194268,3.1990431,3.4076078,3.668612,3.639992,3.5947556,3.2086282,3.3890992,3.5025976,3.5701517,3.7541704,3.7353254,3.8363027,3.9517911,4.2113572,4.2376973,4.2778576,4.4809869,4.4347248,4.302209,4.4669206,4.14732,4.486088,4.6894755,4.5952309,4.4461809,4.4238484,4.7322444,4.9237918,5.0056619,5.1831463,5.2433405,5.2072189,5.3230431,5.1052709,5.2081577,5.2452392,5.1130896,5.1057918,5.2095413,5.0902467,5.073924,5.1398782,5.0695667,5.0587357,4.6166611,4.4837113,4.7705336,4.6764475,4.6038803,4.3136089,4.2987495,4.6187077,4.7305158,4.5847026,4.6622056,4.8315175,4.7549221,4.7680787,4.7135367,4.4897327,4.5084126,4.7276706,4.83874,4.9790209,5.0923668,5.2956318,5.3875236,5.6228706,5.7067953,5.777234,6.0157284,6.2088799,6.3644819,6.736005,6.5030912,6.5391085,6.5906269,6.210714,6.0561279,6.3114876,6.0937329,6.1178474,5.8732392,6.008183,5.8769099,6.1606059,6.3454769,6.2487069,6.306142,6.065282,6.3664288,6.3204585,6.0965205,6.2049293,6.4632558,6.5083789,6.9317341,6.6780717,6.1459563,5.0751731,5.4518657,5.6700281,6.0141342,6.268372,6.3085891,6.0560382,5.9786681,6.9059325,7.4101941,7.344911,7.5249706,7.7624554,7.9161908,8.0705724,8.0011565,7.9772987,8.15808,7.7391078,7.973797,7.5100267,7.8549362,7.5180145,7.3878639,7.5619833,7.1686577,7.1715789,6.2757336,6.6516753,6.4703406,5.7786344,6.0085729,6.6061842,6.6335048,7.1184094,6.8590996,6.8970859,6.9811799,6.7204913,7.177394,7.5042291,7.2192754,6.9475062,6.5620409,7.2103041,7.7057641,7.5958214,7.9125767,8.1085825,7.8339893,8.0073055,7.9211547,8.0280298,8.3069716,8.5682981,8.2081466,8.0569011,7.912275,8.2448728,8.3176329,8.3751637,8.6767499,9.2122868,9.557477,9.7323611,10.164972,10.751581,11.025306,11.073605,11.339842,11.733911,11.717366,10.706114,11.76822,12.133061,12.04238,12.33596,12.590499,12.14646,12.201861],"b":[1.0,0.91506278,0.81785633,0.86765354,0.86661539,0.84860519,0.81899262,0.7993014,0.69083895,0.7200732,0.78085497,0.8126563,0.82130796,0.82186531,0.86455273,0.86684951,0.85953248,0.80262173,0.73260132,0.73662483,0.65785707,0.70280508,0.74852708,0.7241196,0.71737359,0.70491386,0.68980382,0.75722045,0.8118485,0.84287495,0.87970153,0.92033032,0.94630549,1.0209688,1.0321882,1.1286508,1.1522197,1.1877165,1.1717511,1.1237,1.1168954,1.1394057,1.128222,1.1446459,1.205744,1.2407044,1.3383774,1.3984032,1.3877568,1.4671543,1.4057431,1.3614158,1.3948446,1.4343976,1.5131993,1.5213523,1.6001027,1.5242105,1.6041578,1.6715775,1.8056643,1.8134277,1.8589015,1.9567408,1.8157375,1.8086792,1.8460767,1.9003459,1.9344775,2.0419753,2.147506,2.2344639,2.261224,2.2427815,2.3316509,2.4625055,2.5599736,2.604087,2.6553277,2.6087336,2.8274071,3.0472287,2.8739321,2.8631973,2.5742915,2.6392082,2.5560287,2.6832027,2.6824954,2.4290711,2.44145,2.3512667,2.0101245,1.5210361,1.4287126,1.5259584,1.410183,1.2894817,1.4175762,1.6399966,1.8641969,1.8780108,2.0993128,2.1541685,2.2810838,2.2605286,2.3307677,2.4065219,2.2985541,2.3048238,2.4749398,2.5004661,2.2664163,2.2575664,2.4543461,2.4002832,2.6738372,2.7675748,2.657477,2.8459099,2.8323503,2.8593033,2.9467222,3.090045,2.9845739,2.9431444,2.9011632,2.6578536,2.3540269,2.6099591,2.4614058,2.4350595,2.6399998,2.7952229,2.76828,2.7314512,2.4346977,2.5917576,2.6302975,2.6742708,2.7860318,2.7959901,2.8381006,2.9518176,3.0839274,3.0523781,3.0497422,3.1245802,3.0722899,2.90245,2.9999051,2.9099421,3.0973036,3.2405312,3.2222303,3.2081476,3.0805361,3.2528168,3.31275,3.344808,3.4084456,3.4640398,3.458547,3.5107237,3.3481132,3.3656359,3.3870674,3.2676792,3.2592856,3.3915666,3.3413328,3.475681,3.4128618,3.3339647,3.2828389,3.0124414,2.8829584,3.0740673,2.9953807,2.9430672,2.7694442,2.7701308,3.041609,3.0839381,3.0091804,3.0228554,3.1486046,3.1652679,3.1707131,3.1560571,3.0535847,3.1199533,3.245392,3.315874,3.4201343,3.5122585,3.594943,3.6329833,3.7700286,3.8248468,3.8536499,3.9195258,3.940969,4.071236,4.3358355,4.1577779,4.0898798,4.101197,3.9408136,3.8537831,3.9843188,3.8799451,3.8925954,3.6008222,3.6934533,3.5707482,3.8602183,3.9102998,3.9090628,4.0061245,3.785831,4.0103357,3.9716,3.8158419,3.8911968,3.9912363,4.0006588,4.17907,4.0464449,3.7333761,3.2043121,3.3826824,3.4818612,3.6550552,3.8172769,3.9187587,3.8048307,3.7390988,4.3007422,4.5811733,4.55273,4.656672,4.7204526,4.8649243,5.0119553,4.9702221,4.8930259,5.0550772,4.8451331,4.9781944,4.7584284,4.9316756,4.8243362,4.7889042,4.8843592,4.5671686,4.5953658,4.1597329,4.3046386,4.2391508,3.8431845,4.0060323,4.4608504,4.4168042,4.7519532,4.5780539,4.6811312,4.7383339,4.5810657,4.7996193,5.0529799,4.8212461,4.639957,4.4584153,4.8530999,5.1085657,5.0070303,5.1729948,5.3057435,5.2263934,5.345108,5.3454123,5.4314074,5.5963383,5.7891821,5.5094043,5.4459008,5.3264794,5.5132448,5.5640918,5.5564696,5.7109926,5.9623057,6.1856811,6.205781,6.4367978,6.6669974,6.7870178,6.8299421,7.0429181,7.5127059,7.7308737,7.0442112,7.5744603,7.7651908,7.6688179,7.8088153,7.9940381,7.6906539,7.4516688],"strat":"Days won top 7","bench":"Equal weight, same 34 markets","bench_short":"EW","min_pts":12,"horizons":[{"label":"5Y","t":18929},{"label":"3Y","t":19629},{"label":"1Y","t":20361}]}</script>
+</section>
+<div class="pairs">
+<section class="panel" aria-label="Subperiods and market episodes">
+<div class="ph"><h2>Subperiods &amp; episodes</h2><div class="legend">
+<span><b class="sw" style="width:8px;background:var(--pos)"></b>beat EW</span>
+<span><b class="sw" style="width:8px;background:var(--neg)"></b>lagged</span>
+<span><b style="width:2px;height:10px;background:var(--ink)"></b>EW</span></div></div>
+<svg class="per" viewBox="0 0 450 432" role="img" aria-label="Returns by subperiod and by market episode, strategy against EW"><text class="lab caps" x="0" y="14">SUBPERIODS · ANNUALIZED</text><text class="lab caps" x="448" y="14" text-anchor="end">VS EW</text><line class="zero" x1="136.7" x2="136.7" y1="21" y2="183"/><rect class="jump" data-a="2001-01-31" data-b="2004-12-31" x="0" y="23.0" width="450" height="25" rx="3"><title>2001–04 (Jan 01 – Dec 04): +14.3% vs +8.9%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="34.0">2001–04</text><text class="lab sub" x="0" y="45.5">Jan 01 – Dec 04</text><rect class="bar-pos" x="136.7" y="31.0" width="131.2" height="9" rx="1.5" fill-opacity="0.5"/><line class="tick-bench" x1="218.5" x2="218.5" y1="28.5" y2="42.5"/><text class="lab" x="271.9" y="38.9">+14</text><text class="lab ex pos" x="448" y="38.9" text-anchor="end">+5.4</text><rect class="jump" data-a="2004-12-31" data-b="2009-12-31" x="0" y="50.0" width="450" height="25" rx="3"><title>2005–09 (Dec 04 – Dec 09): +11.9% vs +11.5%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="61.0">2005–09</text><text class="lab sub" x="0" y="72.5">Dec 04 – Dec 09</text><rect class="bar-pos" x="136.7" y="58.0" width="108.8" height="9" rx="1.5"/><line class="tick-bench" x1="241.7" x2="241.7" y1="55.5" y2="69.5"/><text class="lab" x="249.5" y="65.9">+12</text><text class="lab ex pos" x="448" y="65.9" text-anchor="end">+0.4</text><rect class="jump" data-a="2009-12-31" data-b="2014-12-31" x="0" y="77.0" width="450" height="25" rx="3"><title>2010–14 (Dec 09 – Dec 14): +11.5% vs +6.3%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="88.0">2010–14</text><text class="lab sub" x="0" y="99.5">Dec 09 – Dec 14</text><rect class="bar-pos" x="136.7" y="85.0" width="105.6" height="9" rx="1.5"/><line class="tick-bench" x1="194.4" x2="194.4" y1="82.5" y2="96.5"/><text class="lab" x="246.3" y="92.9">+12</text><text class="lab ex pos" x="448" y="92.9" text-anchor="end">+5.2</text><rect class="jump" data-a="2014-12-31" data-b="2019-12-31" x="0" y="104.0" width="450" height="25" rx="3"><title>2015–19 (Dec 14 – Dec 19): +6.3% vs +5.0%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="115.0">2015–19</text><text class="lab sub" x="0" y="126.5">Dec 14 – Dec 19</text><rect class="bar-pos" x="136.7" y="112.0" width="57.5" height="9" rx="1.5"/><line class="tick-bench" x1="182.9" x2="182.9" y1="109.5" y2="123.5"/><text class="lab" x="198.1" y="119.9">+6</text><text class="lab ex pos" x="448" y="119.9" text-anchor="end">+1.2</text><rect class="jump" data-a="2019-12-31" data-b="2024-12-31" x="0" y="131.0" width="450" height="25" rx="3"><title>2020–24 (Dec 19 – Dec 24): +2.7% vs +5.0%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="142.0">2020–24</text><text class="lab sub" x="0" y="153.5">Dec 19 – Dec 24</text><rect class="bar-neg" x="136.7" y="139.0" width="24.5" height="9" rx="1.5"/><line class="tick-bench" x1="182.2" x2="182.2" y1="136.5" y2="150.5"/><text class="lab" x="186.2" y="146.9">+3</text><text class="lab ex neg" x="448" y="146.9" text-anchor="end">−2.3</text><rect class="jump" data-a="2024-12-31" data-b="2026-10-30" x="0" y="158.0" width="450" height="25" rx="3"><title>2025–26 (Dec 24 – Oct 26): +26.7% vs +20.2%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="169.0">2025–26</text><text class="lab sub" x="0" y="180.5">Dec 24 – Oct 26</text><rect class="bar-pos" x="136.7" y="166.0" width="244.6" height="9" rx="1.5" fill-opacity="0.5"/><line class="tick-bench" x1="321.1" x2="321.1" y1="163.5" y2="177.5"/><text class="lab" x="385.3" y="173.9">+27</text><text class="lab ex pos" x="448" y="173.9" text-anchor="end">+6.6</text><text class="lab caps" x="0" y="200">EPISODES · CUMULATIVE</text><text class="lab caps" x="448" y="200" text-anchor="end">VS EW</text><line class="zero" x1="359.2" x2="359.2" y1="207" y2="423"/><rect class="jump" data-a="2007-09-28" data-b="2009-03-31" x="0" y="209.0" width="450" height="25" rx="3"><title>GFC (Sep 07 – Mar 09): -52.7% vs -49.9%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="220.0">GFC</text><text class="lab sub" x="0" y="231.5">Sep 07 – Mar 09</text><rect class="bar-neg" x="136.7" y="217.0" width="222.5" height="9" rx="1.5"/><line class="tick-bench" x1="148.6" x2="148.6" y1="214.5" y2="228.5"/><text class="lab" x="132.7" y="224.9" text-anchor="end">−53</text><text class="lab ex neg" x="448" y="224.9" text-anchor="end">−2.8</text><rect class="jump" data-a="2011-04-29" data-b="2011-10-31" x="0" y="236.0" width="450" height="25" rx="3"><title>Euro debt crisis (Apr 11 – Oct 11): -18.0% vs -15.5%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="247.0">Euro debt crisis</text><text class="lab sub" x="0" y="258.5">Apr 11 – Oct 11</text><rect class="bar-neg" x="283.3" y="244.0" width="75.9" height="9" rx="1.5"/><line class="tick-bench" x1="293.6" x2="293.6" y1="241.5" y2="255.5"/><text class="lab" x="279.3" y="251.9" text-anchor="end">−18</text><text class="lab ex neg" x="448" y="251.9" text-anchor="end">−2.4</text><rect class="jump" data-a="2013-04-30" data-b="2013-06-28" x="0" y="263.0" width="450" height="25" rx="3"><title>Taper tantrum (Apr 13 – Jun 13): -4.0% vs -7.1%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="274.0">Taper tantrum</text><text class="lab sub" x="0" y="285.5">Apr 13 – Jun 13</text><rect class="bar-pos" x="342.3" y="271.0" width="16.9" height="9" rx="1.5"/><line class="tick-bench" x1="329.2" x2="329.2" y1="268.5" y2="282.5"/><text class="lab" x="325.2" y="278.9" text-anchor="end">−4</text><text class="lab ex pos" x="448" y="278.9" text-anchor="end">+3.1</text><rect class="jump" data-a="2015-06-30" data-b="2016-02-29" x="0" y="290.0" width="450" height="25" rx="3"><title>China / oil selloff (Jun 15 – Feb 16): -15.2% vs -16.9%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="301.0">China / oil selloff</text><text class="lab sub" x="0" y="312.5">Jun 15 – Feb 16</text><rect class="bar-pos" x="295.0" y="298.0" width="64.2" height="9" rx="1.5"/><line class="tick-bench" x1="287.8" x2="287.8" y1="295.5" y2="309.5"/><text class="lab" x="283.8" y="305.9" text-anchor="end">−15</text><text class="lab ex pos" x="448" y="305.9" text-anchor="end">+1.7</text><rect class="jump" data-a="2018-08-31" data-b="2018-12-31" x="0" y="317.0" width="450" height="25" rx="3"><title>Q4 2018 selloff (Aug 18 – Dec 18): -3.6% vs -8.0%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="328.0">Q4 2018 selloff</text><text class="lab sub" x="0" y="339.5">Aug 18 – Dec 18</text><rect class="bar-pos" x="344.2" y="325.0" width="15.0" height="9" rx="1.5"/><line class="tick-bench" x1="325.5" x2="325.5" y1="322.5" y2="336.5"/><text class="lab" x="321.5" y="332.9" text-anchor="end">−4</text><text class="lab ex pos" x="448" y="332.9" text-anchor="end">+4.4</text><rect class="jump" data-a="2020-01-31" data-b="2020-03-31" x="0" y="344.0" width="450" height="25" rx="3"><title>COVID crash (Jan 20 – Mar 20): -24.0% vs -20.8%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="355.0">COVID crash</text><text class="lab sub" x="0" y="366.5">Jan 20 – Mar 20</text><rect class="bar-neg" x="257.8" y="352.0" width="101.4" height="9" rx="1.5"/><line class="tick-bench" x1="271.3" x2="271.3" y1="349.5" y2="363.5"/><text class="lab" x="253.8" y="359.9" text-anchor="end">−24</text><text class="lab ex neg" x="448" y="359.9" text-anchor="end">−3.2</text><rect class="jump" data-a="2021-12-31" data-b="2022-10-31" x="0" y="371.0" width="450" height="25" rx="3"><title>2022 bear market (Dec 21 – Oct 22): -23.5% vs -18.8%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="382.0">2022 bear market</text><text class="lab sub" x="0" y="393.5">Dec 21 – Oct 22</text><rect class="bar-neg" x="259.9" y="379.0" width="99.3" height="9" rx="1.5"/><line class="tick-bench" x1="279.9" x2="279.9" y1="376.5" y2="390.5"/><text class="lab" x="255.9" y="386.9" text-anchor="end">−24</text><text class="lab ex neg" x="448" y="386.9" text-anchor="end">−4.7</text><rect class="jump" data-a="2025-01-31" data-b="2025-04-30" x="0" y="398.0" width="450" height="25" rx="3"><title>2025 tariff shock (Jan 25 – Apr 25): +5.2% vs +3.6%. Click to show it in the chart.</title></rect><text class="lab strong" x="0" y="409.0">2025 tariff shock</text><text class="lab sub" x="0" y="420.5">Jan 25 – Apr 25</text><rect class="bar-pos" x="359.2" y="406.0" width="22.1" height="9" rx="1.5"/><line class="tick-bench" x1="374.3" x2="374.3" y1="403.5" y2="417.5"/><text class="lab" x="385.3" y="413.9">+5</text><text class="lab ex pos" x="448" y="413.9" text-anchor="end">+1.7</text></svg>
+</section>
+<section class="panel" aria-label="Consistency">
+<div class="ph"><h2>Consistency</h2><span class="note">monthly, full period</span></div>
+<div class="stats6"><div class="stat"><span class="s-val ">62%</span><span class="s-lab">months up</span></div><div class="stat"><span class="s-val ">54%</span><span class="s-lab">months ahead of benchmark</span></div><div class="stat"><span class="s-val ">14<span class="dim"> / 24</span></span><span class="s-lab">full years ahead</span></div><div class="stat"><span class="s-val pos">+18.2%</span><span class="s-lab">best month · Apr 09</span></div><div class="stat"><span class="s-val neg">−27.3%</span><span class="s-lab">worst month · Oct 08</span></div><div class="stat"><span class="s-val ">18<span class="dim"> / 24</span></span><span class="s-lab">full years up</span></div></div><div class="book"><span class="k-label">Book Sep ’26</span><span class="chip">Canada <span class="dim">14</span></span><span class="chip">Hong Kong <span class="dim">14</span></span><span class="chip">Italy <span class="dim">14</span></span><span class="chip">Philippines <span class="dim">14</span></span><span class="chip">Sweden <span class="dim">14</span></span><span class="chip">U.K. <span class="dim">14</span></span><span class="chip">Vietnam <span class="dim">14</span></span></div>
+</section>
+</div>
+</div>
+<div class="colside">
+<section class="panel" aria-label="Statistics by horizon">
+<div class="ph"><h2>By horizon</h2><span class="note">annualized · gross</span></div>
+<div class="scroll"><table class="hz"><thead><tr><th scope="col"></th><th scope="col">Full<span class="sub">01–26</span></th><th scope="col">5Y<span class="sub">21–26</span></th><th scope="col">3Y<span class="sub">23–26</span></th><th scope="col">1Y<span class="sub">25–26</span></th></tr></thead><tbody><tr class=""><td class="rl">Strategy return</td><td class="">10.2%</td><td class="">8.9%</td><td class="">20.0%</td><td class="">12.4%</td></tr><tr class=""><td class="rl">Benchmark return</td><td class="mute">8.1%</td><td class="mute">8.4%</td><td class="mute">16.6%</td><td class="mute">10.8%</td></tr><tr class="hl"><td class="rl">Excess</td><td class="pos">+2.1%</td><td class="pos">+0.5%</td><td class="pos">+3.4%</td><td class="pos">+1.6%</td></tr><tr class=""><td class="rl">Volatility</td><td class="">18.8%</td><td class="">16.3%</td><td class="">13.4%</td><td class="">14.7%</td></tr><tr class=""><td class="rl">Sharpe</td><td class="">0.61</td><td class="">0.60</td><td class="">1.43</td><td class="">0.87</td></tr><tr class=""><td class="rl">Information ratio</td><td class="pos">0.42</td><td class="pos">0.14</td><td class="pos">0.67</td><td class="pos">0.21</td></tr><tr class=""><td class="rl">Tracking error</td><td class="">5.2%</td><td class="">4.7%</td><td class="">4.6%</td><td class="">6.3%</td></tr><tr class=""><td class="rl">Max drawdown</td><td class="neg">−61.3%</td><td class="neg">−27.5%</td><td class="neg">−8.8%</td><td class="neg">−8.8%</td></tr><tr class=""><td class="rl">Turnover</td><td class="">7×</td><td class="">6×</td><td class="">7×</td><td class="">7×</td></tr></tbody></table></div>
+</section>
+<section class="panel" aria-label="Calendar-year returns">
+<div class="ph"><h2>Calendar years</h2><div class="legend">
+<span><b class="sw" style="width:8px;background:var(--pos)"></b>beat EW</span>
+<span><b class="sw" style="width:8px;background:var(--neg)"></b>lagged EW</span>
+<span><b style="width:12px;background:var(--ink)"></b>EW</span></div></div>
+<svg class="cal" viewBox="0 0 450 192" role="img" aria-label="Calendar-year returns against the benchmark, 2001 to 2026"><g class="grid"><line x1="30" x2="440" y1="170.0" y2="170.0"/><line x1="30" x2="440" y1="130.5" y2="130.5"/><line x1="30" x2="440" y1="51.5" y2="51.5"/><line x1="30" x2="440" y1="12.0" y2="12.0"/></g><line class="zero" x1="30" x2="440" y1="91.0" y2="91.0"/><g class="lab" text-anchor="end"><text x="26" y="173.3">−100</text><text x="26" y="133.8">−50</text><text x="26" y="94.3">0</text><text x="26" y="54.8">50</text><text x="26" y="15.3">100</text></g><rect class="jump" data-a="2000-12-31" data-b="2001-12-31" x="32.0" y="12" width="15.7" height="158"><title>2001: -24.8% vs -18.7%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="35.3" y="91.0" width="9.0" height="19.6" rx="1.5" fill-opacity="0.5"/><line class="tick-bench" x1="33.8" x2="45.8" y1="105.8" y2="105.8"/><rect class="jump" data-a="2001-12-31" data-b="2002-12-31" x="47.7" y="12" width="15.7" height="158"><title>2002: +6.7% vs -10.9%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="51.0" y="85.7" width="9.0" height="5.3" rx="1.5"/><line class="tick-bench" x1="49.5" x2="61.5" y1="99.6" y2="99.6"/><rect class="jump" data-a="2002-12-31" data-b="2003-12-31" x="63.4" y="12" width="15.7" height="158"><title>2003: +70.5% vs +55.9%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="66.7" y="35.3" width="9.0" height="55.7" rx="1.5"/><line class="tick-bench" x1="65.2" x2="77.2" y1="46.9" y2="46.9"/><rect class="jump" data-a="2003-12-31" data-b="2004-12-31" x="79.1" y="12" width="15.7" height="158"><title>2004: +23.6% vs +23.9%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="82.4" y="72.4" width="9.0" height="18.6" rx="1.5"/><line class="tick-bench" x1="80.9" x2="92.9" y1="72.1" y2="72.1"/><rect class="jump" data-a="2004-12-31" data-b="2005-12-31" x="94.8" y="12" width="15.7" height="158"><title>2005: +13.7% vs +19.5%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="98.1" y="80.2" width="9.0" height="10.8" rx="1.5"/><line class="tick-bench" x1="96.6" x2="108.6" y1="75.6" y2="75.6"/><rect class="jump" data-a="2005-12-31" data-b="2006-12-31" x="110.5" y="12" width="15.7" height="158"><title>2006: +35.7% vs +33.7%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="113.8" y="62.8" width="9.0" height="28.2" rx="1.5"/><line class="tick-bench" x1="112.3" x2="124.3" y1="64.4" y2="64.4"/><rect class="jump" data-a="2006-12-31" data-b="2007-12-31" x="126.2" y="12" width="15.7" height="158"><title>2007: +41.0% vs +28.1%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="129.5" y="58.6" width="9.0" height="32.4" rx="1.5"/><line class="tick-bench" x1="128.0" x2="140.0" y1="68.8" y2="68.8"/><rect class="jump" data-a="2007-12-31" data-b="2008-12-31" x="141.8" y="12" width="15.7" height="158"><title>2008: -53.9% vs -46.7%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="145.2" y="91.0" width="9.0" height="42.6" rx="1.5"/><line class="tick-bench" x1="143.7" x2="155.7" y1="127.9" y2="127.9"/><rect class="jump" data-a="2008-12-31" data-b="2009-12-31" x="157.5" y="12" width="15.7" height="158"><title>2009: +74.8% vs +57.7%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="160.9" y="31.9" width="9.0" height="59.1" rx="1.5"/><line class="tick-bench" x1="159.4" x2="171.4" y1="45.4" y2="45.4"/><rect class="jump" data-a="2009-12-31" data-b="2010-12-31" x="173.2" y="12" width="15.7" height="158"><title>2010: +30.9% vs +18.3%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="176.6" y="66.6" width="9.0" height="24.4" rx="1.5"/><line class="tick-bench" x1="175.1" x2="187.1" y1="76.6" y2="76.6"/><rect class="jump" data-a="2010-12-31" data-b="2011-12-31" x="188.9" y="12" width="15.7" height="158"><title>2011: -17.5% vs -14.4%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="192.3" y="91.0" width="9.0" height="13.8" rx="1.5"/><line class="tick-bench" x1="190.8" x2="202.8" y1="102.4" y2="102.4"/><rect class="jump" data-a="2011-12-31" data-b="2012-12-31" x="204.6" y="12" width="15.7" height="158"><title>2012: +23.5% vs +21.2%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="208.0" y="72.4" width="9.0" height="18.6" rx="1.5"/><line class="tick-bench" x1="206.5" x2="218.5" y1="74.2" y2="74.2"/><rect class="jump" data-a="2012-12-31" data-b="2013-12-31" x="220.3" y="12" width="15.7" height="158"><title>2013: +12.5% vs +8.7%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="223.7" y="81.1" width="9.0" height="9.9" rx="1.5"/><line class="tick-bench" x1="222.2" x2="234.2" y1="84.1" y2="84.1"/><rect class="jump" data-a="2013-12-31" data-b="2014-12-31" x="236.0" y="12" width="15.7" height="158"><title>2014: +15.0% vs +1.9%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="239.3" y="79.2" width="9.0" height="11.8" rx="1.5"/><line class="tick-bench" x1="237.8" x2="249.8" y1="89.5" y2="89.5"/><rect class="jump" data-a="2014-12-31" data-b="2015-12-31" x="251.7" y="12" width="15.7" height="158"><title>2015: -10.0% vs -9.9%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="255.0" y="91.0" width="9.0" height="7.9" rx="1.5"/><line class="tick-bench" x1="253.5" x2="265.5" y1="98.8" y2="98.8"/><rect class="jump" data-a="2015-12-31" data-b="2016-12-31" x="267.4" y="12" width="15.7" height="158"><title>2016: -2.1% vs +6.0%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="270.7" y="91.0" width="9.0" height="1.6" rx="1.5"/><line class="tick-bench" x1="269.2" x2="281.2" y1="86.3" y2="86.3"/><rect class="jump" data-a="2016-12-31" data-b="2017-12-31" x="283.1" y="12" width="15.7" height="158"><title>2017: +41.2% vs +30.5%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="286.4" y="58.5" width="9.0" height="32.5" rx="1.5"/><line class="tick-bench" x1="284.9" x2="296.9" y1="66.9" y2="66.9"/><rect class="jump" data-a="2017-12-31" data-b="2018-12-31" x="298.8" y="12" width="15.7" height="158"><title>2018: -7.7% vs -12.3%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="302.1" y="91.0" width="9.0" height="6.1" rx="1.5"/><line class="tick-bench" x1="300.6" x2="312.6" y1="100.7" y2="100.7"/><rect class="jump" data-a="2018-12-31" data-b="2019-12-31" x="314.5" y="12" width="15.7" height="158"><title>2019: +17.9% vs +17.0%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="317.8" y="76.8" width="9.0" height="14.2" rx="1.5"/><line class="tick-bench" x1="316.3" x2="328.3" y1="77.5" y2="77.5"/><rect class="jump" data-a="2019-12-31" data-b="2020-12-31" x="330.2" y="12" width="15.7" height="158"><title>2020: +6.9% vs +9.6%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="333.5" y="85.5" width="9.0" height="5.5" rx="1.5"/><line class="tick-bench" x1="332.0" x2="344.0" y1="83.4" y2="83.4"/><rect class="jump" data-a="2020-12-31" data-b="2021-12-31" x="345.8" y="12" width="15.7" height="158"><title>2021: +6.0% vs +7.7%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="349.2" y="86.3" width="9.0" height="4.7" rx="1.5"/><line class="tick-bench" x1="347.7" x2="359.7" y1="85.0" y2="85.0"/><rect class="jump" data-a="2021-12-31" data-b="2022-12-31" x="361.5" y="12" width="15.7" height="158"><title>2022: -15.5% vs -10.4%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="364.9" y="91.0" width="9.0" height="12.3" rx="1.5"/><line class="tick-bench" x1="363.4" x2="375.4" y1="99.2" y2="99.2"/><rect class="jump" data-a="2022-12-31" data-b="2023-12-31" x="377.2" y="12" width="15.7" height="158"><title>2023: +16.2% vs +15.7%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="380.6" y="78.2" width="9.0" height="12.8" rx="1.5"/><line class="tick-bench" x1="379.1" x2="391.1" y1="78.6" y2="78.6"/><rect class="jump" data-a="2023-12-31" data-b="2024-12-31" x="392.9" y="12" width="15.7" height="158"><title>2024: +2.7% vs +4.3%. Click to show it in the chart.</title></rect><rect class="bar-neg" x="396.3" y="88.9" width="9.0" height="2.1" rx="1.5"/><line class="tick-bench" x1="394.8" x2="406.8" y1="87.6" y2="87.6"/><rect class="jump" data-a="2024-12-31" data-b="2025-12-31" x="408.6" y="12" width="15.7" height="158"><title>2025: +43.3% vs +32.2%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="412.0" y="56.8" width="9.0" height="34.2" rx="1.5"/><line class="tick-bench" x1="410.5" x2="422.5" y1="65.5" y2="65.5"/><rect class="jump" data-a="2025-12-31" data-b="2026-12-31" x="424.3" y="12" width="15.7" height="158"><title>2026: +7.6% vs +5.8%. Click to show it in the chart.</title></rect><rect class="bar-pos" x="427.7" y="85.0" width="9.0" height="6.0" rx="1.5" fill-opacity="0.5"/><line class="tick-bench" x1="426.2" x2="438.2" y1="86.4" y2="86.4"/><g class="lab" text-anchor="middle"><text x="39.8" y="186">2001</text><text x="102.6" y="186">2005</text><text x="181.1" y="186">2010</text><text x="259.5" y="186">2015</text><text x="338.0" y="186">2020</text><text x="416.5" y="186">2025</text></g><g class="lab strong" text-anchor="middle"><text x="165.4" y="27.9">+75</text><text x="71.2" y="31.3">+70</text><text x="416.5" y="52.8">+43</text></g></svg>
+<div class="calnote">2026 is year to date (faded). 2001 is a part year. Best 2009 +74.8%, worst 2008 −53.9%.</div>
+</section>
+</div>
+</div>
+<footer><p>Backtest, not a live record; all figures gross of transaction costs and fees. Returns and volatility are annualized from monthly returns; excess is strategy minus benchmark annualized return. Sharpe uses a zero risk-free rate (no risk-free series supplied). Information ratio and tracking error use the strategy-minus-benchmark periodic return. Max drawdown is the worst peak-to-trough fall of the strategy on monthly values within each window; drawdown days are calendar days. Turnover is annualized two-sided trading (buys plus sells) as a multiple of NAV, computed from the target weights after letting each day&#x27;s holdings drift with prices; it includes the initial purchase. Calendar years and monthly hit rates use month-end values; full-year counts exclude partial years. Subperiods are calendar blocks, annualized (a faded bar is a block the backtest covers only partly; † marks one under a year, shown cumulative). Episodes are cumulative returns between the S&amp;P 500 peak and trough dates, bracketed by the nearest monthly observations (faded when the data starts or ends inside the episode); excess is strategy minus benchmark in percentage points. A — under a horizon means the backtest is shorter than that horizon. Design window: return months 2001-02 to 2014-12. Lockbox (out of sample): 2015-01 to 2026-10. Signal ends one business day before each month-end; returns run month-end to month-end. Gross, index returns.</p><span class="stamp">backtest-report v2.4 · generated 2026-11-17 15:57</span></footer>
+</div>
+<script>
+/*
+=============================================================================
+SCRIPT NAME: perf_chart.js
+=============================================================================
+
+DESCRIPTION:
+Interactive performance chart for the backtest-report HTML page. Inlined into
+the page by backtest_report.py; it is not loaded as a separate file. Three
+stacked panels share one time window: strategy relative to the benchmark
+(top, largest), growth of $1 for both, and drawdown from peak. Every panel is
+rebased to the first date in the window, so zooming in shows the returns,
+relative performance and drawdowns of that window alone.
+
+Controls, after the Early Warning dashboard: mouse wheel or trackpad pinch
+zooms around the cursor; press and drag slides the window; two-finger pinch
+zooms on touch screens; double-click resets; the range buttons set the window
+to the last 10/5/3/1 years or All; arrow keys move the crosshair and +/-
+zoom. Any element with class "jump" and data-a / data-b ISO dates (subperiod,
+episode and calendar-year bars) jumps the window to that span on click.
+
+INPUT FILES:
+- None on disk. Reads the JSON in <script id="perf-data"> on the page:
+  {t: [days since 1970-01-01], s: [strategy wealth], b: [benchmark wealth],
+   strat, bench, bench_short, min_pts, horizons: [{label, t}]}
+
+OUTPUT FILES:
+- None. Renders into #perf, #perf-ranges and #perf-window on the page.
+
+VERSION: 1.0
+LAST UPDATED: 2026-11-01
+=============================================================================
+*/
+(() => {
+  const dataEl = document.getElementById('perf-data');
+  const host = document.getElementById('perf');
+  if (!dataEl || !host) return;
+  const D = JSON.parse(dataEl.textContent);
+  const T = D.t, S = D.s, B = D.b, N = T.length;
+  if (N < 2) return;
+  const MIN = Math.max(2, Math.min(D.min_pts || 12, N - 1));
+  const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const MINUS = '−';
+  const day = d => new Date(d * 864e5);
+  const monYY = d => { const x = day(d); return `${MONTHS[x.getUTCMonth()]} ${String(x.getUTCFullYear()).slice(2)}`; };
+  const monYYYY = d => { const x = day(d); return `${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`; };
+  const fullDate = d => { const x = day(d); return `${x.getUTCDate()} ${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mult = v => v >= 10 ? Math.round(v).toLocaleString('en-US') + '×'
+    : (+v.toFixed(2)).toString() + '×';
+  const pct = (v, digits = 1, signed = false) =>
+    (v < 0 ? MINUS : signed ? '+' : '') + Math.abs(v * 100).toFixed(digits) + '%';
+  const pp = v => (v < 0 ? MINUS : '+') + Math.abs(v * 100).toFixed(1) + ' pp';
+
+  // ------------------------------------------------------------ window state
+  const VIEW = { i0: 0, i1: N - 1 };
+  function setView(a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) { a = 0; b = N - 1; }
+    const span = Math.max(MIN, Math.min(N - 1, b - a));
+    a = Math.round(Math.max(0, Math.min(N - 1 - span, a)));
+    VIEW.i0 = a; VIEW.i1 = Math.round(Math.min(N - 1, a + span));
+  }
+  const onOrBefore = d => { let lo = 0, hi = N - 1;
+    if (T[0] > d) return 0;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (T[m] <= d) lo = m; else hi = m - 1; }
+    return lo; };
+  const onOrAfter = d => { let lo = 0, hi = N - 1;
+    if (T[N - 1] < d) return N - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (T[m] >= d) hi = m; else lo = m + 1; }
+    return lo; };
+  const isoDay = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+
+  // ------------------------------------------------------------ scales
+  function logScale(vmin, vmax, y0, y1, pad = 0.05) {
+    let lo = Math.log10(vmin), hi = Math.log10(vmax);
+    const span = Math.max(hi - lo, 0.04), mid = (lo + hi) / 2;
+    lo = Math.min(lo, mid - span / 2) - span * pad; hi = Math.max(hi, mid + span / 2) + span * pad;
+    return { f: v => y1 - (Math.log10(v) - lo) / (hi - lo) * (y1 - y0), lo: 10 ** lo, hi: 10 ** hi };
+  }
+  function logTicks(lo, hi, maxN = 6) {
+    const cands = mults => { const out = new Set();
+      for (let e = Math.floor(Math.log10(lo)) - 1; e <= Math.ceil(Math.log10(hi)) + 1; e++)
+        for (const m of mults) { const v = +(m * 10 ** e).toPrecision(10); if (v >= lo && v <= hi) out.add(v); }
+      return [...out].sort((a, b) => a - b); };
+    const thin = t => t.length > maxN ? t.filter((_, i) => i % Math.ceil(t.length / maxN) === 0) : t;
+    let t = cands([1, 2, 5]);
+    if (t.length > maxN) t = thin(cands([1]));
+    else if (t.length < 2) t = thin(cands([1, 1.05, 1.1, 1.2, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 9.5]));
+    if (t.length < 3) {            // narrow range: evenly spaced round values instead
+      const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw));
+      const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+      t = [];
+      for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) t.push(+v.toPrecision(10));
+    }
+    return t;
+  }
+  function xTicks(d0, d1) {
+    const span = (d1 - d0) / 365.25, out = [];
+    const y0 = day(d0).getUTCFullYear(), y1 = day(d1).getUTCFullYear();
+    if (span >= 2) {
+      const step = span <= 8 ? 1 : span <= 16 ? 2 : span <= 45 ? 5 : 10;
+      for (let y = y0 + 1; y <= y1; y++) if (y % step === 0) out.push([Date.UTC(y, 0, 1) / 864e5, String(y)]);
+      return out;
+    }
+    const mstep = span > 0.75 ? 3 : 1, x = day(d0);
+    let y = x.getUTCFullYear(), m = x.getUTCMonth() + 1;
+    for (;;) {
+      if (m > 11) { y += 1; m -= 12; }
+      const d = Date.UTC(y, m, 1) / 864e5;
+      if (d > d1) break;
+      if (m % mstep === 0) out.push([d, monYY(d)]);
+      m += 1;
+    }
+    return out;
+  }
+
+  // Path for one series over the window. Long windows keep each pixel column's
+  // low and high in time order, so every visible peak and trough survives.
+  function pathD(val, i0, i1, X, Y) {
+    let d = '';
+    const pt = i => { d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val(i)).toFixed(1); };
+    if (i1 - i0 < 1600) { for (let i = i0; i <= i1; i++) pt(i); return d; }
+    let col = null, iMin, iMax, vMin, vMax;
+    const flush = () => {
+      if (col === null) return;
+      if (iMin === iMax) pt(iMin); else if (iMin < iMax) { pt(iMin); pt(iMax); } else { pt(iMax); pt(iMin); }
+    };
+    for (let i = i0; i <= i1; i++) {
+      const c = Math.floor(X(i)), v = val(i);
+      if (c !== col) { flush(); col = c; iMin = iMax = i; vMin = vMax = v; }
+      else { if (v < vMin) { vMin = v; iMin = i; } if (v > vMax) { vMax = v; iMax = i; } }
+    }
+    flush(); pt(i1);
+    return d;
+  }
+
+  // ------------------------------------------------------------ render
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'perf');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('tabindex', '0');
+  const tip = document.createElement('div');
+  tip.className = 'ptip';
+  host.textContent = '';
+  host.append(svg, tip);
+  const winEl = document.getElementById('perf-window');
+  let L = null;          // current layout and scales, for hover and drag
+
+  function layout(W) {
+    const narrow = W < 560;
+    const relH = narrow ? 190 : 260, absH = narrow ? 130 : 170, ddH = narrow ? 64 : 84, gap = 30;
+    const rel = [22, 22 + relH], abs = [rel[1] + gap, rel[1] + gap + absH], dd = [abs[1] + gap, abs[1] + gap + ddH];
+    return { W, X0: narrow ? 40 : 50, X1: W - (narrow ? 46 : 58), rel, abs, dd, H: dd[1] + 22, narrow };
+  }
+
+  function render() {
+    const W = Math.max(300, Math.round(host.clientWidth || 900));
+    const Lo = layout(W);
+    const { i0, i1 } = VIEW;
+    const d0 = T[i0], d1 = T[i1];
+    const X = i => Lo.X0 + (T[i] - d0) / Math.max(1, d1 - d0) * (Lo.X1 - Lo.X0);
+    const Xd = d => Lo.X0 + (d - d0) / Math.max(1, d1 - d0) * (Lo.X1 - Lo.X0);
+    const s0 = S[i0], b0 = B[i0], r0 = s0 / b0;
+    const sv = i => S[i] / s0, bv = i => B[i] / b0, rv = i => (S[i] / B[i]) / r0;
+    const dd = new Float64Array(i1 - i0 + 1);
+    let gmin = Infinity, gmax = -Infinity, rmin = 1, rmax = 1, peak = 0, ddMin = 0, ddAt = i0;
+    for (let i = i0; i <= i1; i++) {
+      const a = sv(i), b = bv(i), r = rv(i);
+      if (a < gmin) gmin = a; if (b < gmin) gmin = b; if (a > gmax) gmax = a; if (b > gmax) gmax = b;
+      if (r < rmin) rmin = r; if (r > rmax) rmax = r;
+      if (S[i] > peak) peak = S[i];
+      const x = S[i] / peak - 1; dd[i - i0] = x;
+      if (x < ddMin) { ddMin = x; ddAt = i; }
+    }
+    const G = logScale(gmin, gmax, Lo.abs[0], Lo.abs[1]);
+    const R = logScale(rmin, rmax, Lo.rel[0], Lo.rel[1]);
+    const dstep = ddMin >= -0.2 ? 0.05 : ddMin >= -0.45 ? 0.1 : 0.2;
+    const dfloor = -Math.max(dstep, Math.ceil(-ddMin / dstep - 1e-9) * dstep);
+    const DY = v => Lo.dd[0] + (-v) / (-dfloor) * (Lo.dd[1] - Lo.dd[0]);
+    const top = Lo.rel[0], bot = Lo.dd[1], x0 = Lo.X0, x1 = Lo.X1;
+    const o = [];
+    const a = s => o.push(s);
+    const yp = R.f(1);
+    a(`<defs><clipPath id="pc-up"><rect x="0" y="${top - 12}" width="${Lo.W}" height="${Math.max(0, yp - top + 12).toFixed(1)}"/></clipPath>` +
+      `<clipPath id="pc-dn"><rect x="0" y="${yp.toFixed(1)}" width="${Lo.W}" height="${Math.max(0, Lo.rel[1] - yp + 12).toFixed(1)}"/></clipPath>` +
+      `<clipPath id="pc-plot"><rect x="${x0}" y="0" width="${x1 - x0}" height="${Lo.H}"/></clipPath></defs>`);
+    // trailing 5/3/1-year windows: washes that deepen toward today
+    const hz = (D.horizons || []).filter(h => h.t < d1);
+    for (const h of hz) {
+      const hx = Math.max(x0, Xd(h.t));
+      a(`<rect class="hz-shade" x="${hx.toFixed(1)}" y="${top - 4}" width="${(x1 - hx).toFixed(1)}" height="${bot - top + 4}"/>`);
+    }
+    a('<g class="grid">');
+    const xt = xTicks(d0, d1).filter(([d]) => d > d0 && d < d1);
+    for (const [d] of xt) a(`<line x1="${Xd(d).toFixed(1)}" x2="${Xd(d).toFixed(1)}" y1="${top - 4}" y2="${bot}"/>`);
+    const rt = logTicks(R.lo, R.hi, Lo.narrow ? 4 : 5).filter(v => Math.abs(v - 1) > 1e-9);
+    const gt = logTicks(G.lo, G.hi, Lo.narrow ? 4 : 5);
+    const dt = []; for (let k = 1; k <= Math.round(-dfloor / dstep); k++) dt.push(-k * dstep);
+    for (const v of rt) a(`<line x1="${x0}" x2="${x1}" y1="${R.f(v).toFixed(1)}" y2="${R.f(v).toFixed(1)}"/>`);
+    for (const v of gt) a(`<line x1="${x0}" x2="${x1}" y1="${G.f(v).toFixed(1)}" y2="${G.f(v).toFixed(1)}"/>`);
+    for (const v of dt) a(`<line x1="${x0}" x2="${x1}" y1="${DY(v).toFixed(1)}" y2="${DY(v).toFixed(1)}"/>`);
+    a('</g>');
+    a(`<line class="zero" x1="${x0}" x2="${x1}" y1="${Lo.dd[0]}" y2="${Lo.dd[0]}"/>`);
+    a(`<line class="parity" x1="${x0}" x2="${x1}" y1="${yp.toFixed(1)}" y2="${yp.toFixed(1)}"/>`);
+    for (const h of hz) if (h.t >= d0) {
+      const hx = Xd(h.t).toFixed(1);
+      a(`<line class="hz-line" x1="${hx}" x2="${hx}" y1="${top - 4}" y2="${bot}"/>` +
+        `<text class="lab" x="${hx}" y="${top - 8}" text-anchor="middle">${esc(h.label)}</text>`);
+    }
+    const from = i0 > 0 ? ` FROM ${monYY(d0).toUpperCase()}` : '';
+    a(`<text class="lab caps" x="${x0}" y="${top - 8}">${esc(D.strat.toUpperCase())} ÷ ${esc(D.bench_short.toUpperCase())}${from} · LOG</text>`);
+    a(`<text class="lab caps" x="${x0}" y="${Lo.abs[0] - 8}">GROWTH OF $1${from} · LOG</text>`);
+    a(`<text class="lab caps" x="${x0}" y="${Lo.dd[0] - 8}">DRAWDOWN FROM PEAK${from ? ' IN WINDOW' : ''}</text>`);
+    a('<g class="lab" text-anchor="end">');
+    for (const v of [1].concat(rt)) a(`<text x="${x0 - 7}" y="${(R.f(v) + 3.5).toFixed(1)}">${mult(v)}</text>`);
+    for (const v of gt) a(`<text x="${x0 - 7}" y="${(G.f(v) + 3.5).toFixed(1)}">${mult(v)}</text>`);
+    a(`<text x="${x0 - 7}" y="${Lo.dd[0] + 3.5}">0</text>`);
+    for (const v of dt) a(`<text x="${x0 - 7}" y="${(DY(v) + 3.5).toFixed(1)}">${pct(v, 0)}</text>`);
+    a('</g><g class="lab" text-anchor="middle">');
+    let lastX = -1e9;
+    for (const [d, lab] of xt) { const x = Xd(d); if (x - lastX > (Lo.narrow ? 40 : 46)) { a(`<text x="${x.toFixed(1)}" y="${Lo.H - 6}">${lab}</text>`); lastX = x; } }
+    a('</g><g clip-path="url(#pc-plot)">');
+    // relative: shaded green above parity, orange below
+    const relD = pathD(rv, i0, i1, X, v => R.f(v));
+    const area = `${relD}L${X(i1).toFixed(1)} ${yp.toFixed(1)}L${X(i0).toFixed(1)} ${yp.toFixed(1)}Z`;
+    a(`<path class="fill-up" clip-path="url(#pc-up)" d="${area}"/><path class="fill-dn" clip-path="url(#pc-dn)" d="${area}"/>`);
+    a(`<path class="ln-rel rel-main" d="${relD}"/>`);
+    a(`<path class="ln-bench" d="${pathD(bv, i0, i1, X, v => G.f(v))}"/>`);
+    a(`<path class="ln-strat" d="${pathD(sv, i0, i1, X, v => G.f(v))}"/>`);
+    a(`<path class="dd" d="${pathD(i => dd[i - i0], i0, i1, X, DY)}L${X(i1).toFixed(1)} ${Lo.dd[0]}L${X(i0).toFixed(1)} ${Lo.dd[0]}Z"/>`);
+    a('</g>');
+    if (ddMin < -0.03) {
+      const x = X(ddAt), y = Math.min(DY(ddMin) + 10, Lo.dd[1] - 2);
+      const text = `${pct(ddMin, 0)} · ${monYY(T[ddAt])}`;
+      a(x + 90 > x1 ? `<text class="lab neg" x="${(x - 6).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="end">${text}</text>`
+                    : `<text class="lab neg" x="${(x + 6).toFixed(1)}" y="${y.toFixed(1)}">${text}</text>`);
+    }
+    // end values at the right edge
+    const ys = G.f(sv(i1)), yb = G.f(bv(i1)), yr = R.f(rv(i1)), yd = DY(dd[i1 - i0]);
+    let lys = ys, lyb = yb;
+    if (Math.abs(lys - lyb) < 13) { const mid = (lys + lyb) / 2; [lys, lyb] = lys <= lyb ? [mid - 6.5, mid + 6.5] : [mid + 6.5, mid - 6.5]; }
+    a(`<circle class="pt-strat" cx="${x1}" cy="${yr.toFixed(1)}" r="3.4"/><circle class="pt-bench" cx="${x1}" cy="${yb.toFixed(1)}" r="3"/>` +
+      `<circle class="pt-strat" cx="${x1}" cy="${ys.toFixed(1)}" r="3.2"/><circle class="pt-neg" cx="${x1}" cy="${yd.toFixed(1)}" r="3"/>`);
+    a(`<g class="endlab"><text class="${rv(i1) >= 1 ? 'pos' : 'neg'} big" x="${x1 + 7}" y="${(yr + 4).toFixed(1)}">${mult(rv(i1))}</text>` +
+      `<text class="pos" x="${x1 + 7}" y="${(lys + 4).toFixed(1)}">${mult(sv(i1))}</text>` +
+      `<text class="bench" x="${x1 + 7}" y="${(lyb + 4).toFixed(1)}">${mult(bv(i1))}</text>` +
+      `<text class="neg" x="${x1 + 7}" y="${(yd + 4).toFixed(1)}">${pct(dd[i1 - i0], 0)}</text></g>`);
+    // crosshair, drawn on hover
+    a(`<g class="xh" visibility="hidden"><line x1="0" x2="0" y1="${top - 4}" y2="${bot}"/>` +
+      `<circle class="pt-strat" r="3.2"/><circle class="pt-strat" r="3.2"/><circle class="pt-bench" r="3"/><circle class="pt-neg" r="3"/></g>`);
+    svg.setAttribute('viewBox', `0 0 ${Lo.W} ${Lo.H}`);
+    svg.setAttribute('width', Lo.W); svg.setAttribute('height', Lo.H);
+    svg.setAttribute('aria-label', `${D.strat} relative to ${D.bench}, growth of $1 and drawdown, ${monYYYY(d0)} to ${monYYYY(d1)}. ` +
+      'Arrow keys move the crosshair; plus and minus zoom.');
+    svg.innerHTML = o.join('');
+    L = { Lo, X, Xd, sv, bv, rv, dd, G, R, DY, i0, i1 };
+    // window readout
+    const raw = (d1 - d0) / 365.25, yrs = Math.abs(raw - 1) <= 0.01 ? 1 : raw;
+    const cs = sv(i1) - 1, cb = bv(i1) - 1, ann = yrs >= 1;
+    const fs = ann ? (1 + cs) ** (1 / yrs) - 1 : cs, fb = ann ? (1 + cb) ** (1 / yrs) - 1 : cb;
+    if (winEl) winEl.innerHTML =
+      `<b>${monYYYY(d0)} – ${monYYYY(d1)}</b> · ${yrs.toFixed(1)}y · ` +
+      `${esc(D.strat)} <span class="${fs < 0 ? 'neg' : 'pos'}">${pct(fs, 1, true)}</span>${ann ? '/yr' : ''} · ` +
+      `${esc(D.bench_short)} ${pct(fb, 1, true)}${ann ? '/yr' : ''} · ` +
+      `excess <span class="${fs - fb < 0 ? 'neg' : 'pos'}">${pp(fs - fb)}</span>${ann ? '/yr' : ''} · ` +
+      `max drawdown <span class="neg">${pct(ddMin, 1)}</span>`;
+    if (activeI !== null) showAt(Math.max(i0, Math.min(i1, activeI)), lastTipY, false);
+  }
+
+  // ------------------------------------------------------------ hover
+  let activeI = null, lastTipY = 12;
+  function showAt(i, yCss, announce = true) {
+    if (!L) return;
+    activeI = i; lastTipY = yCss;
+    const g = svg.querySelector('.xh');
+    if (!g) return;
+    const x = L.X(i);
+    g.setAttribute('visibility', 'visible');
+    const line = g.querySelector('line'); line.setAttribute('x1', x); line.setAttribute('x2', x);
+    const c = g.querySelectorAll('circle');
+    const pts = [L.R.f(L.rv(i)), L.G.f(L.sv(i)), L.G.f(L.bv(i)), L.DY(L.dd[i - L.i0])];
+    c.forEach((el, k) => { el.setAttribute('cx', x); el.setAttribute('cy', pts[k]); });
+    tip.innerHTML =
+      `<b>${fullDate(T[i])}</b>` +
+      `<span>${esc(D.strat)} ÷ ${esc(D.bench_short)}</span><span class="${L.rv(i) >= 1 ? 'pos' : 'neg'}">${mult(L.rv(i))}</span>` +
+      `<span>${esc(D.strat)}</span><span class="pos">${mult(L.sv(i))}</span>` +
+      `<span>${esc(D.bench_short)}</span><span>${mult(L.bv(i))}</span>` +
+      `<span>Drawdown</span><span class="neg">${pct(L.dd[i - L.i0], 1)}</span>`;
+    tip.style.display = 'grid';
+    const scale = svg.getBoundingClientRect().width / L.Lo.W || 1;
+    const xCss = x * scale, wTip = tip.offsetWidth || 170;
+    tip.style.left = (xCss + 14 + wTip > host.clientWidth ? xCss - 14 - wTip : xCss + 14) + 'px';
+    tip.style.top = Math.max(0, Math.min(yCss, host.clientHeight - (tip.offsetHeight || 90))) + 'px';
+    if (announce) svg.setAttribute('aria-description', tip.textContent);
+  }
+  function hideTip() {
+    activeI = null; tip.style.display = 'none';
+    const g = svg.querySelector('.xh'); if (g) g.setAttribute('visibility', 'hidden');
+  }
+  const indexAt = clientX => {
+    const r = svg.getBoundingClientRect(), px = (clientX - r.left) * (L.Lo.W / r.width);
+    const frac = Math.max(0, Math.min(1, (px - L.Lo.X0) / (L.Lo.X1 - L.Lo.X0)));
+    const d = T[L.i0] + frac * (T[L.i1] - T[L.i0]);
+    const j = onOrBefore(d);
+    const k = j < L.i1 && Math.abs(T[j + 1] - d) < Math.abs(T[j] - d) ? j + 1 : j;
+    return { i: Math.max(L.i0, Math.min(L.i1, k)), frac };
+  };
+
+  // ------------------------------------------------------------ zoom and pan
+  const ranges = document.getElementById('perf-ranges');
+  function markRange(label) {
+    if (!ranges) return;
+    ranges.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.label === label)));
+  }
+  function zoomAround(frac, factor) {
+    const { i0, i1 } = VIEW, anchor = i0 + frac * (i1 - i0), span = (i1 - i0) * factor;
+    setView(anchor - frac * span, anchor + (1 - frac) * span);
+    markRange(null); render();
+  }
+  svg.addEventListener('wheel', e => {
+    e.preventDefault(); hideTip();
+    const { frac } = indexAt(e.clientX);
+    zoomAround(frac, Math.exp((e.ctrlKey ? e.deltaY * 3 : e.deltaY) * 0.002));
+  }, { passive: false });
+
+  // Drag state lives on window so a drag survives the redraws it triggers.
+  const pointers = new Map();
+  let drag = null, pinch = null;
+  const perPx = () => (VIEW.i1 - VIEW.i0) / ((L.Lo.X1 - L.Lo.X0) * svg.getBoundingClientRect().width / L.Lo.W);
+  function onMove(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, e.clientX);
+    if (pointers.size >= 2 && pinch) {
+      const xs = [...pointers.values()], dist = Math.max(8, Math.abs(xs[0] - xs[1]));
+      const span = pinch.span * pinch.dist / dist, anchor = pinch.anchor;
+      setView(anchor - pinch.frac * span, anchor + (1 - pinch.frac) * span);
+      markRange(null); render();
+    } else if (drag) {
+      const dIdx = (e.clientX - drag.x) * drag.perPx;
+      if (Math.abs(e.clientX - drag.x) > 2) drag.moved = true;
+      setView(drag.i0 - dIdx, drag.i1 - dIdx);
+      markRange(null); render();
+    }
+  }
+  function onUp(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 0) {
+      drag = null; host.classList.remove('dragging');
+      removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+    }
+  }
+  svg.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (pointers.size === 0) {
+      addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+    }
+    pointers.set(e.pointerId, e.clientX);
+    hideTip();
+    if (pointers.size === 2) {
+      const xs = [...pointers.values()], mid = (xs[0] + xs[1]) / 2;
+      const { frac } = indexAt(mid);
+      pinch = { dist: Math.max(8, Math.abs(xs[0] - xs[1])), span: VIEW.i1 - VIEW.i0, frac,
+                anchor: VIEW.i0 + frac * (VIEW.i1 - VIEW.i0) };
+      drag = null;
+    } else {
+      drag = { x: e.clientX, i0: VIEW.i0, i1: VIEW.i1, perPx: perPx(), moved: false };
+      if (e.pointerType === 'mouse') { e.preventDefault(); host.classList.add('dragging'); }
+    }
+  });
+  svg.addEventListener('pointermove', e => {
+    if (drag || pinch || !L) return;
+    const r = host.getBoundingClientRect();
+    showAt(indexAt(e.clientX).i, e.clientY - r.top + 14);
+  });
+  svg.addEventListener('pointerleave', () => { if (!drag) hideTip(); });
+  svg.addEventListener('dblclick', () => { setView(0, N - 1); markRange('All'); render(); });
+  svg.addEventListener('focus', () => showAt(activeI ?? VIEW.i1, 12));
+  svg.addEventListener('blur', hideTip);
+  svg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const i = (activeI ?? VIEW.i1) + (e.key === 'ArrowRight' ? 1 : -1);
+      if (i < VIEW.i0 || i > VIEW.i1) { const step = i < VIEW.i0 ? -1 : 1; setView(VIEW.i0 + step, VIEW.i1 + step); markRange(null); render(); }
+      showAt(Math.max(VIEW.i0, Math.min(VIEW.i1, i)), 12);
+    } else if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      zoomAround(activeI == null ? 1 : (T[activeI] - T[VIEW.i0]) / Math.max(1, T[VIEW.i1] - T[VIEW.i0]),
+                 e.key === '-' || e.key === '_' ? 1.25 : 0.8);
+    }
+  });
+
+  // Range presets: the trailing windows the table reports, plus All.
+  if (ranges) {
+    const presets = [['All', null], ['10Y', 10], ['5Y', 5], ['3Y', 3], ['1Y', 1]]
+      .filter(([, y]) => y === null || (T[N - 1] - T[0]) / 365.25 > y + 0.05);
+    for (const [label, years] of presets) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.dataset.label = label;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        if (years === null) setView(0, N - 1);
+        else { const e = day(T[N - 1]);
+          setView(onOrBefore(Date.UTC(e.getUTCFullYear() - years, e.getUTCMonth(), e.getUTCDate()) / 864e5), N - 1); }
+        markRange(label); render();
+      });
+      ranges.appendChild(b);
+    }
+  }
+
+  // Subperiod, episode and calendar-year bars jump the chart to their span.
+  document.querySelectorAll('.jump[data-a]').forEach(el => {
+    el.addEventListener('click', () => {
+      setView(onOrBefore(isoDay(el.dataset.a)), onOrAfter(isoDay(el.dataset.b)));
+      markRange(null); render();
+      const r = host.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight - 80) host.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  markRange('All');
+  render();
+  let rsz;
+  addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(render, 120); });
+})();
+
+</script>
+</body>
+</html>

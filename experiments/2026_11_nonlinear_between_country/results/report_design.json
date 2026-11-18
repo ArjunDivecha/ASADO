@@ -1,0 +1,169 @@
+{
+ "window": "design",
+ "start": "2001-01-31",
+ "end": "2014-11-30",
+ "primary_WR_RES_N250_monthly": {
+  "ic": {
+   "periods": 167,
+   "mean_ic": 0.0453,
+   "nw_t": 3.08,
+   "pct_pos": 0.641,
+   "first_half_ic": 0.0518,
+   "second_half_ic": 0.0388,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "ic_em_dm_neutral": {
+   "periods": 167,
+   "mean_ic": 0.0227,
+   "nw_t": 1.61,
+   "pct_pos": 0.593,
+   "first_half_ic": 0.012,
+   "second_half_ic": 0.0334,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "book_index": {
+   "months": 167,
+   "top_cagr": 0.1244,
+   "ew_cagr": 0.0888,
+   "bottom_cagr": 0.0438,
+   "top_minus_ew_ann": 0.0355,
+   "top_minus_ew_nw_t": 2.02,
+   "top_minus_bottom_ann": 0.0768,
+   "top_minus_bottom_nw_t": 3.16,
+   "pct_months_top_beats_ew": 0.551
+  },
+  "ic_etf_marked": {
+   "periods": 131,
+   "mean_ic": 0.0361,
+   "nw_t": 1.95,
+   "pct_pos": 0.588,
+   "first_half_ic": 0.0342,
+   "second_half_ic": 0.038,
+   "first_date": "2004-01-30",
+   "last_date": "2014-11-28"
+  },
+  "book_etf": {
+   "months": 131,
+   "top_cagr": 0.1151,
+   "ew_cagr": 0.0892,
+   "bottom_cagr": 0.0844,
+   "top_minus_ew_ann": 0.0263,
+   "top_minus_ew_nw_t": 1.78,
+   "top_minus_bottom_ann": 0.029,
+   "top_minus_bottom_nw_t": 1.17,
+   "pct_months_top_beats_ew": 0.557
+  }
+ },
+ "gates": {
+  "G1_ic_positive_t_ge_2": true,
+  "G2_top7_beats_ew_index": true,
+  "G3_both_halves_positive": true,
+  "G4_em_dm_neutral_positive": true,
+  "G5_top7_beats_ew_on_etfs": true
+ },
+ "verdict": "WATCH",
+ "secondary": {
+  "NEG_SKEW_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0314,
+   "nw_t": 1.78,
+   "pct_pos": 0.545,
+   "first_half_ic": 0.0651,
+   "second_half_ic": -0.0019,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "WR_RES_exSKEW_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0296,
+   "nw_t": 2.01,
+   "pct_pos": 0.563,
+   "first_half_ic": 0.0303,
+   "second_half_ic": 0.0288,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "CONSIST_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0491,
+   "nw_t": 3.03,
+   "pct_pos": 0.605,
+   "first_half_ic": 0.0771,
+   "second_half_ic": 0.0214,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "JUMP_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0554,
+   "nw_t": 3.15,
+   "pct_pos": 0.617,
+   "first_half_ic": 0.0681,
+   "second_half_ic": 0.0428,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "R_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0217,
+   "nw_t": 0.88,
+   "pct_pos": 0.557,
+   "first_half_ic": 0.0459,
+   "second_half_ic": -0.0022,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "WR_N250_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0493,
+   "nw_t": 2.35,
+   "pct_pos": 0.575,
+   "first_half_ic": 0.0684,
+   "second_half_ic": 0.0305,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "WR_RES_N120_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0382,
+   "nw_t": 2.47,
+   "pct_pos": 0.593,
+   "first_half_ic": 0.0577,
+   "second_half_ic": 0.0189,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "WR_RES_N250_weekly_5d": {
+   "periods": 722,
+   "mean_ic": 0.023,
+   "nw_t": 3.19,
+   "pct_pos": 0.544,
+   "first_half_ic": 0.0296,
+   "second_half_ic": 0.0164,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-26"
+  },
+  "AGREE_FX_K52_monthly": {
+   "periods": 167,
+   "mean_ic": 0.0518,
+   "nw_t": 2.55,
+   "pct_pos": 0.575,
+   "first_half_ic": 0.0705,
+   "second_half_ic": 0.0333,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  },
+  "AGREE_FX_K52_monthly_em_dm_neutral": {
+   "periods": 167,
+   "mean_ic": 0.0348,
+   "nw_t": 1.91,
+   "pct_pos": 0.551,
+   "first_half_ic": 0.0379,
+   "second_half_ic": 0.0318,
+   "first_date": "2001-01-31",
+   "last_date": "2014-11-28"
+  }
+ }
+}

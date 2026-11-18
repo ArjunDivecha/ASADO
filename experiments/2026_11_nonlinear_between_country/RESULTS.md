@@ -53,3 +53,24 @@ the US buckets merged in the pack median.
 
 Files: `PREREG.md`, `results/report_lockbox.json`, `results/report_design.json`,
 `results/backtest_report_20261117/backtest_report.html`, `verify/`.
+
+## Addendum 2026-11-17 — one US market (S&P 500 only), full history. Owner-requested, NOT registered
+
+`run_spx_only.py`: NASDAQ and US SmallCap removed from the universe and from the daily
+median (32 markets). Same recipe otherwise.
+
+| | 2001-2014 | 2015-2026 | Full |
+|---|---|---|---|
+| Rank IC | +0.045 (t 3.4) | **+0.024 (t 1.5)** | +0.035 (t 3.4) |
+| Top-7 minus equal weight, per year | +4.0% | **-0.8%** | +1.8% (t 1.6) |
+| Bottom-7 minus equal weight, per year | -2.5% | -1.9% (t -1.2) | -2.2% (t -2.0) |
+| Top-7 CAGR / equal weight CAGR | 13.0% / 9.0% | 5.8% / 6.8% | 9.6% / 8.0% |
+
+Marked on ETFs the top-7 book ties equal weight over 2004-2026 (7.6% each) and trails by
+0.9%/yr from 2015. With the US counted once, the after-2015 evidence for the index-built
+signal is no longer significant and the long-only book lost to equal weight. The
+registered WATCH verdict stands by its own rule, but this is what it rested on. The only
+version that survived the US fix in verification was the signal built from ETF daily
+returns (t 3.2 with US merged), which is unregistered and was weak before 2015.
+
+Report: `results/backtest_report_spx_only_20261117/backtest_report.html`.

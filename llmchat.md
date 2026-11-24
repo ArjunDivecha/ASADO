@@ -2967,3 +2967,34 @@ Logs read in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/`
 ---
 SESSION END: 2026-11-13 11:11 PST | Agent: Claude Code (auto, sessionend, session 90fb3f3d)
 ---
+
+---
+SESSION START: 2026-11-18 09:07 PST | Agent: Claude Code (auto, sessionend, session d624bbbf)
+---
+
+### Session Summary
+Fable's Desk daily idiosyncratic trade session (2026-11-17 data, run under the ASADO project) opened one position: long INDA (India ETF) at 6% of NAV, entry 51.90 (2026-11-17 close, via `desk_price.py`), 21-business-day horizon, stop −8%. The sleeve was empty beforehand. Both desk files were written and checked by `jq`: the thesis log is now 93 lines. The only data read was the owner's book (`Unified_Report_2026-11-17.md` and `Data_Package_2026-11-17.md`), the 11-16 brief, the EWS context, the evidence packs, Fable's own `theses.jsonl` and `desk_positions.json`, and two generic web searches. The loop DB was not queried.
+
+### Decisions Made
+- **Thesis:** foreign investors are buying India at the fastest pace this year (about $5.4bn in 5 days, $10.9bn in 20) while selling Taiwan and Korea as the AI trade unwinds. Benchmarked funds closing an underweight take weeks, and INDA has been flat in dollars for a week while EM fell 3.8%. Arjun holds essentially no India, and India gains from the unwind that hurts his Korea line and private AI stakes. Orthogonality rationale: it is the large EM that diversifies his AI/Korea concentration.
+- **Sizing:** 6% is half the per-position cap, with a tighter −8% stop. No dislocation detector has fired on India and its 21-day return is already strong.
+- **Reversal of 11-16:** the previous day's skip of the same idea on the same flow data is reversed. The last India trade (closed 2026-09-28 after one day on a single flow print) was a mistake. INDA is now 8% above that entry. Exit triggers use 20-day flow and two consecutive boards, not a single print.
+- Everything else was skipped: Taiwan, Japan, Denmark, Switzerland, and the owner-held names.
+
+### Constraints & Gotchas
+- No brief exists for 11-17, so the flow read is as of 11-16.
+- The 11-16 brief's scorecard is red with five failed Bloomberg collectors, so the thesis falsifiers cannot be checked until those collectors run.
+- A web check (Indian press, unverified) reports about $8.9bn of FPI buying over Nov 2–13, ending ten months of outflows.
+
+### Context for Next Session
+Review INDA against the exit triggers (20-day flow, two consecutive boards) and the −8% stop, with a 21-business-day horizon from 2026-11-17.
+
+Files:
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/Fable Daily Trading/data/desk/desk_positions.json`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/Fable Daily Trading/data/desk/theses.jsonl`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/dislocations/brief_2026_11_16.md`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/News/outputs/unified/Data_Package_2026-11-17.md`
+
+---
+SESSION END: 2026-11-18 09:07 PST | Agent: Claude Code (auto, sessionend, session d624bbbf)
+---

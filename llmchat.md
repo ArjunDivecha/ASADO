@@ -2998,3 +2998,32 @@ Files:
 ---
 SESSION END: 2026-11-18 09:07 PST | Agent: Claude Code (auto, sessionend, session d624bbbf)
 ---
+
+---
+SESSION START: 2026-11-23 21:10 PST | Agent: Claude Code (auto, sessionend, session 9ab35cc8)
+---
+
+### Session Summary
+Checked the ASADO daily run on 2026-11-23, found it had not happened, then kicked it off manually at 20:36. The runner had retried until its 11:00 deadline, and every attempt failed with `Session negotiation failed ... result = 1` because the Bloomberg Terminal in the Parallels VM was not logged in. It aborted at 11:42 with "Pipeline NOT run", and no `daily_update_2026_11_23_*` log exists. The last successful daily update was Nov 20 (ended 08:14). Nov 17 and Nov 19 also ran, but Nov 18 and Nov 23 have no daily update log. After the manual kickstart the Bloomberg preflight passed, so the Terminal login is back. The run was on its first step, the T2 Bloomberg pull (`collect_t2_bloomberg`), which was still alive after about 5 minutes with about 90 seconds of CPU. The final status was not confirmed.
+
+### Constraints & Gotchas
+- The nightly loop job still ran at 11:44 on stale data. Five steps failed and the governance scorecard is RED: `collect_sovereign_daily_bbg`, `collect_etf_flows_bbg`, `collect_market_implied_bbg`, `collect_sov_ratings_bql`, `build_fable_connections`.
+- The newest brief is still named `brief_2026_11_19.md`, so no brief has been dated for 11-23. The heartbeat watchdog reports fresh, so it does not catch this failure mode.
+- A late Terminal login does not re-trigger the daily run. It needs `launchctl kickstart gui/$(id -u)/com.arjundivecha.asado-daily`.
+- `conda run` holds step output until the step finishes, so the runner log looks quiet during a step. `daily_update_2026_11_23_*.log` only appears later. Earlier days took about 25 to 80 minutes.
+- No watcher was set.
+
+### Open Questions
+- Did the run finish, and did the loop pick up fresh data afterwards? The scorecard should leave RED.
+- The Terminal login lapse that caused the Nov 23 failure repeats the earlier pattern (Nov 3–4, Nov 6, Nov 11–13).
+
+### Context for Next Session
+Check progress in these logs, then confirm that `daily_update_2026_11_23_*.log` exists and the five failed loop steps have recovered:
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_runner.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/asado_daily_launchd.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/loop_daily_launchd.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/dislocations/brief_2026_11_19.md`
+
+---
+SESSION END: 2026-11-23 21:10 PST | Agent: Claude Code (auto, sessionend, session 9ab35cc8)
+---

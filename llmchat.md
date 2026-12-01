@@ -3064,3 +3064,42 @@ Files:
 ---
 SESSION END: 2026-11-25 09:01 PST | Agent: Claude Code (auto, sessionend, session 3bf91861)
 ---
+
+---
+SESSION START: 2026-12-01 01:42 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---
+
+### Session Summary
+2026-12-01 overnight: the ASADO monthly update ran 00:03–01:09, with every step OK. The December T2 NN rehearsal passed the freshness gate with all 34 November returns present. The daily update started at 01:10 and was **still running** at the last report, so its outcome is unconfirmed. T2 NN production was not touched.
+
+### Decisions Made
+- **Pending, Arjun's call:** the allocation rule. An uncommitted edit to `run_monthly.py`, dated today, makes equal weight the default. The alternative is `--allocation calibrated-edge-smoothed`.
+- Equal weight (12.5% each): Netherlands, Mexico, Thailand, U.K., Philippines, Vietnam, ChinaA, ChinaH. It keeps only Netherlands and Mexico from November, selling France, Korea, Saudi Arabia, Hong Kong, Italy and Indonesia.
+- Smoothed calibrated edge: Netherlands 31.7%, Mexico 18.7%, Thailand 11.1%, U.K. 9.9%, Philippines 9.8%, Vietnam 6.4%, ChinaA 5.7%, France 6.7%, no ChinaH.
+
+### What To Build Next
+- Run before 06:30, preferably after confirming the daily update finished: `"/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/nn_monthly" --month 2026-12` (add the allocation flag if chosen).
+
+### Constraints & Gotchas
+- T2 NN doesn't need the daily update, but both share ASADO's databases.
+- November returns correlate 0.95 with country ETF returns. **Largest gaps remain untraced:** Netherlands, the top-ranked name, −10.1% vs EWN −5.5%; Korea −9.8% vs ETF −5.3%.
+- **Unfixed:** Bloomberg Advance Decline was exactly zero for 15/34 countries on Nov 30. The new repair misses this because it handles only all-zero rows. Removing the input leaves the same eight names.
+- No stale carried-forward block was found in T2, GDELT or Bloomberg inputs.
+- The reported thin-input warning was consensus CPI: 5 countries vs the usual 19.
+- Bloomberg December usage after the monthly update: 427/3,800 names.
+
+### Context for Next Session
+Check for `DAILY_DONE` in the status file; the overnight driver is `run_overnight.sh`. The assistant said it would report when the daily update ends.
+
+Files:
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/status.txt`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/daily_console.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_update_2026_12_01_000307.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/nn_sandbox/output/T2_NN_Country_Weights.xlsx` (equal weight)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/nn_alt/output/T2_NN_Country_Weights.xlsx` (calibrated edge)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/nn_noAD/output/T2_NN_Country_Weights.xlsx` (without Advance Decline)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/nn_sandbox/runs/2026-12_20261201_010958/freshness_report.json`
+
+---
+SESSION END: 2026-12-01 01:42 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---

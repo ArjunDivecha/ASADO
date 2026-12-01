@@ -3103,3 +3103,39 @@ Files:
 ---
 SESSION END: 2026-12-01 01:42 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
 ---
+
+---
+SESSION START: 2026-12-01 02:41 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---
+
+### Session Summary
+2026-12-01 (follow-up): the ASADO daily update finished at 02:10 with all 12 stages OK, resolving the previous "still running" status. The December T2 NN rehearsal was repeated on the final database. The freshness gate passed, and scores and basket were identical to the first rehearsal. T2 NN production is still untouched and had not been run as of this report.
+
+### Decisions Made
+- The allocation rule is still Arjun's call. The command as written uses equal weight, from today's allocation edit. To reject that edit, add `--allocation calibrated-edge-smoothed`.
+- The assistant left the incomplete news evidence packs for the 11:30 loop re-run.
+
+### What To Build Next
+- Run before 06:30: `"/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/nn_monthly" --month 2026-12`
+- Review and re-pin the automatic monthly job's file pins (item 9 in the fix list) and settle the unaccepted months. Without this, January will stop too.
+
+### Constraints & Gotchas
+Neither of these affects T2 NN:
+- **Governance scorecard is RED.** One optional step, the news evidence packs, hit a GDELT rate limit, switched to its Gemini fallback and was **killed at its 30-minute limit** after writing 10 of 12 countries.
+- The AI connections step **failed once** on output length, then passed on retry.
+- **The automatic monthly job failed for December.** It claimed the month at 00:02 and stopped in under a second on out-of-date file pins, before collecting anything. Ten files have changed since they were pinned. It won't retry December.
+
+### Context for Next Session
+Yesterday's brief, `brief_2026_11_30.md`, was written.
+
+Files:
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/nn_final/output/T2_NN_Country_Weights.xlsx` (final rehearsal weights)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/daily_update_2026_12_01_011001.log`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/dislocations/brief_2026_11_30.md`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/monthly/attempts/2026-12.json` (automatic job failure record)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/logs/monthly_prep_20261201/status.txt`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/docs/USER_FIX_LIST.md`
+
+---
+SESSION END: 2026-12-01 02:41 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---

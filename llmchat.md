@@ -3027,3 +3027,40 @@ Check progress in these logs, then confirm that `daily_update_2026_11_23_*.log` 
 ---
 SESSION END: 2026-11-23 21:10 PST | Agent: Claude Code (auto, sessionend, session 9ab35cc8)
 ---
+
+---
+SESSION START: 2026-11-25 09:01 PST | Agent: Claude Code (auto, sessionend, session 3bf91861)
+---
+
+### Session Summary
+Fable Desk daily session, run 2026-11-25 on 11-24 closes. The decision was to hold INDA at 6% of NAV and open nothing new. INDA closed 11-24 at 52.74, up 1.6% from its 51.90 entry, with the stop at 47.75. On 11-24 Taiwan fell 4.2% and Korea 3.7% as Monday's AI rally half-reversed, and INDA rose 1.15% to its best close since entry. So INDA is still trading as the other side of the AI-trade unwind, not as ordinary emerging-market exposure.
+
+### Decisions Made
+- Hold INDA with no add. The add condition (VIX term structure no longer inverted) is not met: the ratio is 0.94, still inverted.
+- No new trade. Other candidates duplicated the owner's book, were the opposite leg of INDA, or had only one piece of evidence. The bar is two independent pieces.
+- The exit triggers could not be re-checked because no new warehouse data arrived.
+
+### Constraints & Gotchas
+- The warehouse published nothing after the 11-23 run. The newest brief and evidence packs are dated 11-23, and the loop DB was last written 11-24 at 11:39. The 11-24 nightly run appears to be missing, which matches the earlier Terminal-login failure pattern.
+- The owner's holdings in the Data_Package are still from 11-20, because the broker pull failed again in the 11-24 package.
+- Taiwan and Korea flow data still stops at 11-13.
+- FAILURE: the session was not allowed to run Python, so the `json.tool` parse check on the desk files did not run. Neither edit has been parse-checked. Both were small: a date change in one file and one appended line in the other.
+
+### Open Questions
+- Did the 11-24 nightly ASADO run fail, or is it just late? The 11-23 manual kickstart output is also unconfirmed.
+- Will the Taiwan and Korea flow collectors recover so the INDA exit triggers (20-day flow, two consecutive boards) can be re-checked?
+
+### Context for Next Session
+Run the parse check on both desk files first. Then check whether a `brief_2026_11_24.md` or later exists, and re-check the INDA exit triggers and the −8% stop once fresh flow data lands. INDA's 21-business-day horizon runs from 2026-11-17.
+
+Files:
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/Fable Daily Trading/data/desk/desk_positions.json` (as_of changed to 2026-11-25)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/Fable Daily Trading/data/desk/theses.jsonl` (review entry for 2026-11-25 added as line 98)
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/Fable Daily Trading/data/logs/decision_2026_11_24.json`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/News/outputs/unified/Data_Package_2026-11-24.md`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/dislocations/brief_2026_11_23.md`
+- `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/Data/loop/asado_loop.duckdb`
+
+---
+SESSION END: 2026-11-25 09:01 PST | Agent: Claude Code (auto, sessionend, session 3bf91861)
+---

@@ -277,9 +277,71 @@ def _causal_spike_clips(
     return out
 
 
-def _clean_sheet(data: pd.DataFrame) -> pd.DataFrame:
-    """Forward-fill, then clip causal spikes. No winsorization -- see above."""
-    data = data.ffill().infer_objects()
+def _fix_weekend_zero_advance_decline(
+    data: pd.DataFrame,
+    daily_file: Optional[Path] = None,
+) -> pd.DataFrame:
+    """Fix Bloomberg's weekend-zero IX109 (Advance Decline) bug on raw month-end rows.
+
+    When a calendar month ends on Saturday/Sunday (e.g. 2026-10-31), Bloomberg BDH
+    MONTHLY returns 0.0 across all 34 countries because 0 stocks traded that day.
+    For every all-zero row:
+      1. If `T2 Bloomberg Master Daily.xlsx` covers that calendar month, substitute
+         the last non-all-zero daily row in that month (e.g. Friday 2026-10-30).
+      2. Otherwise set the row to NaN (rather than 0.0) so Advance Decline_TS does
+         not inject a spurious negative z-score across all 34 countries.
+    """
+    out = data.copy()
+    val_cols = list(out.columns[1:])
+    num = out[val_cols].apply(pd.to_numeric, errors="coerce")
+    all_zero = (num.fillna(0.0) == 0.0).all(axis=1) & num.notna().any(axis=1)
+    if not all_zero.any():
+        return out
+
+    daily_by_month: Dict[pd.Period, pd.Series] = {}
+    if daily_file is None:
+        daily_file = BLOOMBERG_FILE.with_name("T2 Bloomberg Master Daily.xlsx")
+    if daily_file.exists():
+        try:
+            d_raw = pd.read_excel(daily_file, sheet_name="Advance Decline")
+            d_raw = d_raw.iloc[2:].reset_index(drop=True)
+            d_raw.columns = COUNTRY_NAMES[: len(d_raw.columns)]
+            d_dates = pd.to_datetime(d_raw["Country"], errors="coerce")
+            d_raw = d_raw[d_dates.notna()].copy()
+            d_raw["_dt"] = d_dates[d_dates.notna()]
+            d_num = d_raw[val_cols].apply(pd.to_numeric, errors="coerce")
+            d_nonzero = ~((d_num.fillna(0.0) == 0.0).all(axis=1)) & d_num.notna().any(axis=1)
+            d_valid = d_raw[d_nonzero].sort_values("_dt")
+            if not d_valid.empty:
+                d_valid["_ym"] = d_valid["_dt"].dt.to_period("M")
+                last_per_m = d_valid.groupby("_ym").last()
+                for ym, row in last_per_m.iterrows():
+                    daily_by_month[ym] = pd.to_numeric(row[val_cols], errors="coerce")
+        except Exception as exc:  # noqa: BLE001 — fall back cleanly to NaN if daily workbook unavailable
+            logger.warning("  Advance Decline daily fallback skipped (%s)", exc)
+
+    n_daily = n_nan = 0
+    row_dates = pd.to_datetime(out["Country"], errors="coerce")
+    for idx in out.index[all_zero]:
+        dt = row_dates.loc[idx]
+        ym = dt.to_period("M") if pd.notna(dt) else None
+        if ym is not None and ym in daily_by_month:
+            out.loc[idx, val_cols] = daily_by_month[ym].values
+            n_daily += 1
+        else:
+            out.loc[idx, val_cols] = np.nan
+            n_nan += 1
+    logger.info(
+        "  Advance Decline weekend-zero fix: %d rows repaired from daily last-trading-day, %d set to NaN",
+        n_daily, n_nan,
+    )
+    return out
+
+
+def _clean_sheet(data: pd.DataFrame, *, allow_ffill: bool = True) -> pd.DataFrame:
+    """Forward-fill (unless disabled), then clip causal spikes. No winsorization -- see above."""
+    if allow_ffill:
+        data = data.ffill().infer_objects()
     n_cells = n_clipped = 0
     for col in data.columns[1:]:
         series = pd.to_numeric(data[col], errors="coerce").astype("float64")
@@ -610,9 +672,11 @@ def build_t2_master() -> bytes:
             if sn == "MCAP Adj":
                 data = data.iloc[:400].copy()
             data.columns = COUNTRY_NAMES[: len(data.columns)]
+            if sn == "Advance Decline":
+                data = _fix_weekend_zero_advance_decline(data)
             data = _standardize_date(data)
             if sn in process_sheets:
-                data = _clean_sheet(data)
+                data = _clean_sheet(data, allow_ffill=(sn != "Advance Decline"))
             data.to_excel(writer, sheet_name=sn, index=False)
 
         # ── P2P sheet ───────────────────────────────────────────────────────

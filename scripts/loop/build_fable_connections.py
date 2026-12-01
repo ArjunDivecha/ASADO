@@ -96,8 +96,8 @@ FABLE_DIR = LOOP_DIR / "fable"
 NEO4J_URI = "bolt://localhost:7687"
 NEO4J_AUTH = ("neo4j", "mythos2026")
 
-MAX_OUTPUT_TOKENS = 12000   # 3-7 rich connections via tool use; truncation = empty input
-API_TIMEOUT_S = 600
+MAX_OUTPUT_TOKENS = 32000   # 12000 truncated 11-23/24 and 12-01; 3-7 rich connections via tool use; truncation = empty input
+API_TIMEOUT_S = 840         # two attempts must fit the loop's 1800s step budget
 
 # Custody scrub: these key patterns must never reach the model (optimizer
 # outputs / forward returns). Mirrors cos_chat_service._FORBIDDEN_EVIDENCE_RE.

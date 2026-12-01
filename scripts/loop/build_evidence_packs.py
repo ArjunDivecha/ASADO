@@ -94,6 +94,8 @@ EXCLUDE_DETECTORS = {"D8"}
 # nightly pull count (highest |severity| first) so one noisy day can't turn
 # into a 30-country crawl. Skipped countries are logged loudly.
 MAX_COUNTRIES_PER_RUN = 12
+GEMINI_WORKERS = 4         # one Gemini search takes ~3 min (2026-12-01); serial pulls for 12
+                           # countries overran the loop's 1800s step budget
 PULL_RETRIES = 2           # 1 retry (60s) then abort the whole run
 
 
@@ -240,7 +242,8 @@ def run(pull_all: bool) -> int:
         n_packs = n_skipped = n_failed = 0
         rate_limited = False
         use_gemini = False
-        for country in countries:
+        gemini_jobs: dict = {}     # country -> Future, filled once we switch to the fallback
+        for i, country in enumerate(countries):
             pack_path = PACK_DIR / str(run_date.date()) / f"{safe_name(country)}.json"
             if pack_path.exists():
                 # no re-pull, but make sure the recent table has the articles
@@ -272,16 +275,23 @@ def run(pull_all: bool) -> int:
                         "(packs labeled news_source=gemini_search)")
                     rate_limited = True
                     use_gemini = True
+                    # Pull this and every later country without a pack in
+                    # parallel; DB and pack writes below stay serial, in order.
+                    from concurrent.futures import ThreadPoolExecutor
+                    from scripts.loop.country_news_gemini import fetch_country_news_gemini
+                    pool = ThreadPoolExecutor(max_workers=GEMINI_WORKERS)
+                    todo = [c for c in countries[i:] if not (
+                        PACK_DIR / str(run_date.date()) / f"{safe_name(c)}.json").exists()]
+                    gemini_jobs = {c: pool.submit(fetch_country_news_gemini, c, days=LOOKBACK_DAYS,
+                                                  max_records=ARTICLES_PER_COUNTRY) for c in todo}
+                    pool.shutdown(wait=False)
                 except Exception as exc:
                     log(f"PULL FAILED {country}: {exc}")
                     n_failed += 1
                     continue
             if use_gemini and news is None:
                 try:
-                    from scripts.loop.country_news_gemini import fetch_country_news_gemini
-                    news = fetch_country_news_gemini(
-                        country, days=LOOKBACK_DAYS,
-                        max_records=ARTICLES_PER_COUNTRY)
+                    news = gemini_jobs[country].result()
                 except Exception as exc:
                     log(f"GEMINI FALLBACK FAILED {country}: {exc}")
                     n_failed += 1

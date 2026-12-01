@@ -10,6 +10,9 @@ Newest items at the top. When you fix one, delete the entry or mark it done.
 ## Open
 
 ### 9. 2026-11-14 Bloomberg name cuts: paused families + monthly worker blocked on pin drift — decisions for Arjun
+- **2026-12-01: (a) re-pinned and (b) November accepted** (Arjun: "Fix these"; `docs/MONTHLY_READINESS.md`, last
+  section). Still open: (c) whether to pin shared OpusBloomberg files, December adoption after the manual NN run,
+  and partly zero Advance Decline rows (15 of 34 countries on 2026-11-30; the 11-30 repair handles all-zero rows only).
 - **Done (approved 2026-11-14, "get rid of the unused garbage"):** research-only loop
   Bloomberg families paused via `config/bloomberg_budget.yaml` (ECFC year consensus,
   eco surprise, foreign flows, 1Y CDS, FX 1W/3M vol, 25D RR, 25D BF, 3M forwards +

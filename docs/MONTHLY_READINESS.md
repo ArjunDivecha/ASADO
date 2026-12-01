@@ -64,3 +64,14 @@ Arjun authorized on 2026-10-18 (T2 NN Issue 6, input hygiene). Four changes, no 
 4. **Per-month factor set.** New key `accepted_factor_set_sha256` in both configs: a month already published under an earlier model (2026-10, v4) is checked against the factor set it was issued with (`monthly_readiness.accepted_factor_set`). October was not re-issued; v6d takes effect with November.
 
 October's accepted receipt was also reconciled: a 2026-10-15 re-run had rewritten the contract JSON (run_dir/timestamp/snapshot/commit) with a byte-identical scores parquet. The superseded receipt is `Data/monthly/accepted_superseded/2026-10_manifest_rewrite_superseded_20261018.json`. Backups, hashes and evidence: `Data/monthly/reconcile_v6_20261018_151707/`. After the change, 74 tests passed (71 + 3 new in `tests/test_monthly_v6_inputs.py`), readiness reported ACCEPTED_WITH_WARNINGS with no problems, a two-sandbox existing-models-only rehearsal matched exactly, and a read-only November preflight passed.
+
+## 2026-12-01 pin reconciliation and November adoption
+
+Arjun authorized on 2026-12-01 ("Fix these"). No Bloomberg calls, no scope, quota or model-allowlist change.
+
+1. **Re-pinned 10 drifted sources** after reading each diff against its pinned commit: `monthly_readiness.json`, `monthly_collect.py`, `monthly_stage.py`, `monthly_worker.py`, `build_t2_master.py`, `collect_t2_bloomberg.py`, `collect_bloomberg.py`, T2 NN `run_monthly.py` (v1.6, equal-eight default from 2026-12), OpusBloomberg `bbg.py` and `budget_gate.py` (BQL-only additions; the refdata gate gains a BQL risk term). The last two are still uncommitted in OpusBloomberg, so editing or reverting them stops the worker again. Old and new hashes: `Data/monthly/reconcile_pins_20261201/repin_manifest.json`.
+2. **November accepted.** Two isolated existing-models-only replays of the November snapshot reproduced the published contract exactly (score and weight difference 0.0). `adopt_manual_month.py` in the same directory applies every readiness gate to the month's own snapshot and excludes only the recorded stopped attempt; `attempts/2026-11.json` is untouched.
+3. **December** is adopted the same way after the manual `nn_monthly --month 2026-12`: `venv/bin/python Data/monthly/reconcile_pins_20261201/adopt_manual_month.py --month 2026-12 --prior-state Data/monthly/reconcile_pins_20261201/backup/holdings.json --commit`. Until then January stops on "Previous trade month is not accepted".
+4. **Known limit:** in staging the Advance Decline weekend-zero repair has no daily workbook, so an all-zero month-end (2027-01-31 is a Sunday) becomes NULL, not the last trading day's value. It also misses partly zero rows: 2026-11-30 had 15 of 34 countries at exactly zero. Not fixed.
+
+Backups: `Data/monthly/reconcile_pins_20261201/backup/`. After the change 91 tests pass and a read-only 2026-12 preflight passes.

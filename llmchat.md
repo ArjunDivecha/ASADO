@@ -3139,3 +3139,58 @@ Files:
 ---
 SESSION END: 2026-12-01 02:41 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
 ---
+
+---
+SESSION START: 2026-12-01 09:08 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---
+
+### Session Summary
+2026-12-01 (07:58 to after 08:31): Arjun said "Fix these" about the earlier failures, then chose "Equal" allocation. December T2 NN ran in production on equal weight and was accepted. Published weights match last night's rehearsal, and two replays reproduced them exactly. Both ASADO loop fixes passed live tests, and the governance scorecard is GREEN on all seven checks.
+
+12.5% each:
+- **Hold:** EWN (Netherlands), EWW (Mexico)
+- **Buy:** EPHE (Philippines), EWU (U.K.), THD (Thailand), VNM (Vietnam), ASHR (ChinaA), MCHI (ChinaH)
+- **Sell:** France, Korea, Saudi Arabia, Hong Kong, Italy, Indonesia
+
+Fuzzy Step Ten was not run and no trades were placed.
+
+### Decisions Made
+- December uses equal weight; the re-pinned automatic job will too from January.
+- The ten drifted source files were re-pinned after diff review. Only hashes changed, not Bloomberg scope or limits.
+- November was adopted as accepted: two replays on its original snapshot reproduced the published weights. The stopped automatic attempt was excluded as a recorded problem; its record remains.
+
+### Architecture / Design
+- News evidence-pack Gemini fallback searches (about 3 minutes each, previously serial) now run four at a time (`scripts/loop/build_evidence_packs.py`).
+- AI connections: output limit raised from 12,000 to 32,000 tokens, timeout from 600 to 840 s.
+- New `repin.py` and `adopt_manual_month.py` (adopts a hand-run month into the accepted ledger without provider calls).
+
+### Constraints & Gotchas
+- December **does not count as a forward observation**: issued 08:10, after the 06:30 open, so logged late.
+- Forward record: November's issue is 0.35% behind the benchmark.
+- October, November and December are accepted; January preflight passed. All 91 related tests and the Bloomberg-free December preflight passed after re-pinning.
+- `bbg.py` and `budget_gate.py` are pinned with uncommitted edits; changing either stops the monthly job again.
+- Live evidence-pack run took about 4 minutes (30-minute limit), with all 12 present. GDELT rate-limited again; only two packs needed fallback, so a full set of 12 searches is untested live. AI connections passed first time, under 3 minutes, six connections, no truncation.
+- Monthly status: accepted with warnings, no problems (thin/late inputs such as EPU and consensus CPI).
+
+### Open Questions
+- Advance Decline partly-zero rows remain unfixed. They didn't change December's basket; because January 31 is a Sunday, the automatic job would have that input blank for February.
+- Whether to keep pinning the shared Bloomberg files.
+
+### Context for Next Session
+Paths under `/Users/arjundivecha/Dropbox/AAA Backup/A Working/ASADO/`:
+- `docs/MONTHLY_READINESS.md` (what changed and why); `docs/USER_FIX_LIST.md`
+- `config/monthly_worker.json`, `config/monthly_readiness.json`
+- `Data/monthly/reconcile_pins_20261201/`: `repin.py`, `adopt_manual_month.py`, `repin_manifest.json`, `2026-11_reconciliation.json`, `2026-12_reconciliation.json`, `nn_december_production.log`, `backup/` (prior NN output/state in `backup/nn_before_dec`)
+- `Data/monthly/accepted/2026-11.json`, `Data/monthly/accepted/2026-12.json`, `Data/monthly/status.md`
+- `Data/loop/governance/governance_scorecard.json`, `Data/loop/evidence_packs/2026-11-30/`, `Data/loop/fable/connections_2026_11_30.json`
+- `Data/logs/monthly_prep_20261201/live_build_evidence_packs.log`, `live_build_fable_connections.log`
+
+Under `/Users/arjundivecha/Dropbox/AAA Backup/A Complete/T2 NN/`:
+- `production/output/T2_NN_Country_Weights.xlsx`
+- `production/output/nn_contract_latest.parquet`, `nn_contract_latest.json` (for Fuzzy)
+- `production/runs/2026-12_20261201_081003/`
+- `Data/forward_record/`
+
+---
+SESSION END: 2026-12-01 09:08 PST | Agent: Claude Code (auto, idle, session b2e88fa7)
+---

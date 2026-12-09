@@ -8,7 +8,7 @@ description: >-
 
 Everything here is light-mode plain markdown. This is a **read-before-you-propose** reference. It records research ideas that were tested and are dead (or explicitly not-yet-settled), with the evidence file and the one-line lesson from each.
 
-> **Why this skill exists.** Re-proposing a dead end is the fastest way to lose the user's trust (AGENTS.md "Quant Research Guardrail"). Autonomous agents in this repo have a documented habit of re-deriving things the record already settled, and of "discovering" passes that don't survive honest re-derivation. Check the record first.
+> **Why this skill exists.** Re-proposing a dead end is the fastest way to lose the user's trust ("Research guardrails" in `/Users/arjundivecha/Dropbox/AAA Backup/AGENTS.md`). Autonomous agents in this repo have a documented habit of re-deriving things the record already settled, and of "discovering" passes that don't survive honest re-derivation. Check the record first.
 
 ---
 

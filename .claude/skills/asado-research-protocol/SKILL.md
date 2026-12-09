@@ -276,7 +276,7 @@ from the observed sampling frequency: **monthly → 1 month**, quarterly → 3, 
 (`:682-701`). **Consequence:** a *market-derived monthly table that is not one of those sources*
 (e.g. combiner scores materialized into a plain table) will be tested a month STALE unless you set
 `publication_lag_months: 0` explicitly in the spec. This actually bit the graph/lead-lag PIT re-test
-(AGENTS.md `:77`). For daily signals the embargo is per-variable and **fails closed to 1 trading
+(AGENTS.md, "PIT re-test verdict" entry). For daily signals the embargo is per-variable and **fails closed to 1 trading
 day** unless the source is zero-lag or a passing `pit_proof_registry.yaml` entry grants a specific
 lag (`daily_publication_lag_days`, `:663-679`; `CONSERVATIVE_DAILY_LAG_DAYS = 1`, `:647`).
 
@@ -288,7 +288,7 @@ for the key set, `:149-154` for the hash). It does **NOT** include `start_date` 
 (verified) — so a coverage/period
 re-spec collides with the old hash and gets cached; to re-measure it you need a distinguishable spec
 (changed table/variable/source/lag/hold or changed mechanism text) or `--force`.
-> Precise note: the code hash does **not** include `direction` either, even though AGENTS.md `:77`
+> Precise note: the code hash does **not** include `direction` either, even though AGENTS.md's "PIT re-test verdict" entry
 > lists "direction" among the hashed fields — trust the code. A pure direction flip with identical
 > mechanism text would be treated as cached; register a contrarian flip with its own (contrarian)
 > mechanism paragraph, which changes the hash anyway.
@@ -301,13 +301,13 @@ the noise bar for everyone). The correct re-measurement path is to call `evaluat
 *existing* `hypothesis_id` and stored params — the re-verdict event appends, the fold (the
 nightly ledger step that dedupes each hypothesis to its latest verdict) keeps the
 latest, ZERO new registrations (this is exactly how all 29 daily hypotheses were re-costed for the
-v2.1 upgrade, AGENTS.md `:79`). This is also rule 4 of `experiments/README.md` and AGENTS.md `:32`.
+v2.1 upgrade, AGENTS.md "Cost/holding-period model" entry). This is also rule 4 of `experiments/README.md` and of AGENTS.md "Experimentation Rules".
 
 **5. Declare honest sub-universes.** Some signals only exist for a structurally narrow set of
 countries (FX options surface ≈ 26 stable names, daily 2s10s ≈ 20, growth-surprise composite ≈ 14;
 1Y CDS is too thin to cross-sectionally rank — event-study only). When you pass a narrow
 `--universe`, the harness scales the coverage gate to `max(10, ceil(0.8*n))` and the portfolio width
-to `max(3, n//3)` (AGENTS.md `:73`). Declare the honest universe a signal actually covers — do NOT
+to `max(3, n//3)` (AGENTS.md "Analysis tools" entry). Declare the honest universe a signal actually covers — do NOT
 pad it with countries that have no data to dodge the coverage gate, and do NOT claim a 34-country
 WATCH from an 18-country sub-universe.
 
